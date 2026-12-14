@@ -65,7 +65,7 @@ namespace itext.pdfbookmark.filesplit.Commands
 
         private static void PrintCurrent(AppConfig config)
         {
-            string Mark(string? v) => string.IsNullOrWhiteSpace(v) ? Msg.Get("LogPath_Default") : "";
+            static string Mark(string? v) => string.IsNullOrWhiteSpace(v) ? Msg.Get("LogPath_Default") : "";
 
             Console.WriteLine($"Log path            : {config.ResolveLogDirectory()}{Mark(config.LogPath)}");
             Console.WriteLine($"Log file            : {AppLog.CurrentLogFile ?? "-"}");

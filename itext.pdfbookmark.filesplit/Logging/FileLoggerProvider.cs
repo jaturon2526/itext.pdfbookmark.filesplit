@@ -11,7 +11,7 @@ namespace itext.pdfbookmark.filesplit.Logging
     /// </summary>
     public sealed class FileLoggerProvider : ILoggerProvider
     {
-        private readonly object _sync = new();
+        private readonly Lock _sync = new();
         private readonly LogLevel _minLevel;
         private StreamWriter? _writer;
         private string? _writerPath;

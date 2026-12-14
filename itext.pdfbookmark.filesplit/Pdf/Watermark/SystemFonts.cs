@@ -21,7 +21,7 @@ namespace itext.pdfbookmark.filesplit.Pdf.Watermark
         private const int CacheVersion = 1;
         private static readonly string[] Extensions = [".ttf", ".otf"];
         private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
-        private static readonly object Sync = new();
+        private static readonly Lock Sync = new();
 
         private static IReadOnlyList<SystemFontInfo>? _fonts;
         private static bool _scannedThisRun;
