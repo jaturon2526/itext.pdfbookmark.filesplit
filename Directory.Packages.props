@@ -23,7 +23,7 @@
   <ItemGroup Label="Application">
     <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.16" />
     <PackageVersion Include="Scriban" Version="7.6.1" />
-    <PackageVersion Include="MiniExcel" Version="1.47.1" />
+    <PackageVersion Include="MiniExcel" Version="2.0.1" />
     <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="10.0.16" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
   </ItemGroup>
