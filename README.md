@@ -16,6 +16,7 @@
 - [วิธีใช้งาน](#วิธีใช้งาน)
 - [คำสั่งทั้งหมด](#คำสั่งทั้งหมด)
 - [ตัวอย่าง split](#ตัวอย่าง-split)
+- [ประสิทธิภาพ (load test)](#ประสิทธิภาพ-load-test)
 - [Exit code](#exit-code)
 - [โครงสร้างโปรเจกต์](#โครงสร้างโปรเจกต์)
 - [สำหรับผู้พัฒนา](#สำหรับผู้พัฒนา)
@@ -137,6 +138,38 @@ itext-utils.exe split -i D:\in -o D:\out --recursive --move-source-to D:\done
 
 PDF ที่สแกนเป็นรูปภาพไม่มีข้อความให้อ่าน จึงใช้วิธีนี้ไม่ได้
 
+## ประสิทธิภาพ (load test)
+
+วัดเมื่อ 1.12.2026 บน laptop Ryzen 7 7730U (8 core / 16 thread) ด้วย `split --split-by text` ไฟล์ statement 17,498 หน้า → 8,206 ไฟล์ (3 GB) เวลารวมการเขียนลง disk จริงแล้ว (`Write-VolumeCache`)
+
+| `--threads` | อ่านข้อความ | เขียนไฟล์ | ทั้งงาน | CPU เฉลี่ย | RAM สูงสุด |
+|---|---|---|---|---|---|
+| 1 | 35 วินาที | 22 วินาที | — | 10% | 0.4 GB |
+| 4 | **16 วินาที** | 12 วินาที | **28–34 วินาที** | 27–33% | 0.55 GB |
+| 8 (ค่าเริ่มต้น) | 18 วินาที | **10 วินาที** | 31–34 วินาที | 46–50% | 0.65 GB |
+| 16 | 21–24 วินาที | 20 วินาที | 32–51 วินาที | 72–82% | 1.1 GB |
+
+**disk ปลายทางสำคัญที่สุด** (ขั้นเขียนไฟล์เดียวกัน):
+
+| ปลายทาง | เวลาจริง |
+|---|---|
+| NVMe ในเครื่อง | ≈ 19 วินาที |
+| SSD ต่อ USB ใช้ไป 60% | ≈ 54 วินาที |
+| SSD ต่อ USB ใช้ไป 87% | ≈ 100 วินาที |
+
+- 1 process ≈ 250–300 ไฟล์/วินาที เมื่อเขียนลง NVMe (≈ 120 ไฟล์/วินาที ลง SSD ต่อ USB) → 19 ล้านไฟล์ ≈ 18–21 ชั่วโมง
+- ไฟล์เดียวใช้เกิน 8 thread ไม่เร็วขึ้น ค่าเริ่มต้น `--threads` = จำนวน thread ของเครื่อง ÷ 2 (ไม่เกิน 8) ใช้ core ที่เหลือรันต้นฉบับอื่นเป็นอีก process
+- **Spec แนะนำ** งานหลายล้านไฟล์: CPU desktop/server 12–16 core, RAM 32 GB, NVMe (TLC มี DRAM) สำหรับ output เหลือที่ว่าง ≥ 30%, แยก disk ต้นฉบับกับ output, ยกเว้นโฟลเดอร์ output จาก antivirus
+- **`--compress`** (v1.8.0, ลดขนาดแบบไม่เสียคุณภาพ): วัดจากต้นฉบับจริง 22 ไฟล์ → 28,365 ไฟล์ ขนาดรวมลดลง 5.3% (แต่ละชนิดเอกสาร 2–18%) ต้นฉบับส่วนใหญ่ใช้เวลาเพิ่ม 1–2 วินาที แต่บางชนิดที่มีกราฟิกพื้นหลังขนาดใหญ่ช้าลงเกือบ 3 เท่า (32 → 91 วินาที) ควรวัดกับไฟล์ตัวอย่างก่อนเปิดใช้
+- วัดซ้ำบนเครื่องจริง (PowerShell 7, Administrator; output ถูกลบหลังทุกรอบ):
+
+  ```powershell
+  .\itext.pdfbookmark.filesplit\docs\loadtest\Measure-SplitLoad.ps1 -Exe D:\tools\itext-utils\itext-utils.exe `
+      -InputPdf D:\in\sample.pdf -Region 302.8,88.8,267.2,11.5 -Match '\d{10}' -WorkDir E:\loadtest -Threads 4,8,16
+  ```
+
+ผลวัดและรายละเอียดทั้งหมด: [docs/loadtest/split-loadtest-2026-12-01.xlsx](itext.pdfbookmark.filesplit/docs/loadtest/split-loadtest-2026-12-01.xlsx) และ USER_GUIDE หัวข้อ 21.5
+
 ## Exit code
 
 | ค่า | ความหมาย |
@@ -153,9 +186,12 @@ PDF ที่สแกนเป็นรูปภาพไม่มีข้อ�
 
 ```text
 .
-├─ .github/workflows/
-│  ├─ ci.yml                  build + test + ตรวจ CVE ทุก push/PR เข้า master
-│  └─ release.yml             push tag vX.Y.Z → test → publish win-x64 → zip + SHA256 → GitHub Release
+├─ .github/
+│  ├─ dependabot.yml          อัปเดต NuGet / Actions รายสัปดาห์ (ไม่แตะ iText ตาม license)
+│  └─ workflows/
+│     ├─ ci.yml               build + test + ตรวจ CVE ทุก push/PR เข้า master และทุกวันจันทร์
+│     ├─ codeql.yml           CodeQL (C# + Actions) ทุก push/PR และทุกวันจันทร์
+│     └─ release.yml          push tag vX.Y.Z → test → ตรวจ CVE → publish win-x64 → zip + SHA256 → GitHub Release
 ├─ Directory.Packages.props   เวอร์ชัน NuGet ทั้งหมด (Central Package Management)
 ├─ global.json                pin .NET SDK 10.0.404 + test runner Microsoft Testing Platform
 ├─ itext.pdfbookmark.filesplit.sln
@@ -185,7 +221,8 @@ PDF ที่สแกนเป็นรูปภาพไม่มีข้อ�
 │  ├─ scripts/                sonar-scan.ps1, Get-SonarReport.ps1, SonarEnv.ps1
 │  ├─ docs/
 │  │  ├─ COMMANDS.md             อ้างอิงคำสั่ง/option ทั้งหมด + Changelog
-│  │  └─ CODE_REVIEW_SONARQUBE.md  ผลรีวิวตามเกณฑ์ Sonar และ risk ที่ยอมรับแล้ว
+│  │  ├─ CODE_REVIEW_SONARQUBE.md  ผลรีวิวตามเกณฑ์ Sonar และ risk ที่ยอมรับแล้ว
+│  │  └─ loadtest/               ผลโหลดเทสต์ (xlsx) + Measure-SplitLoad.ps1
 │  └─ USER_GUIDE.html         คู่มือผู้ใช้ (คัดลอกไปข้าง exe ตอน build/publish)
 │
 └─ itext.pdfbookmark.filesplit.Tests/    unit/integration test (xunit.v3 บน Microsoft Testing Platform)
