@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- xunit.v3 test projects are self-hosting executables run by Microsoft Testing Platform (see global.json) -->
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>itext.pdfbookmark.filesplit.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Do not add Microsoft.NET.Test.Sdk, xunit.runner.visualstudio or coverlet.collector (VSTest only) -->
+    <PackageReference Include="xunit.v3.mtp-v2" />
+    <!-- Code coverage on MTP: VS Coverage XML for SonarQube (see scripts/sonar-scan.ps1) -->
+    <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\itext.pdfbookmark.filesplit\itext.pdfbookmark.filesplit.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

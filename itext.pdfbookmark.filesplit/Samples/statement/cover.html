@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @page { size: A4; margin: 20mm 15mm; }
+  </style>
+</head>
+<body>
+  <h1>ใบแจ้งยอดบัญชี</h1>
+  <p class="muted">รอบบัญชี {{ Period | html.escape }}</p>
+
+  <div class="box">
+    <strong>{{ Name | html.escape }}</strong><br>
+    {{ Address | html.escape | string.replace "\n" "<br>" }}<br>
+    เลขที่บัญชี {{ AccountNo | html.escape }}
+  </div>
+
+  <table>
+    <tr><td>ยอดยกมา</td><td class="num">{{ OpeningBalance | math.format "N2" }}</td></tr>
+    <tr><td>จำนวนรายการ</td><td class="num">{{ Transactions | array.size }}</td></tr>
+    <tr class="total"><td>ยอดคงเหลือ</td><td class="num">{{ grand_total.Amount ?? OpeningBalance | math.format "N2" }}</td></tr>
+    <tr><td>ชำระภายในวันที่</td><td class="num">{{ DueDate | date.to_string "%d/%m/%Y" }}</td></tr>
+  </table>
+</body>
+</html>

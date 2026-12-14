@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ใบเสร็จ/ใบนำฝากขนาดครึ่ง A4 แนวนอน — section นี้มีขนาดกระดาษของตัวเองได้ */
+    @page { size: 210mm 148mm; margin: 12mm; }
+  </style>
+</head>
+<body>
+  <h2>ใบนำฝากชำระเงิน</h2>
+  <table>
+    <tr><td>ชื่อ</td><td>{{ Name | html.escape }}</td></tr>
+    <tr><td>เลขที่บัญชี</td><td>{{ AccountNo | html.escape }}</td></tr>
+    <tr><td>รอบบัญชี</td><td>{{ Period | html.escape }}</td></tr>
+    <tr class="total"><td>จำนวนเงินที่ต้องชำระ</td><td class="num">{{ grand_total.Amount ?? OpeningBalance | math.format "N2" }} บาท</td></tr>
+    <tr><td>ชำระภายใน</td><td>{{ DueDate | date.to_string "%d/%m/%Y" }}</td></tr>
+  </table>
+  <p class="muted">เอกสารฉบับที่ {{ _index }} — {{ _file_name }}</p>
+</body>
+</html>

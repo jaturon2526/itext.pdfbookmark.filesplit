@@ -1,0 +1,35 @@
+<Project>
+  <!-- Central Package Management: every NuGet version lives here; .csproj files use <PackageReference Include="..." /> without Version -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <CentralPackageTransitivePinningEnabled>false</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <ItemGroup Label="iText (license covers 7.2.6 only - do not upgrade to 8/9)">
+    <PackageVersion Include="itext.licensing.base" Version="4.0.6" />
+    <PackageVersion Include="itext.licensing.remote" Version="4.0.6" />
+    <PackageVersion Include="itext7" Version="7.2.6" />
+    <PackageVersion Include="itext7.commons" Version="7.2.6" />
+    <PackageVersion Include="itext7.font-asian" Version="7.2.6" />
+    <PackageVersion Include="itext7.pdfcalligraph" Version="3.0.2" />
+    <PackageVersion Include="itext7.pdfhtml" Version="4.0.5" />
+    <PackageVersion Include="itext7.pdfsweep" Version="3.0.2" />
+    <!-- If this version changes, update the itext.pdf2data HintPath in itext.pdfbookmark.filesplit.csproj -->
+    <!-- 3.0.x: the installed license covers pdf2Data 3.0 only (3.1 fails with "Minor version 1 ... supported version 0") -->
+    <PackageVersion Include="itext7.pdf2data" Version="3.0.0" />
+    <PackageVersion Include="PdfiumViewer" Version="2.13.0" />
+  </ItemGroup>
+
+  <ItemGroup Label="Application">
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="10.0.0" />
+    <PackageVersion Include="Scriban" Version="7.4.0" />
+    <PackageVersion Include="MiniExcel" Version="1.46.0" />
+    <PackageVersion Include="System.Security.Cryptography.ProtectedData" Version="10.0.0" />
+    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.35.0.4138" />
+  </ItemGroup>
+
+  <ItemGroup Label="Tests (xunit.v3 on Microsoft Testing Platform v2)">
+    <PackageVersion Include="xunit.v3.mtp-v2" Version="4.0.3" />
+    <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="18.12.0" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,47 @@
+{
+  // ตัวอย่าง template แบบแยก section (วิธี B): หน้าแรก → รายการเคลื่อนไหว → ใบเสร็จ
+  "name": "Monthly statement (sample)",
+
+  // ชื่อไฟล์ผลลัพธ์ (Scriban) — ใช้ field ใดก็ได้ของข้อมูล
+  "fileName": "{{ AccountNo }}_{{ Period | string.replace '/' '-' }}.pdf",
+
+  // จัดรูปแบบตัวเลข/วันที่ตาม culture (th-TH: วันที่เป็นปี พ.ศ.)
+  "culture": "th-TH",
+
+  "data": {
+    "key": "AccountNo",
+    // CSV เป็นข้อความทั้งหมด ระบุชนิดเฉพาะ column ที่ต้องคำนวณ/จัดรูปแบบ
+    "columnTypes": {
+      "OpeningBalance": "decimal",
+      "Amount": "decimal",
+      "Date": "date",
+      "DueDate": "date"
+    }
+  },
+
+  "sections": [
+    { "name": "cover", "file": "cover.html", "pageNumber": true },
+    {
+      "name": "transactions",
+      "file": "transactions.html",
+      "skipWhenEmpty": "Transactions",
+      // แบ่งหน้าเองเพื่อทำยอดยกมา/ยอดยกไป — ลบ "paging" ออกถ้าต้องการให้ pdfHTML ตัดหน้าเอง
+      "paging": {
+        "items": "Transactions",
+        "rowsPerPage": 30,
+        "firstPageRows": 30,
+        "sumFields": [ "Amount" ],
+        "opening": { "Amount": "OpeningBalance" }
+      }
+    },
+    { "name": "receipt", "file": "receipt.html", "pageNumber": false }
+  ],
+
+  // เลขหน้าทั้งเอกสาร (ถ้าใช้ข้อความไทย ต้องระบุ "font": "fonts/THSarabunNew.ttf")
+  "pageNumber": {
+    "format": "{page} / {pages}",
+    "position": "bottom-right",
+    "fontSize": 9,
+    "margin": 20
+  }
+}

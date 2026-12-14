@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- LibraryImport (Recycle Bin ใน Pdf/SourceDisposal.cs) สร้าง marshalling code ที่ใช้ pointer ตอน compile -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- ข้อความหลัก (Localization/Messages.resx) เป็นภาษาอังกฤษ; ภาษาไทยอยู่ใน satellite assembly th\ -->
+    <NeutralLanguage>en</NeutralLanguage>
+    <!-- publish เฉพาะ resource ภาษาที่ใช้ (ไม่คัดลอก satellite assembly ภาษาอื่นของ dependency) -->
+    <SatelliteResourceLanguages>en;th</SatelliteResourceLanguages>
+    <RootNamespace>itext.pdfbookmark.filesplit</RootNamespace>
+    <AssemblyName>itext-utils</AssemblyName>
+    <Product>iText Utils</Product>
+    <!--
+      Server GC: เหมาะกับงาน parallel ที่สร้าง object จำนวนมาก (split แบบอ่านข้อความจองราว 2.7 MB ต่อหน้า)
+      - ปิด DATAS (ค่าเริ่มต้นของ Server GC ใน .NET 9+): เริ่มที่ heap เดียวแล้วค่อยปรับ ทำให้ 16 thread แย่งกัน GC
+        วัดกับไฟล์ 17,498 หน้า: อ่านข้อความ 74 วินาที → 26 วินาที
+      - เปิด concurrent (background) GC: gen2 ไม่หยุดทุก thread นาน
+    -->
+    <ServerGarbageCollection>true</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+    <GarbageCollectionAdaptationMode>0</GarbageCollectionAdaptationMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="itext.licensing.base" />
+    <PackageReference Include="itext.licensing.remote" />
+    <PackageReference Include="itext7" />
+    <PackageReference Include="itext7.commons" />
+    <PackageReference Include="itext7.font-asian" />
+    <PackageReference Include="itext7.pdfcalligraph" />
+    <PackageReference Include="itext7.pdfhtml" />
+    <!-- pdfSweep 3.0.x (คู่กับ iText 7.2) มีเฉพาะ build ของ .NET Framework — โหลดบน .NET 10 ได้ แต่ NuGet เตือน NU1701 -->
+    <PackageReference Include="itext7.pdfsweep" NoWarn="NU1701" />
+    <!-- pdf2Data 3.0.0 ตรงกับ license (3.0.x — 3.1 ใช้ไม่ได้) และ iText 7.2 (itext7 >= 7.2.0); มีเฉพาะ build ของ .NET Framework -->
+    <PackageReference Include="itext7.pdf2data" NoWarn="NU1701" />
+    <!-- PdfiumViewer มากับ pdf2data (มีเฉพาะ .NET Framework) — ประกาศตรงนี้เพื่อปิด NU1701 เฉพาะแพ็กเกจนี้ -->
+    <PackageReference Include="PdfiumViewer" NoWarn="NU1701" />
+    <!-- ใช้ ILogger เวอร์ชันใหม่แทน 5.0 ที่ iText ดึงมาเอง (ยังใช้กับ iText 7.2.6 ได้) -->
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <!-- template engine สำหรับ html2pdf (BSD-2) -->
+    <!-- 7.x: แก้ช่องโหว่ของ 6.x (GHSA-5wr9-m6jw-xx44 ฯลฯ) -->
+    <PackageReference Include="Scriban" />
+    <!-- อ่าน Excel แบบ stream (Apache-2.0) -->
+    <PackageReference Include="MiniExcel" />
+    <!-- Windows DPAPI for license.dat encryption -->
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" />
+	<PackageReference Include="SonarAnalyzer.CSharp">
+	  <PrivateAssets>all</PrivateAssets>
+	  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- ตัวอย่าง template/data: คัดลอกไปโฟลเดอร์ output ตอน build/publish -->
+    <None Update="Samples\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <!-- คู่มือการใช้งาน: คัดลอกไปไว้ข้าง itext-utils.exe -->
+    <None Update="USER_GUIDE.html" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      itext7.pdf2data 3.x มีโฟลเดอร์ Build/ (props สำหรับคัดลอก pdfium.dll) ที่ NuGet ถือว่าใช้ได้กับทุก framework
+      จึงไม่ fallback ไปใช้ lib/net461 ให้ → itext.pdf2data.dll ไม่ถูกอ้างอิง (error CS0234 'Pdf2Data')
+      อ้างอิง DLL ตรงจาก NuGet cache แทน — ถ้าเปลี่ยนเวอร์ชัน pdf2data ต้องแก้ path นี้ด้วย
+    -->
+    <Reference Include="itext.pdf2data">
+      <HintPath>$(NuGetPackageRoot)itext7.pdf2data\3.0.0\lib\net461\itext.pdf2data.dll</HintPath>
+      <Private>true</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- ให้โปรเจกต์เทสต์เรียกคลาส internal ได้ (เช่น SplitIndexFile, SplitPlanner) -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="itext.pdfbookmark.filesplit.Tests" />
+  </ItemGroup>
+
+</Project>

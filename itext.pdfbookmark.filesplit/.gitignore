@@ -1,0 +1,15 @@
+# ---- iText license: ห้าม commit ----
+License/
+*license*.json
+secret.key
+license.dat
+
+# ---- build output ----
+bin/
+obj/
+.vs/
+*.user
+
+# ---- ไฟล์สำรองจากการรีวิว SonarQube (เก็บไว้ในเครื่อง ไม่เข้า repo) ----
+_backup-*.tgz
+*.bak-*

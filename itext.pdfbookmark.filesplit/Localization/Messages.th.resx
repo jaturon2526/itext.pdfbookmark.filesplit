@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Arg_NumberRange" xml:space="preserve"><value>--{0} ต้องเป็นตัวเลข {1}-{2}</value></data>
+  <data name="Arg_OptionNeedsValue" xml:space="preserve"><value>option --{0} ต้องระบุค่า</value></data>
+  <data name="Arg_PathHasQuote" xml:space="preserve"><value>--{0} มีเครื่องหมาย " ปนอยู่: {1}
+มักเกิดจาก \ ตัวสุดท้ายก่อนเครื่องหมายคำพูด เช่น "D:\out\" — ให้ตัด \ ท้าย path ออก หรือใช้ / แทน</value></data>
+  <data name="Arg_Required" xml:space="preserve"><value>ต้องระบุ --{0}</value></data>
+  <data name="Arg_UnknownOption" xml:space="preserve"><value>ไม่รู้จัก option '{0}'</value></data>
+  <data name="Batch_FileResult" xml:space="preserve"><value>ผลไฟล์นี้: สร้าง {0:N0}/{1:N0} ไฟล์, ล้มเหลว {2:N0} → {3}</value></data>
+  <data name="Batch_FolderNeedsOutput" xml:space="preserve"><value>เมื่อ input เป็นโฟลเดอร์ ต้องระบุ --output-path เป็นโฟลเดอร์ปลายทาง</value></data>
+  <data name="Batch_InputMissing" xml:space="preserve"><value>ไม่พบไฟล์หรือโฟลเดอร์ input: {0}</value></data>
+  <data name="Batch_JobFailed" xml:space="preserve"><value>{0} '{1}' ไม่สำเร็จ</value></data>
+  <data name="Batch_NoPdf" xml:space="preserve"><value>ไม่พบไฟล์ .pdf ใน {0}</value></data>
+  <data name="Batch_SourceFailed" xml:space="preserve"><value>แยก '{0}' ไม่สำเร็จ ({1}): {2}</value></data>
+  <data name="Cli_CommandFailed" xml:space="preserve"><value>คำสั่ง '{0}' ทำงานไม่สำเร็จ: {1}</value></data>
+  <data name="Cli_UnknownCommand" xml:space="preserve"><value>ไม่รู้จักคำสั่ง '{0}'</value></data>
+  <data name="Cmd_Decrypt_Desc" xml:space="preserve"><value>ถอดรหัสผ่าน PDF (ต้องใช้รหัส owner/admin) หรือดูสถานะการเข้ารหัส</value></data>
+  <data name="Cmd_Encrypt_Desc" xml:space="preserve"><value>ใส่รหัสผ่าน PDF (รหัสเดียว หรือแยกรหัส admin / รหัสเปิดอ่าน) และกำหนดสิทธิ์</value></data>
+  <data name="Cmd_Extract_Desc" xml:space="preserve"><value>ดึงค่าจากตำแหน่งที่กำหนดในหน้า PDF เป็น JSON / CSV / Excel / TXT (ตัวอ่านของโปรแกรมเอง แก้ภาษาไทยแล้ว ไม่ต้องใช้ license pdf2Data)</value></data>
+  <data name="Cmd_Fonts_Desc" xml:space="preserve"><value>แสดงรายชื่อฟอนต์ในเครื่อง และอัปเดตรายชื่อหลังติดตั้งฟอนต์ใหม่</value></data>
+  <data name="Cmd_Fonts_Menu" xml:space="preserve"><value>Fonts (รายชื่อ / อัปเดตฟอนต์)</value></data>
+  <data name="Cmd_Help_Desc" xml:space="preserve"><value>แสดงวิธีใช้งาน</value></data>
+  <data name="Cmd_Html2Pdf_Desc" xml:space="preserve"><value>แปลง HTML เป็น PDF ด้วย pdfHTML (ไฟล์ HTML หรือ template + data)</value></data>
+  <data name="Cmd_InstallLicense_Desc" xml:space="preserve"><value>ติดตั้งไฟล์ license (.json) แบบเข้ารหัส</value></data>
+  <data name="Cmd_Pdf2Data_Desc" xml:space="preserve"><value>ดึงข้อมูลจาก PDF ตาม template ของ iText pdf2Data 3.x เป็น JSON / XML</value></data>
+  <data name="Cmd_Pdf2Html_Desc" xml:space="preserve"><value>แปลง PDF เป็น HTML (ข้อความพร้อมตำแหน่ง)</value></data>
+  <data name="Cmd_Redact_Desc" xml:space="preserve"><value>เซ็นเซอร์ (redact) ข้อมูลใน PDF ด้วย pdfSweep: ระบุพื้นที่ และ/หรือ regex</value></data>
+  <data name="Cmd_SetLogPath_Desc" xml:space="preserve"><value>กำหนดโฟลเดอร์ log (โปรแกรม + iText) และโฟลเดอร์ license usage report</value></data>
+  <data name="Cmd_Split_Desc" xml:space="preserve"><value>แยกไฟล์ PDF ตาม bookmark หรือข้อความในกรอบที่กำหนด</value></data>
+  <data name="Cmd_Watermark_Desc" xml:space="preserve"><value>ใส่ลายน้ำข้อความ (รองรับภาษาไทย, ฟอนต์ในเครื่องหรือไฟล์ฟอนต์)</value></data>
+  <data name="Common_FolderNeedsFolderOutput" xml:space="preserve"><value>เมื่อ input เป็นโฟลเดอร์ --output-path ต้องเป็นโฟลเดอร์</value></data>
+  <data name="Common_MoreFilesInLog" xml:space="preserve"><value>... และอีก {0:N0} ไฟล์ (ดูใน log)</value></data>
+  <data name="Common_No" xml:space="preserve"><value>ไม่มี</value></data>
+  <data name="Common_Yes" xml:space="preserve"><value>มี</value></data>
+  <data name="Config_ReadFailed" xml:space="preserve"><value>อ่าน config ไม่ได้ ({0}): {1} — ใช้ค่าเริ่มต้นแทน</value></data>
+  <data name="Data_DetailFormat" xml:space="preserve"><value>--detail ต้องเป็นรูปแบบ name=path (ได้ '{0}')</value></data>
+  <data name="Data_DetailLoaded" xml:space="preserve"><value>โหลด detail '{0}': {1:N0} แถว, {2:N0} key</value></data>
+  <data name="Data_DetailNeedsKey" xml:space="preserve"><value>มี --detail ต้องระบุ key (--key หรือ data.key ใน template.json)</value></data>
+  <data name="Data_DetailNotSorted" xml:space="preserve"><value>--data-sorted: detail '{0}' ไม่ได้เรียงตาม {1} ('{2}' มาก่อน '{3}')</value></data>
+  <data name="Data_DetailOrphans" xml:space="preserve"><value>detail '{0}' มี {1:N0} แถวที่ไม่มี key ใน master (ไม่ถูกใช้)</value></data>
+  <data name="Data_DetailUnusedKeys" xml:space="preserve"><value>detail '{0}' มี {1:N0} key ที่ไม่มีใน master (ไม่ถูกใช้)</value></data>
+  <data name="Data_DuplicateColumn" xml:space="preserve"><value>{0}: ชื่อ column ซ้ำ '{1}'</value></data>
+  <data name="Data_FileMissing" xml:space="preserve"><value>ไม่พบไฟล์ข้อมูล: {0}</value></data>
+  <data name="Data_JsonLineError" xml:space="preserve"><value>{0} บรรทัด {1}: {2}</value></data>
+  <data name="Data_JsonNoDetail" xml:space="preserve"><value>ข้อมูล JSON ซ้อนรายการได้ในตัว ไม่ต้องใช้ --detail</value></data>
+  <data name="Data_JsonObjectRequired" xml:space="preserve"><value>ต้องเป็น JSON object</value></data>
+  <data name="Data_KeyColumnMissing" xml:space="preserve"><value>ไม่พบ column key '{0}' ใน {1}</value></data>
+  <data name="Data_MasterNotSorted" xml:space="preserve"><value>--data-sorted: master ไม่ได้เรียงตาม {0} ('{1}' มาก่อน '{2}')</value></data>
+  <data name="Decrypt_NeedPassword" xml:space="preserve"><value>ต้องระบุ --password (รหัส owner) หรือใช้ --info เพื่อดูสถานะการเข้ารหัส</value></data>
+  <data name="Decrypt_NeedsPassword" xml:space="preserve"><value>ไฟล์นี้ต้องใช้รหัสผ่านในการเปิด — ระบุ --password</value></data>
+  <data name="Disposal_Keep" xml:space="preserve"><value>เก็บไว้ที่เดิม</value></data>
+  <data name="Disposal_MoveFailed" xml:space="preserve"><value>ย้ายต้นฉบับ '{0}' ไม่สำเร็จ (ยังอยู่ที่เดิม): {1}</value></data>
+  <data name="Disposal_MoveTo" xml:space="preserve"><value>ย้ายไป {0}</value></data>
+  <data name="Disposal_Moved" xml:space="preserve"><value>ย้ายต้นฉบับไปที่: {0}</value></data>
+  <data name="Disposal_NoFreeName" xml:space="preserve"><value>หาชื่อไฟล์ว่างใน {0} ไม่ได้ (ลองครบ {1:N0} ชื่อ)</value></data>
+  <data name="Disposal_NoRecycleBin" xml:space="preserve"><value>drive นี้ไม่มี Recycle Bin (network/UNC/removable) จึงไม่ลบ — ใช้ --move-source-to แทน</value></data>
+  <data name="Disposal_NotDeleted" xml:space="preserve"><value>ไม่ลบต้นฉบับ '{0}': {1}</value></data>
+  <data name="Disposal_Recycle" xml:space="preserve"><value>ส่งเข้า Recycle Bin</value></data>
+  <data name="Disposal_RecycleFailed" xml:space="preserve"><value>ส่งเข้า Recycle Bin ไม่สำเร็จ (ไฟล์อาจถูกเปิดค้าง)</value></data>
+  <data name="Disposal_RecycleFailedLog" xml:space="preserve"><value>ส่งต้นฉบับ '{0}' เข้า Recycle Bin ไม่สำเร็จ (ยังอยู่ที่เดิม — อาจถูกเปิดค้างโดยโปรแกรมอื่น)</value></data>
+  <data name="Disposal_Recycled" xml:space="preserve"><value>ส่งต้นฉบับเข้า Recycle Bin: {0}</value></data>
+  <data name="Encrypt_BadAlgorithm" xml:space="preserve"><value>--algorithm ไม่รองรับ '{0}' (ใช้ aes256, aes128)</value></data>
+  <data name="Encrypt_NeedPassword" xml:space="preserve"><value>ต้องระบุ --password หรือ --owner-password / --user-password</value></data>
+  <data name="Encrypt_NoUserPassword" xml:space="preserve"><value>--no-user-password: ทุกคนเปิดอ่านได้โดยไม่ต้องใส่รหัส แต่ถูกจำกัดสิทธิ์ตาม --permissions</value></data>
+  <data name="Encrypt_NonAsciiPassword" xml:space="preserve"><value>รหัสผ่านมีอักษรที่ไม่ใช่ภาษาอังกฤษ — โปรแกรมอ่าน PDF บางตัวอาจเปิดไม่ได้ แนะนำให้ใช้ aes256 หรือรหัสภาษาอังกฤษ</value></data>
+  <data name="Encrypt_Permissions" xml:space="preserve"><value>สิทธิ์ที่อนุญาต: {0} | {1}</value></data>
+  <data name="Encrypt_Rc4Removed" xml:space="preserve"><value>--algorithm rc4 ถูกถอดออกแล้วเพราะ RC4 ไม่ปลอดภัย ใช้ aes256 (ค่าเริ่มต้น) หรือ aes128 สำหรับโปรแกรมรุ่นเก่า</value></data>
+  <data name="Encrypt_SamePasswords" xml:space="preserve"><value>รหัสเปิดอ่านและรหัส admin เป็นรหัสเดียวกัน — คนที่มีรหัสจะได้สิทธิ์เต็ม (--permissions ไม่มีผลกับเขา) ถ้าต้องการจำกัดสิทธิ์ผู้อ่าน ให้ใช้ --user-password แยก หรือ --no-user-password</value></data>
+  <data name="Extract_BadFormat" xml:space="preserve"><value>--format &apos;{0}&apos; ไม่ถูกต้อง (ใช้ json, csv, xlsx หรือ txt)</value></data>
+  <data name="Extract_BadRegex" xml:space="preserve"><value>regex &apos;{0}&apos; ไม่ถูกต้อง: {1}</value></data>
+  <data name="Extract_Cancelled" xml:space="preserve"><value>ยกเลิกแล้ว — ไม่ได้เขียนไฟล์ผลลัพธ์</value></data>
+  <data name="Extract_CtrlC" xml:space="preserve"><value>กำลังหยุดหลังอ่านหน้าที่ค้างอยู่ (จะไม่เขียนไฟล์ผลลัพธ์)...</value></data>
+  <data name="Extract_Done" xml:space="preserve"><value>extract เสร็จ: {0:N0} ไฟล์ → {1:N0} แถว, ล้มเหลว {2:N0} ({3:N1}s)</value></data>
+  <data name="Extract_FieldDuplicate" xml:space="preserve"><value>ชื่อ field &apos;{0}&apos; ซ้ำ</value></data>
+  <data name="Extract_FieldFileEmpty" xml:space="preserve"><value>{0} ไม่มี field (บรรทัดละ 1 field: page:left,top,width,height | ชื่อ | regex)</value></data>
+  <data name="Extract_FieldFileMissing" xml:space="preserve"><value>ไม่พบไฟล์ field: {0}</value></data>
+  <data name="Extract_FieldFormat" xml:space="preserve"><value>รูปแบบต้องเป็น pages:left,top,width,height | ชื่อ | regex (regex ไม่บังคับ) เช่น 1:63,86,190,14 | FullName</value></data>
+  <data name="Extract_FieldLine" xml:space="preserve"><value>{0} บรรทัด {1}: {2}</value></data>
+  <data name="Extract_FieldNoName" xml:space="preserve"><value>ชื่อ field (คอลัมน์ที่ 2) ว่าง</value></data>
+  <data name="Extract_FieldPage" xml:space="preserve"><value>หน้า &apos;{0}&apos; ไม่ถูกต้อง (ใช้ N, last, last-K, ช่วงเช่น 1-3 หรือ 2-last, N- หรือ *)</value></data>
+  <data name="Extract_FieldReserved" xml:space="preserve"><value>ชื่อ &apos;{0}&apos; ใช้ไม่ได้ (ผลลัพธ์มีคอลัมน์ {1} อยู่แล้ว)</value></data>
+  <data name="Extract_FieldStat" xml:space="preserve"><value>  {0}: เจอค่า {1:N0}/{2:N0} แถว</value></data>
+  <data name="Extract_LeadingSkipped" xml:space="preserve"><value>ข้าม {0:N0} หน้าก่อนเจอค่าแรกของ --record-by (หน้าปก)</value></data>
+  <data name="Extract_NameClash" xml:space="preserve"><value>ชื่อ &apos;{0}&apos; ใช้ทั้งเป็น field และตาราง</value></data>
+  <data name="Extract_NeedFormat" xml:space="preserve"><value>ไม่รู้รูปแบบจาก &apos;{0}&apos; — ใช้ชื่อไฟล์ .json, .csv, .xlsx หรือ .txt หรือระบุ --format</value></data>
+  <data name="Extract_OneRecordPerFile" xml:space="preserve"><value>1 ไฟล์ = 1 แถว</value></data>
+  <data name="Extract_ProbeEmptyRegion" xml:space="preserve"><value>(ไม่มีข้อความในกรอบ)</value></data>
+  <data name="Extract_ProbeField" xml:space="preserve"><value>  {0} [หน้า {1}] {2} {3} | {4}</value></data>
+  <data name="Extract_ProbeMoreRows" xml:space="preserve"><value>      ... อีก {0:N0} แถว</value></data>
+  <data name="Extract_ProbeNeedsFile" xml:space="preserve"><value>--probe ต้องระบุ --input-file เป็นไฟล์ PDF ไฟล์เดียว: {0}</value></data>
+  <data name="Extract_ProbeNoRecords" xml:space="preserve"><value>(ไม่มีรายการที่เริ่มในหน้าที่ระบุ — ตรวจ --record-by และเลขหน้า)</value></data>
+  <data name="Extract_ProbeRecord" xml:space="preserve"><value>--- รายการ {0} (หน้า {1}-{2})</value></data>
+  <data name="Extract_ProbeRegion" xml:space="preserve"><value>      ข้อความในกรอบ: {0}</value></data>
+  <data name="Extract_ProbeRegionNeedsProbe" xml:space="preserve"><value>--{0} ใช้ได้เฉพาะคู่กับ --{1}</value></data>
+  <data name="Extract_ProbeTable" xml:space="preserve"><value>  ตาราง {0}: {1:N0} แถว — {2}</value></data>
+  <data name="Extract_ProbeWordsPage" xml:space="preserve"><value>--- หน้า {0} — top | x:คำ ({1}, x วัดจากขอบซ้ายของหน้า)</value></data>
+  <data name="Extract_RecordByNoMatch" xml:space="preserve"><value>{0}: ไม่มีหน้าไหนที่ field {1} (--record-by) มีค่า — ไฟล์นี้ไม่มีแถว</value></data>
+  <data name="Extract_RecordByPage" xml:space="preserve"><value>field ของ --record-by &apos;{0}&apos; ต้องมีบรรทัดเดียวและอยู่หน้า 1 เท่านั้น (หน้า: {1})</value></data>
+  <data name="Extract_RecordByUnknown" xml:space="preserve"><value>--record-by &apos;{0}&apos; ไม่มีในไฟล์ field (field ที่มี: {1})</value></data>
+  <data name="Extract_Start" xml:space="preserve"><value>extract: {0}, {1} field, {2} ตาราง, แถว: {3}</value></data>
+  <data name="Extract_TableBlockColumns" xml:space="preserve"><value>ตาราง &apos;{0}&apos; ถูกกำหนดซ้ำด้วยคอลัมน์ที่ต่างกัน (ต้องเป็น: {1})</value></data>
+  <data name="Extract_TableColumnOrder" xml:space="preserve"><value>ค่า x ของคอลัมน์ต้องเพิ่มขึ้นจากซ้ายไปขวาและอยู่ในกรอบ</value></data>
+  <data name="Extract_TableColumns" xml:space="preserve"><value>คอลัมน์ &apos;{0}&apos; ไม่ถูกต้อง (ใช้ ชื่อ=x เช่น Month=46)</value></data>
+  <data name="Extract_TableFormat" xml:space="preserve"><value>รูปแบบต้องเป็น table ชื่อ | pages:left,top,width,height | Col=x, Col=x, ... | คอลัมน์หลัก | regex (2 ช่องท้ายไม่บังคับ)</value></data>
+  <data name="Extract_TableKeyUnknown" xml:space="preserve"><value>คอลัมน์หลัก &apos;{0}&apos; ไม่มีในตาราง ({1})</value></data>
+  <data name="Extract_TableName" xml:space="preserve"><value>ชื่อตาราง &apos;{0}&apos; ไม่ถูกต้อง (1-{1} ตัวอักษร ห้ามมี [ ] : * ? / \ และห้ามใช้ {2})</value></data>
+  <data name="Extract_TableReserved" xml:space="preserve"><value>ชื่อคอลัมน์ &apos;{0}&apos; ใช้ไม่ได้ (ตารางลูกมี {1} อยู่แล้ว)</value></data>
+  <data name="Extract_TableStat" xml:space="preserve"><value>  ตาราง {0}: {1:N0} แถว (รายการที่ไม่มีแถว {2:N0})</value></data>
+  <data name="Extract_Written" xml:space="preserve"><value>เขียน {0} แล้ว</value></data>
+  <data name="File_DeleteFailed" xml:space="preserve"><value>ลบไฟล์ที่สร้างไม่สำเร็จไม่ได้: {0} ({1})</value></data>
+  <data name="File_OutputIsInput" xml:space="preserve"><value>ไฟล์ปลายทางต้องไม่ใช่ไฟล์ต้นฉบับ: {0}</value></data>
+  <data name="Fonts_CacheReadFailed" xml:space="preserve"><value>อ่าน {0} ไม่ได้ ({1}) — อ่านฟอนต์ใหม่</value></data>
+  <data name="Fonts_CacheTime" xml:space="preserve"><value>รายชื่อเก็บไว้เมื่อ {0:dd/MM/yyyy HH:mm} ({1})</value></data>
+  <data name="Fonts_FileGone" xml:space="preserve"><value>ไม่พบไฟล์ {0} — กำลังอ่านฟอนต์ในเครื่องใหม่...</value></data>
+  <data name="Fonts_Folders" xml:space="preserve"><value>โฟลเดอร์ที่อ่าน: {0}</value></data>
+  <data name="Fonts_Found" xml:space="preserve"><value>พบ {0:N0} ฟอนต์{1} — ใช้ชื่อในคอลัมน์ Family หรือ Font name กับ --font ได้</value></data>
+  <data name="Fonts_Matching" xml:space="preserve"><value> ที่ตรงกับ '{0}'</value></data>
+  <data name="Fonts_NotFound" xml:space="preserve"><value>ไม่พบฟอนต์ '{0}' ในเครื่อง</value></data>
+  <data name="Fonts_NotFoundHint" xml:space="preserve"><value> — ดูรายชื่อด้วยคำสั่ง fonts, อัปเดตด้วย fonts --refresh หรือใช้ --font-file</value></data>
+  <data name="Fonts_NotInCache" xml:space="preserve"><value>ไม่พบฟอนต์ '{0}' ในรายชื่อที่เก็บไว้ — กำลังอ่านฟอนต์ในเครื่องใหม่...</value></data>
+  <data name="Fonts_ReadFailed" xml:space="preserve"><value>อ่านฟอนต์ไม่ได้: {0} ({1})</value></data>
+  <data name="Fonts_RefreshHint" xml:space="preserve"><value>ติดตั้งฟอนต์ใหม่แล้วไม่เห็นในรายชื่อ ให้รัน: fonts --refresh</value></data>
+  <data name="Fonts_Refreshed" xml:space="preserve"><value>อัปเดตรายชื่อฟอนต์แล้ว: {0:N0} ตัว</value></data>
+  <data name="Fonts_SaveFailed" xml:space="preserve"><value>บันทึกรายชื่อฟอนต์ไม่ได้: {0}</value></data>
+  <data name="Fonts_Saved" xml:space="preserve"><value>บันทึกรายชื่อฟอนต์ {0:N0} ตัว: {1}</value></data>
+  <data name="Fonts_Scanning" xml:space="preserve"><value>กำลังอ่านรายชื่อฟอนต์ในเครื่อง (ทำครั้งแรกครั้งเดียว)...</value></data>
+  <data name="Fonts_Similar" xml:space="preserve"><value> (ใกล้เคียง: {0})</value></data>
+  <data name="Help_CommandDetails" xml:space="preserve"><value>ดูรายละเอียดแต่ละคำสั่ง: {0} help &lt;command&gt;  หรือ  {0} &lt;command&gt; --help</value></data>
+  <data name="Help_ExitCodes" xml:space="preserve"><value>Exit codes  : 0 = สำเร็จ, 1 = error, 2 = argument ไม่ถูกต้อง, 3 = license error, 4 = ยกเลิก (Ctrl+C)</value></data>
+  <data name="Help_Language" xml:space="preserve"><value>Language    : --lang en|th (ค่าเริ่มต้น en ใช้ได้กับทุกคำสั่งและเมนู)</value></data>
+  <data name="Help_NoArgsMenu" xml:space="preserve"><value>(ไม่ใส่ argument = เปิดเมนู)</value></data>
+  <data name="Help_OptionAliases" xml:space="preserve"><value>ชื่อเรียกอื่นของ option:</value></data>
+  <data name="Html2Pdf_ChooseMode" xml:space="preserve"><value>ระบุอย่างใดอย่างหนึ่ง: --input-file (แปลงไฟล์ HTML) หรือ --template + --data (สร้างจาก template)</value></data>
+  <data name="Html2Pdf_CtrlC" xml:space="preserve"><value>ได้รับ Ctrl+C — กำลังหยุดหลังเอกสารที่กำลังสร้างเสร็จ</value></data>
+  <data name="Html2Pdf_Done" xml:space="preserve"><value>แปลงเสร็จ {0:N0}/{1:N0} ไฟล์ ({2:N1}s)</value></data>
+  <data name="Html2Pdf_DryRun" xml:space="preserve"><value>dry-run: ข้อมูล {0:N0} เอกสาร ({1:N1}s) — ไม่ได้สร้าง PDF</value></data>
+  <data name="Html2Pdf_FontDirMissing" xml:space="preserve"><value>ไม่พบโฟลเดอร์ฟอนต์: {0}</value></data>
+  <data name="Html2Pdf_FontsLoaded" xml:space="preserve"><value>โหลดฟอนต์จาก {0}: {1} ไฟล์</value></data>
+  <data name="Html2Pdf_NeedData" xml:space="preserve"><value>โหมด template ต้องระบุ --data</value></data>
+  <data name="Html2Pdf_NeedOutput" xml:space="preserve"><value>โหมด template ต้องระบุ --output-path (โฟลเดอร์)</value></data>
+  <data name="Html2Pdf_NoFonts" xml:space="preserve"><value>ไม่ได้ระบุ --font-dir หรือ --system-fonts — ถ้า HTML มีภาษาไทย ตัวอักษรอาจไม่แสดง</value></data>
+  <data name="Html2Pdf_NoHtml" xml:space="preserve"><value>ไม่พบไฟล์ .html / .htm ใน {0}</value></data>
+  <data name="Html2Pdf_Start" xml:space="preserve"><value>HTML → PDF: {0:N0} ไฟล์</value></data>
+  <data name="Html2Pdf_SumElapsed" xml:space="preserve"><value>เวลาที่ใช้      : {0:hh\:mm\:ss} ({1:N1} ไฟล์/วินาที)</value></data>
+  <data name="Html2Pdf_SumFailed" xml:space="preserve"><value>ล้มเหลว       : {0:N0}</value></data>
+  <data name="Html2Pdf_SumSucceeded" xml:space="preserve"><value>สำเร็จ        : {0:N0}</value></data>
+  <data name="Html2Pdf_SumTotal" xml:space="preserve"><value>เอกสารทั้งหมด : {0:N0}</value></data>
+  <data name="Html_Done" xml:space="preserve"><value>แปลงเสร็จ {0}/{1} หน้า: {2}</value></data>
+  <data name="Html_FontNameFailed" xml:space="preserve"><value>อ่านชื่อฟอนต์ไม่ได้: {0}</value></data>
+  <data name="Html_Rotated" xml:space="preserve"><value>หน้า {0} ถูก rotate {1}° — ตำแหน่งข้อความอาจไม่ตรง</value></data>
+  <data name="Html_Start" xml:space="preserve"><value>เริ่มแปลง PDF เป็น HTML: {0}</value></data>
+  <data name="Index_BadRange" xml:space="preserve"><value>ช่วงหน้า {0}-{1} ไม่ถูกต้อง (ไฟล์มี {2:N0} หน้า)</value></data>
+  <data name="Index_Invalid" xml:space="preserve"><value>index file มีข้อมูลไม่ถูกต้อง {0:N0} บรรทัด — ยังไม่ได้สร้างไฟล์ใดๆ</value></data>
+  <data name="Index_LineError" xml:space="preserve"><value>บรรทัด {0}: {1}</value></data>
+  <data name="Index_MoreLines" xml:space="preserve"><value>  ... และอีก {0:N0} บรรทัด</value></data>
+  <data name="Index_NoFileName" xml:space="preserve"><value>ไม่มีชื่อไฟล์</value></data>
+  <data name="Index_NotFound" xml:space="preserve"><value>ไม่พบ index file: {0}</value></data>
+  <data name="Index_PageNotNumber" xml:space="preserve"><value>เลขหน้าไม่ใช่ตัวเลข ('{0}', '{1}')</value></data>
+  <data name="Index_TooFewFields" xml:space="preserve"><value>ต้องมีอย่างน้อย {0} ช่อง (filename, start page, end page)</value></data>
+  <data name="Info_Encryption" xml:space="preserve"><value>การเข้ารหัส  : {0}</value></data>
+  <data name="Info_File" xml:space="preserve"><value>ไฟล์        : {0}</value></data>
+  <data name="Info_FullPermission" xml:space="preserve"><value>รหัส owner / สิทธิ์เต็ม</value></data>
+  <data name="Info_LimitedPermission" xml:space="preserve"><value>รหัสผู้ใช้ / ไม่มีรหัส (สิทธิ์จำกัด)</value></data>
+  <data name="Info_NotEncrypted" xml:space="preserve"><value>การเข้ารหัส  : ไม่ได้เข้ารหัส</value></data>
+  <data name="Info_OpenedWith" xml:space="preserve"><value>เปิดด้วย     : {0}</value></data>
+  <data name="Info_OtherAlgorithm" xml:space="preserve"><value>อื่นๆ ({0})</value></data>
+  <data name="Info_Pages" xml:space="preserve"><value>จำนวนหน้า   : {0:N0}</value></data>
+  <data name="Info_Permissions" xml:space="preserve"><value>สิทธิ์ที่อนุญาต: {0}</value></data>
+  <data name="Inputs_FolderMissing" xml:space="preserve"><value>ไม่พบโฟลเดอร์ input: {0}</value></data>
+  <data name="Inputs_PatternEmpty" xml:space="preserve"><value>--file-pattern ว่างเปล่า</value></data>
+  <data name="Inputs_PatternHasPath" xml:space="preserve"><value>--file-pattern ใช้กับชื่อไฟล์เท่านั้น (ห้ามมี / หรือ \): {0}</value></data>
+  <data name="InstallLicense_NeedFile" xml:space="preserve"><value>ต้องระบุ --file &lt;license.json&gt; (หรือใช้ --status / --remove)</value></data>
+  <data name="Key_DecryptFailed" xml:space="preserve"><value>ถอดรหัส secret.key เดิมไม่ได้ (ไฟล์เสียหายหรือถูกคัดลอกมาจากเครื่องอื่น) — ต้องติดตั้ง license ใหม่</value></data>
+  <data name="Key_Missing" xml:space="preserve"><value>license.dat รูปแบบเดิมต้องใช้ secret.key แต่ไม่พบ ({0}) — ต้องติดตั้ง license ใหม่</value></data>
+  <data name="Lang_MissingValue" xml:space="preserve"><value>--{0} ต้องระบุค่า ({1})</value></data>
+  <data name="Lang_Unsupported" xml:space="preserve"><value>--lang ไม่รองรับค่า '{0}' (รองรับ: {1})</value></data>
+  <data name="License_DpapiWindowsOnly" xml:space="preserve"><value>ระบบ license ใช้ Windows DPAPI จึงรองรับเฉพาะ Windows</value></data>
+  <data name="License_FileMissing" xml:space="preserve"><value>ไม่พบไฟล์ license: {0}</value></data>
+  <data name="License_Installed" xml:space="preserve"><value>ติดตั้ง license เรียบร้อย: {0}</value></data>
+  <data name="License_LoadFailed" xml:space="preserve"><value>iText โหลด license ไม่สำเร็จ: {0}</value></data>
+  <data name="License_Loaded" xml:space="preserve"><value>โหลด iText license สำเร็จ</value></data>
+  <data name="License_NotInstalled" xml:space="preserve"><value>ยังไม่ได้ติดตั้ง iText license (ใช้คำสั่ง install-license) — ทำงานต่อในโหมด AGPL</value></data>
+  <data name="License_NotJson" xml:space="preserve"><value>ไฟล์ license ไม่ใช่ JSON ที่ถูกต้อง: {0}</value></data>
+  <data name="License_Removed" xml:space="preserve"><value>ลบ license แล้ว</value></data>
+  <data name="License_ReportingFailed" xml:space="preserve"><value>ตั้งค่า local reporting ที่ '{0}' ไม่สำเร็จ: {1}</value></data>
+  <data name="License_SourceStillThere" xml:space="preserve"><value>ไฟล์ต้นฉบับยังอยู่ที่ {0} — ควรย้ายไปเก็บที่ปลอดภัยหรือลบทิ้ง</value></data>
+  <data name="License_StatusDecrypt" xml:space="preserve"><value>ถอดรหัส     : ได้</value></data>
+  <data name="License_StatusInstalled" xml:space="preserve"><value>license     : ติดตั้งเมื่อ {0:dd.MM.yyyy HH:mm:ss}</value></data>
+  <data name="License_StatusLegacyKey" xml:space="preserve"><value>secret.key  : ยังมีอยู่ (รูปแบบเดิม) — จะถูกลบอัตโนมัติหลัง migrate license</value></data>
+  <data name="License_StatusNone" xml:space="preserve"><value>license     : ยังไม่ได้ติดตั้ง</value></data>
+  <data name="License_StatusProtection" xml:space="preserve"><value>protection  : Windows DPAPI (LocalMachine)</value></data>
+  <data name="License_Testing" xml:space="preserve"><value>ทดสอบโหลด license ...</value></data>
+  <data name="License_Valid" xml:space="preserve"><value>license ใช้งานได้</value></data>
+  <data name="License_WindowsOnly" xml:space="preserve"><value>ระบบ license รองรับเฉพาะ Windows — ทำงานต่อโดยไม่โหลด license</value></data>
+  <data name="LogPath_Default" xml:space="preserve"><value> (ค่าเริ่มต้น)</value></data>
+  <data name="LogPath_NeedPath" xml:space="preserve"><value>ต้องระบุ --path และ/หรือ --report-path (หรือใช้ --show / --reset)</value></data>
+  <data name="LogPath_NotWritable" xml:space="preserve"><value>เขียนไฟล์ลงโฟลเดอร์ '{0}' ไม่ได้: {1}</value></data>
+  <data name="LogPath_SameFolder" xml:space="preserve"><value>--path และ --report-path ควรเป็นคนละโฟลเดอร์</value></data>
+  <data name="Log_CreateFailed" xml:space="preserve"><value>สร้าง log ที่ '{0}' ไม่ได้: {1} (ทำงานต่อโดยไม่เขียน log)</value></data>
+  <data name="Log_WriteFailed" xml:space="preserve"><value>เขียน log ไม่ได้ ({0}): {1} — ทำงานต่อโดยไม่บันทึก log บางส่วน</value></data>
+  <data name="Manifest_DuplicateSection" xml:space="preserve"><value>ชื่อ section ซ้ำ: {0}</value></data>
+  <data name="Manifest_Empty" xml:space="preserve"><value>template.json ว่าง</value></data>
+  <data name="Manifest_FirstPageRows" xml:space="preserve"><value>section '{0}': paging.firstPageRows ต้องมากกว่า 0</value></data>
+  <data name="Manifest_Invalid" xml:space="preserve"><value>template.json ไม่ถูกต้อง: {0}</value></data>
+  <data name="Manifest_Missing" xml:space="preserve"><value>ไม่พบ {0}: {1}</value></data>
+  <data name="Manifest_NoSections" xml:space="preserve"><value>template.json ต้องมี sections อย่างน้อย 1 ส่วน</value></data>
+  <data name="Manifest_PageFontMissing" xml:space="preserve"><value>ไม่พบฟอนต์เลขหน้า: {0}</value></data>
+  <data name="Manifest_PagingItems" xml:space="preserve"><value>section '{0}': paging.items ต้องระบุชื่อรายการ เช่น "transactions"</value></data>
+  <data name="Manifest_RowsPerPage" xml:space="preserve"><value>section '{0}': paging.rowsPerPage ต้องมากกว่า 0</value></data>
+  <data name="Manifest_SectionFileMissing" xml:space="preserve"><value>ไม่พบไฟล์ของ section '{0}': {1}</value></data>
+  <data name="Manifest_SectionNoFile" xml:space="preserve"><value>section '{0}' ไม่ได้ระบุ file</value></data>
+  <data name="Menu_Cancelled" xml:space="preserve"><value>ยกเลิก</value></data>
+  <data name="Menu_Choose" xml:space="preserve"><value>เลือกเมนู: </value></data>
+  <data name="Menu_Done" xml:space="preserve"><value>เสร็จสิ้น</value></data>
+  <data name="Menu_ExitCode" xml:space="preserve"><value>จบการทำงานด้วย exit code {0}</value></data>
+  <data name="Menu_Invalid" xml:space="preserve"><value>เมนูไม่ถูกต้อง</value></data>
+  <data name="Menu_RequiredHint" xml:space="preserve"><value>(ช่องที่จำเป็นถ้าเว้นว่าง = ยกเลิก)</value></data>
+  <data name="Menu_SkipHint" xml:space="preserve"><value> (Enter = ข้าม)</value></data>
+  <data name="Opt_Decrypt_Info" xml:space="preserve"><value>แสดงสถานะการเข้ารหัสและสิทธิ์ของไฟล์ (ไม่สร้างไฟล์)</value></data>
+  <data name="Opt_Decrypt_Output" xml:space="preserve"><value>ไฟล์หรือโฟลเดอร์ปลายทาง (ค่าเริ่มต้น = &lt;ชื่อเดิม&gt;_decrypted.pdf)</value></data>
+  <data name="Opt_Decrypt_Password" xml:space="preserve"><value>รหัส owner/admin — ใส่ - เพื่อพิมพ์แบบซ่อน, env:NAME, file:PATH</value></data>
+  <data name="Opt_Encrypt_Algorithm" xml:space="preserve"><value>วิธีเข้ารหัส: aes256, aes128</value></data>
+  <data name="Opt_Encrypt_InputPassword" xml:space="preserve"><value>รหัส owner ของไฟล์ต้นฉบับ (ถ้าต้นฉบับเข้ารหัสอยู่)</value></data>
+  <data name="Opt_Encrypt_NoEncryptMetadata" xml:space="preserve"><value>ไม่เข้ารหัส metadata (ให้ระบบค้นหาอ่าน Title/Author ได้)</value></data>
+  <data name="Opt_Encrypt_NoUserPassword" xml:space="preserve"><value>ไม่ต้องใส่รหัสตอนเปิดอ่าน (ทุกคนเปิดได้ แต่ถูกจำกัดสิทธิ์)</value></data>
+  <data name="Opt_Encrypt_Output" xml:space="preserve"><value>ไฟล์หรือโฟลเดอร์ปลายทาง (ค่าเริ่มต้น = &lt;ชื่อเดิม&gt;_encrypted.pdf)</value></data>
+  <data name="Opt_Encrypt_OwnerPassword" xml:space="preserve"><value>รหัส owner/admin แยก (ปลดล็อก/เปลี่ยนสิทธิ์)</value></data>
+  <data name="Opt_Encrypt_Password" xml:space="preserve"><value>รหัสเดียวใช้ทั้งเปิดอ่านและ admin — ใส่ - เพื่อพิมพ์แบบซ่อน, env:NAME, file:PATH</value></data>
+  <data name="Opt_Encrypt_Permissions" xml:space="preserve"><value>สิทธิ์ที่อนุญาต: print, print-low, copy, modify, annotate, fill-form, screen-reader, assemble, all, none</value></data>
+  <data name="Opt_Encrypt_UserPassword" xml:space="preserve"><value>รหัสเปิดอ่านแยก (ถ้าไม่ระบุ = ใช้รหัสเดียวกับ admin)</value></data>
+  <data name="Opt_Extract_Fields" xml:space="preserve"><value>ไฟล์ field: บรรทัดละ 1 field &quot;pages:left,top,width,height | ชื่อ | regex&quot; หรือตาราง &quot;table ชื่อ | pages:กรอบ | Col=x, Col=x | คอลัมน์หลัก | regex&quot; (pages: 1, 1-3, last, last-1, 2-, *) หาตำแหน่งด้วย --probe</value></data>
+  <data name="Opt_Extract_Format" xml:space="preserve"><value>รูปแบบที่เขียน คั่นด้วย comma: json | csv | xlsx | txt (เช่น csv,xlsx = รูปแบบละ 1 ไฟล์ ชื่อเดียวกัน) ค่าเริ่มต้น = นามสกุลของ --output-path</value></data>
+  <data name="Opt_Extract_Output" xml:space="preserve"><value>ไฟล์ผลลัพธ์ เช่น D:\out\result.xlsx (นามสกุลกำหนดรูปแบบ) หรือโฟลเดอร์ (ชื่อไฟล์ extract)</value></data>
+  <data name="Opt_Extract_Probe" xml:space="preserve"><value>แสดงหน้าที่ระบุ (เช่น 1, 1-3, all) โดยไม่เขียนไฟล์: ไม่ใส่ --fields = บรรทัดข้อความรูปแบบ &quot;page:left,top,width,height | ข้อความ&quot; พร้อมใช้ในไฟล์ field; ใส่ --fields = ค่าของแต่ละ field</value></data>
+  <data name="Opt_Extract_ProbeRegion" xml:space="preserve"><value>[--probe] กรอบ left,top,width,height: แสดงทุกคำในกรอบพร้อมตำแหน่ง x (ใช้หาค่า x ของคอลัมน์ตาราง)</value></data>
+  <data name="Opt_Extract_RecordBy" xml:space="preserve"><value>field ที่บอกหน้าแรกของแต่ละรายการ (เช่น FullName): ทุกหน้าที่ field นี้มีค่า = เริ่มแถวใหม่ — ใช้กับไฟล์ที่รวมจดหมายหลายฉบับ ค่าเริ่มต้น = 1 ไฟล์ = 1 แถว</value></data>
+  <data name="Opt_Extract_Units" xml:space="preserve"><value>หน่วยของไฟล์ field และ --probe: pt (ค่าเริ่มต้น) | mm | cm | in</value></data>
+  <data name="Opt_Fonts_Filter" xml:space="preserve"><value>กรองตามชื่อฟอนต์ เช่น sarabun, tahoma</value></data>
+  <data name="Opt_Fonts_Path" xml:space="preserve"><value>แสดง path เต็มของไฟล์ฟอนต์</value></data>
+  <data name="Opt_Fonts_Refresh" xml:space="preserve"><value>อ่านฟอนต์ในเครื่องใหม่ (หลังติดตั้ง/ลบฟอนต์)</value></data>
+  <data name="Opt_Html2Pdf_BaseUri" xml:space="preserve"><value>ตำแหน่งอ้างอิงของรูป/CSS แบบ relative (ค่าเริ่มต้น = โฟลเดอร์ของไฟล์ html)</value></data>
+  <data name="Opt_Html2Pdf_Bookmarks" xml:space="preserve"><value>สร้าง bookmark จากหัวข้อ h1–h6</value></data>
+  <data name="Opt_Html2Pdf_Data" xml:space="preserve"><value>[โหมด template] ไฟล์ข้อมูล .csv / .xlsx(#Sheet) / .json / .jsonl</value></data>
+  <data name="Opt_Html2Pdf_DataSorted" xml:space="preserve"><value>[โหมด template] ข้อมูลเรียงตาม key แล้ว → อ่านแบบ stream ประหยัด RAM</value></data>
+  <data name="Opt_Html2Pdf_Detail" xml:space="preserve"><value>[โหมด template] ข้อมูลรายการ name=path;name2=path2 (CSV/Excel)</value></data>
+  <data name="Opt_Html2Pdf_DryRun" xml:space="preserve"><value>[โหมด template] อ่านข้อมูล/ตั้งชื่อไฟล์อย่างเดียว ไม่สร้าง PDF</value></data>
+  <data name="Opt_Html2Pdf_FontDir" xml:space="preserve"><value>โฟลเดอร์ฟอนต์เพิ่มเติม เช่น ฟอนต์ไทย (.ttf/.otf)</value></data>
+  <data name="Opt_Html2Pdf_Input" xml:space="preserve"><value>[โหมดไฟล์] ไฟล์ .html หรือโฟลเดอร์ที่มีไฟล์ .html</value></data>
+  <data name="Opt_Html2Pdf_Key" xml:space="preserve"><value>[โหมด template] column เชื่อม master-detail (ค่าเริ่มต้นจาก template.json)</value></data>
+  <data name="Opt_Html2Pdf_Limit" xml:space="preserve"><value>[โหมด template] ทำแค่ N เอกสารแรก (ทดสอบ)</value></data>
+  <data name="Opt_Html2Pdf_Output" xml:space="preserve"><value>ไฟล์ .pdf หรือโฟลเดอร์ปลายทาง (โหมด template ต้องระบุ)</value></data>
+  <data name="Opt_Html2Pdf_SaveHtml" xml:space="preserve"><value>[โหมด template] เก็บ HTML ที่ render แล้วไว้ใน output\_html</value></data>
+  <data name="Opt_Html2Pdf_SystemFonts" xml:space="preserve"><value>ใช้ฟอนต์ที่ติดตั้งใน Windows ด้วย (เริ่มช้าลง)</value></data>
+  <data name="Opt_Html2Pdf_Template" xml:space="preserve"><value>[โหมด template] โฟลเดอร์ template (มี template.json)</value></data>
+  <data name="Opt_Html2Pdf_Threads" xml:space="preserve"><value>จำนวน thread เมื่อ input เป็นโฟลเดอร์ (ค่าเริ่มต้น = จำนวน CPU)</value></data>
+  <data name="Opt_License_File" xml:space="preserve"><value>ไฟล์ license .json ที่จะติดตั้ง</value></data>
+  <data name="Opt_License_Remove" xml:space="preserve"><value>ลบ license ที่ติดตั้งอยู่</value></data>
+  <data name="Opt_License_SkipVerify" xml:space="preserve"><value>ไม่ทดสอบโหลด license ก่อนติดตั้ง</value></data>
+  <data name="Opt_License_Status" xml:space="preserve"><value>แสดงสถานะ license ที่ติดตั้งอยู่</value></data>
+  <data name="Opt_LogPath_Path" xml:space="preserve"><value>โฟลเดอร์ log ของโปรแกรมและ iText</value></data>
+  <data name="Opt_LogPath_ReportPath" xml:space="preserve"><value>โฟลเดอร์ usage report ของ iText license</value></data>
+  <data name="Opt_LogPath_Reset" xml:space="preserve"><value>กลับไปใช้ค่าเริ่มต้นทั้งสองโฟลเดอร์</value></data>
+  <data name="Opt_LogPath_Show" xml:space="preserve"><value>แสดง path ปัจจุบัน</value></data>
+  <data name="Opt_Pdf2Data_Format" xml:space="preserve"><value>รูปแบบผลลัพธ์: json, xml, both (ทุกแบบมีสถิติ field และอ่านไฟล์รอบเดียว)</value></data>
+  <data name="Opt_Pdf2Data_Output" xml:space="preserve"><value>ไฟล์หรือโฟลเดอร์ผลลัพธ์ (ค่าเริ่มต้น = ข้างไฟล์ต้นฉบับ ชื่อเดียวกัน)</value></data>
+  <data name="Opt_Pdf2Data_Summary" xml:space="preserve"><value>ไฟล์ CSV สรุปผลทุกไฟล์ (ถูกต้อง / เตือน / error)</value></data>
+  <data name="Opt_Pdf2Data_Probe" xml:space="preserve"><value>[ไฟล์เดียว] แสดงผลของหน้าที่ระบุ (เช่น 1-2) โดยไม่เขียน JSON/XML: ไม่ใส่ --template = บรรทัดข้อความพร้อม left,top,width,height (ไม่ต้องใช้ license); ใส่ --template = ค่าที่แต่ละ field จับได้ แก้ภาษาไทยแล้วและแสดงค่าดิบถ้าต่างกัน (ต้องใช้ license และอ่านทั้งไฟล์)</value></data>
+  <data name="Opt_Pdf2Data_Units" xml:space="preserve"><value>[--probe] หน่วยของพิกัดที่แสดง: pt, mm, cm, in</value></data>
+  <data name="Opt_Pdf2Data_Template" xml:space="preserve"><value>ไฟล์ template (PDF) ที่สร้างจาก pdf2Data Editor (บังคับ ยกเว้นตอนใช้ --probe)</value></data>
+  <data name="Opt_Pdf2Html_Output" xml:space="preserve"><value>ไฟล์หรือโฟลเดอร์ HTML ปลายทาง (ค่าเริ่มต้น = ชื่อเดียวกับ input)</value></data>
+  <data name="Opt_Pdf2Html_Pages" xml:space="preserve"><value>หน้าที่ต้องการ เช่น 1-3,5 (ค่าเริ่มต้น = ทุกหน้า)</value></data>
+  <data name="Opt_PdfFileOrFolder" xml:space="preserve"><value>ไฟล์ PDF หรือโฟลเดอร์ที่มีไฟล์ PDF</value></data>
+  <data name="Opt_Redact_Area" xml:space="preserve"><value>พื้นที่ หน้า:ซ้าย,บน,กว้าง,สูง คั่นหลายกล่องด้วย ; (วัดจากมุมบนซ้าย)</value></data>
+  <data name="Opt_Redact_AreaFile" xml:space="preserve"><value>ไฟล์ CSV พื้นที่: pages,left,top,width,height[,color]</value></data>
+  <data name="Opt_Redact_Color" xml:space="preserve"><value>สีกล่องปิด: black, white, none, #RRGGBB</value></data>
+  <data name="Opt_Redact_IgnoreCase" xml:space="preserve"><value>regex ไม่สนตัวพิมพ์เล็กใหญ่</value></data>
+  <data name="Opt_Redact_List" xml:space="preserve"><value>ไม่สร้างไฟล์ แสดงข้อความที่จะถูกปิดบนหน้าจอ (ตรวจก่อนลบจริง)</value></data>
+  <data name="Opt_Redact_Output" xml:space="preserve"><value>ไฟล์หรือโฟลเดอร์ปลายทาง (ค่าเริ่มต้น = &lt;ชื่อเดิม&gt;_redacted.pdf)</value></data>
+  <data name="Opt_Redact_Preset" xml:space="preserve"><value>รูปแบบสำเร็จรูป: thai-id, phone, email, bank-account, credit-card (คั่นด้วย ,)</value></data>
+  <data name="Opt_Redact_Preview" xml:space="preserve"><value>ไม่ลบข้อมูล แค่วาดกรอบแสดงตำแหน่งที่จะถูกปิด (สร้างไฟล์ _preview.pdf)</value></data>
+  <data name="Opt_Redact_PreviewPages" xml:space="preserve"><value>หน้าที่ตรวจเมื่อใช้ --list / --preview เช่น 1-3,5 หรือ all (ตอนลบจริงทำทุกหน้า)</value></data>
+  <data name="Opt_Redact_Probe" xml:space="preserve"><value>แสดงบรรทัดข้อความพร้อม left,top,width,height ของหน้าที่ระบุ (เช่น 1-3) เพื่อใช้ทำ --area; ถ้าใส่ --regex/--regex-file/--preset จะแสดงข้อความที่ match พร้อมค่า --area ที่ใช้ได้ทันที (แก้ข้อความไทยที่เพี้ยนก่อนค้นหา) ไม่สร้างไฟล์</value></data>
+  <data name="Opt_Redact_Regex" xml:space="preserve"><value>regex ของข้อความที่ต้องปิด (.NET syntax)</value></data>
+  <data name="Opt_Redact_RegexFile" xml:space="preserve"><value>ไฟล์ regex (1 บรรทัด = 1 รูปแบบ)</value></data>
+  <data name="Opt_Redact_Report" xml:space="preserve"><value>เขียนรายการจุดที่ถูกปิด + ข้อความ ลงไฟล์ CSV (ใช้คู่กับ --list หรือตอนลบจริงเป็น audit)</value></data>
+  <data name="Opt_Redact_Threads" xml:space="preserve"><value>จำนวนไฟล์ที่ทำพร้อมกัน เมื่อ input เป็นโฟลเดอร์ (ค่าเริ่มต้น = จำนวน CPU)</value></data>
+  <data name="Opt_Redact_Units" xml:space="preserve"><value>หน่วยของพื้นที่: pt, mm, cm, in</value></data>
+  <data name="Opt_SourcePdf" xml:space="preserve"><value>ไฟล์ PDF ต้นฉบับ</value></data>
+  <data name="Opt_Split_Bookmark" xml:space="preserve"><value>bookmark แม่ที่ใช้แยกไฟล์ (ชื่อตรงตัว หรือ path คั่นด้วย . เช่น a.b.c)</value></data>
+  <data name="Opt_Split_ChunkSize" xml:space="preserve"><value>จำนวนไฟล์ที่แต่ละ thread เขียน ก่อนเปิดไฟล์ต้นฉบับใหม่เพื่อคืน RAM</value></data>
+  <data name="Opt_Split_DeleteSource" xml:space="preserve"><value>ส่งไฟล์ต้นฉบับที่แยกสำเร็จครบเข้า Recycle Bin (เฉพาะ drive ภายในเครื่อง)</value></data>
+  <data name="Opt_Split_DryRun" xml:space="preserve"><value>วางแผนอย่างเดียว ไม่สร้างไฟล์ PDF (ใช้คู่กับ --export-index)</value></data>
+  <data name="Opt_Split_ExportIndex" xml:space="preserve"><value>เขียนแผนการแยกไฟล์ออกเป็น index file (CSV) — ถ้า input เป็นโฟลเดอร์ ให้ระบุโฟลเดอร์ แต่ละต้นฉบับได้ [โฟลเดอร์]\[โฟลเดอร์ย่อย]\[ชื่อต้นฉบับ].csv</value></data>
+  <data name="Opt_Split_FilePattern" xml:space="preserve"><value>[input เป็นโฟลเดอร์] กรองชื่อไฟล์ด้วย wildcard * ? คั่นหลายแบบด้วย ; เช่น "Archive_*.pdf;Bill_??.pdf" (ค่าเริ่มต้น *.pdf)</value></data>
+  <data name="Opt_Split_Flat" xml:space="preserve"><value>[input เป็นโฟลเดอร์] ไม่สร้างโฟลเดอร์ย่อย: ไฟล์ของทุกต้นฉบับลง output เดียว ชื่อซ้ำข้ามต้นฉบับเติม _2, _3</value></data>
+  <data name="Opt_Split_GroupOn" xml:space="preserve"><value>[--split-by text] change (ค่าเริ่มต้น) = เริ่มไฟล์ใหม่เมื่อค่าเปลี่ยน (ใช้ได้ทั้งค่าอยู่เฉพาะหน้าแรกและพิมพ์ซ้ำทุกหน้า) | match = เริ่มไฟล์ใหม่ทุกหน้าที่เจอค่า</value></data>
+  <data name="Opt_Split_IndexFile" xml:space="preserve"><value>ใช้ index file (filename, start page, end page) แทนการอ่าน bookmark</value></data>
+  <data name="Opt_Split_Input" xml:space="preserve"><value>ไฟล์ PDF ต้นฉบับ หรือโฟลเดอร์ที่มีไฟล์ PDF (โฟลเดอร์ → แยกทุกไฟล์ลง output\[โฟลเดอร์ย่อย]\ชื่อไฟล์ต้นฉบับ\)</value></data>
+  <data name="Opt_Split_Match" xml:space="preserve"><value>[--split-by text] regex ของค่าใน --region เช่น &quot;\d{3}-\d-\d{5}-\d&quot;; ถ้ามี group ชื่อ value จะใช้เฉพาะส่วนนั้น</value></data>
+  <data name="Opt_Split_MoveSource" xml:space="preserve"><value>ย้ายไฟล์ต้นฉบับที่แยกสำเร็จครบไปโฟลเดอร์นี้ (คงโครงโฟลเดอร์ย่อย ชื่อซ้ำเติม _2, _3)</value></data>
+  <data name="Opt_Split_Output" xml:space="preserve"><value>โฟลเดอร์ปลายทาง (ไม่ระบุ = ข้างไฟล์ต้นฉบับ; โหมดโฟลเดอร์ต้องใช้คู่ --move-source-to หรือ --delete-source)</value></data>
+  <data name="Opt_Split_PdfVersion" xml:space="preserve"><value>เวอร์ชัน PDF ของไฟล์ที่แยก ({0}) — กำหนดเฉพาะ header/ชุดฟีเจอร์ ไม่ใช่การแปลงเป็น PDF/A</value></data>
+  <data name="Opt_Split_Probe" xml:space="preserve"><value>แสดงบรรทัดข้อความพร้อม left,top,width,height ของหน้าที่ระบุ (เช่น 1-3) เพื่อหา --region; ถ้าใส่ --region/--match จะแสดงค่าที่จับได้ด้วย ไม่สร้างไฟล์</value></data>
+  <data name="Opt_Split_Recursive" xml:space="preserve"><value>[input เป็นโฟลเดอร์] ค้นไฟล์ในโฟลเดอร์ย่อยทั้งหมดด้วย (ค่าเริ่มต้น = เฉพาะระดับบนสุด)</value></data>
+  <data name="Opt_Split_Region" xml:space="preserve"><value>[--split-by text] กรอบที่อ่านข้อความ: left,top,width,height วัดจากมุมบนซ้ายของหน้า (หาค่าด้วย --probe)</value></data>
+  <data name="Opt_Split_SmartMode" xml:space="preserve"><value>เปิด smart mode ของ PdfWriter (ไฟล์อาจเล็กลงเล็กน้อย แต่ช้ากว่า)</value></data>
+  <data name="Opt_Split_Compress" xml:space="preserve"><value>บีบอัดไฟล์ที่แยกแบบไม่เสียคุณภาพ (object stream + Flate ระดับ 9) — ไฟล์เล็กลง ช้าขึ้นเล็กน้อย</value></data>
+  <data name="Opt_Split_SplitBy" xml:space="preserve"><value>วิธีหาหน้าแรกของแต่ละไฟล์: bookmark (ค่าเริ่มต้น) | text (หน้าที่เจอข้อความใน --region = หน้าแรกของไฟล์ใหม่)</value></data>
+  <data name="Opt_Split_Strip" xml:space="preserve"><value>[--split-by text] ตัวอักษรที่ลบออกจากค่าก่อนใช้เป็นชื่อไฟล์ เช่น &quot;-&quot; (111-2-12345-1 → 1112123451)</value></data>
+  <data name="Opt_Split_Threads" xml:space="preserve"><value>จำนวน thread ที่ทำงานพร้อมกัน (ค่าเริ่มต้น = จำนวน CPU ÷ 2 ไม่เกิน 8)</value></data>
+  <data name="Opt_Split_Units" xml:space="preserve"><value>หน่วยของ --region และ --probe: pt (ค่าเริ่มต้น) | mm | cm | in</value></data>
+  <data name="Opt_ThreadsPerFile" xml:space="preserve"><value>จำนวนไฟล์ที่ทำพร้อมกัน เมื่อ input เป็นโฟลเดอร์</value></data>
+  <data name="Opt_Watermark_Behind" xml:space="preserve"><value>วางลายน้ำใต้เนื้อหา (ค่าเริ่มต้นวางทับเนื้อหาแบบโปร่งใส)</value></data>
+  <data name="Opt_Watermark_Color" xml:space="preserve"><value>สี: #RRGGBB, black, white</value></data>
+  <data name="Opt_Watermark_FilePattern" xml:space="preserve"><value>[input เป็นโฟลเดอร์] กรองชื่อไฟล์ด้วย wildcard * ? คั่นหลายแบบด้วย ; เช่น "Bill_*.pdf" (ค่าเริ่มต้น *.pdf)</value></data>
+  <data name="Opt_Watermark_Font" xml:space="preserve"><value>ชื่อฟอนต์ที่ติดตั้งในเครื่อง เช่น Tahoma, "TH Sarabun New" (ดูรายชื่อด้วยเมนู Fonts)</value></data>
+  <data name="Opt_Watermark_FontFile" xml:space="preserve"><value>ไฟล์ฟอนต์ .ttf / .otf (หรือ .ttc,ลำดับ)</value></data>
+  <data name="Opt_Watermark_FontSize" xml:space="preserve"><value>ขนาดตัวอักษร (pt)</value></data>
+  <data name="Opt_Watermark_Margin" xml:space="preserve"><value>ระยะจากขอบ (pt) สำหรับตำแหน่งชิดขอบ</value></data>
+  <data name="Opt_Watermark_Opacity" xml:space="preserve"><value>ความโปร่งใส 0–1 (0 = มองไม่เห็น, 1 = ทึบ)</value></data>
+  <data name="Opt_Watermark_Output" xml:space="preserve"><value>ไฟล์หรือโฟลเดอร์ปลายทาง (ค่าเริ่มต้น = &lt;ชื่อเดิม&gt;_watermark.pdf)</value></data>
+  <data name="Opt_Watermark_Overwrite" xml:space="preserve"><value>เขียนทับไฟล์ผลลัพธ์ที่มีอยู่แล้ว (ค่าเริ่มต้น: ข้าม — รันซ้ำจะทำต่อจากที่ค้าง)</value></data>
+  <data name="Opt_Watermark_Pages" xml:space="preserve"><value>หน้าที่ใส่ เช่น 1-3,5 หรือ all</value></data>
+  <data name="Opt_Watermark_Recursive" xml:space="preserve"><value>[input เป็นโฟลเดอร์] ทำไฟล์ในโฟลเดอร์ย่อยด้วย — output สร้างโฟลเดอร์ย่อยตามต้นฉบับ (ค่าเริ่มต้น = เฉพาะระดับบนสุด)</value></data>
+  <data name="Opt_Watermark_Rotation" xml:space="preserve"><value>มุมหมุน (องศา ทวนเข็มนาฬิกา)</value></data>
+  <data name="Opt_Watermark_Text" xml:space="preserve"><value>ข้อความลายน้ำ (\n = ขึ้นบรรทัดใหม่; ใช้ {page} {pages} {date} {file} ได้)</value></data>
+  <data name="Opt_Watermark_TileGap" xml:space="preserve"><value>ระยะห่างระหว่างข้อความเมื่อ --position tile (pt)</value></data>
+  <data name="Pdf2Data_BadFormat" xml:space="preserve"><value>--format ไม่รองรับ '{0}' (ใช้ json, xml, both)</value></data>
+  <data name="Pdf2Data_Done" xml:space="preserve"><value>pdf2data เสร็จ {0:N0} ไฟล์{1}, ล้มเหลว {2:N0} ({3:N1}s)</value></data>
+  <data name="Pdf2Data_FieldErrors" xml:space="preserve"><value> (มี field ที่ error {0:N0})</value></data>
+  <data name="Pdf2Data_File" xml:space="preserve"><value>pdf2data: {0} (ถูกต้อง {1}, เตือน {2}, error {3})</value></data>
+  <data name="Pdf2Data_FileLine" xml:space="preserve"><value>{0}: {1} (ถูกต้อง {2}, เตือน {3}, error {4}) → {5}</value></data>
+  <data name="Pdf2Data_MoreFiles" xml:space="preserve"><value>... และอีก {0:N0} ไฟล์ (ใช้ --summary เพื่อดูทั้งหมด)</value></data>
+  <data name="Pdf2Data_ProbeField" xml:space="preserve"><value>  {0} [หน้า {1}] {2} {3} | {4}</value></data>
+  <data name="Pdf2Data_ProbeNeedsFile" xml:space="preserve"><value>--probe ต้องระบุ --input-file เป็นไฟล์ PDF ไฟล์เดียว: {0}</value></data>
+  <data name="Pdf2Data_ProbeNoFields" xml:space="preserve"><value>(template ไม่มี data field)</value></data>
+  <data name="Pdf2Data_ProbeNotFound" xml:space="preserve"><value>  {0} : (ไม่พบ) {1}</value></data>
+  <data name="Pdf2Data_ProbeRaw" xml:space="preserve"><value>      ค่าดิบ (ที่ template ใช้จับคู่): {0}</value></data>
+  <data name="Pdf2Data_ProbeReading" xml:space="preserve"><value>probe: อ่านทุกหน้าของ {0} ด้วย {1} (pdf2Data ต้องอ่านทั้งไฟล์)...</value></data>
+  <data name="Pdf2Data_Start" xml:space="preserve"><value>pdf2data: {0:N0} ไฟล์, template {1}, ผลลัพธ์ {2}</value></data>
+  <data name="Pdf2Data_StatusError" xml:space="preserve"><value>มี error</value></data>
+  <data name="Pdf2Data_StatusOk" xml:space="preserve"><value>ครบ</value></data>
+  <data name="Pdf2Data_StatusWarning" xml:space="preserve"><value>มีคำเตือน</value></data>
+  <data name="Pdf2Data_Summary" xml:space="preserve"><value>สรุปผล: {0}</value></data>
+  <data name="Pdf2Data_TemplateIsPdf" xml:space="preserve"><value>pdf2Data 3.x ใช้ template เป็นไฟล์ PDF ที่สร้างจาก pdf2Data Editor</value></data>
+  <data name="Pdf2Data_TemplateMissing" xml:space="preserve"><value>ไม่พบไฟล์ template: {0}</value></data>
+  <data name="Pdf_CloseDocFailed" xml:space="preserve"><value>ปิดเอกสาร PDF ไม่สำเร็จ: {0}</value></data>
+  <data name="Pdf_CloseReaderFailed" xml:space="preserve"><value>ปิด PdfReader ไม่สำเร็จ: {0}</value></data>
+  <data name="Pdf_CloseWriterFailed" xml:space="preserve"><value>ปิด PdfWriter ไม่สำเร็จ: {0}</value></data>
+  <data name="Perm_Annotate" xml:space="preserve"><value>เพิ่ม/แก้ comment และ annotation</value></data>
+  <data name="Perm_Assemble" xml:space="preserve"><value>แทรก/ลบ/หมุนหน้า, bookmark</value></data>
+  <data name="Perm_Copy" xml:space="preserve"><value>คัดลอกข้อความ/รูป</value></data>
+  <data name="Perm_FillForm" xml:space="preserve"><value>กรอกฟอร์ม / ลงนาม</value></data>
+  <data name="Perm_Modify" xml:space="preserve"><value>แก้ไขเนื้อหา</value></data>
+  <data name="Perm_None" xml:space="preserve"><value>ไม่มี (เปิดอ่านได้อย่างเดียว)</value></data>
+  <data name="Perm_Print" xml:space="preserve"><value>พิมพ์ (คุณภาพสูง)</value></data>
+  <data name="Perm_PrintLow" xml:space="preserve"><value>พิมพ์คุณภาพต่ำเท่านั้น</value></data>
+  <data name="Perm_ScreenReader" xml:space="preserve"><value>ให้โปรแกรมอ่านหน้าจอดึงข้อความ (ผู้พิการทางสายตา)</value></data>
+  <data name="Perm_Unknown" xml:space="preserve"><value>ไม่รู้จักสิทธิ์ '{0}' (มี: {1}, all, none)</value></data>
+  <data name="Planner_BookmarkNotFound" xml:space="preserve"><value>ไม่พบ bookmark '{0}'</value></data>
+  <data name="Planner_BookmarkPath" xml:space="preserve"><value>ใช้ bookmark path: {0}</value></data>
+  <data name="Planner_IndexRenamed" xml:space="preserve"><value>ชื่อไฟล์ใน index ซ้ำ {0:N0} รายการ — เติม _2, _3 ... ต่อท้าย</value></data>
+  <data name="Planner_Loop" xml:space="preserve"><value>พบ bookmark วนซ้ำในไฟล์ — หยุดอ่านที่ระดับนี้</value></data>
+  <data name="Planner_NamedDests" xml:space="preserve"><value>อ่าน named destination: {0:N0} รายการ</value></data>
+  <data name="Planner_NoPage" xml:space="preserve"><value>หาเลขหน้าของ bookmark '{0}' ไม่ได้ — ข้าม</value></data>
+  <data name="Planner_PageCountMismatch" xml:space="preserve"><value>จำนวนหน้าใน page tree ({0:N0}) ไม่ตรงกับ /Count ({1:N0})</value></data>
+  <data name="Planner_PageTree" xml:space="preserve"><value>อ่าน page tree: {0:N0} หน้า ({1:N1}s)</value></data>
+  <data name="Planner_Renamed" xml:space="preserve"><value>ชื่อไฟล์ซ้ำ {0:N0} รายการ — เติม _2, _3 ... ต่อท้าย</value></data>
+  <data name="Planner_SamePage" xml:space="preserve"><value>มี bookmark ที่อยู่หน้าเดียวกับรายการถัดไป {0:N0} รายการ (รายละเอียดใน log)</value></data>
+  <data name="Planner_SamePageDetail" xml:space="preserve"><value>bookmark '{0}' และ '{1}' อยู่หน้าเดียวกัน ({2})</value></data>
+  <data name="Planner_SkippedBookmarks" xml:space="preserve"><value>ข้าม bookmark ที่หาเลขหน้าไม่ได้ {0:N0} รายการ (รายละเอียดใน log)</value></data>
+  <data name="Planner_XrefRebuilt" xml:space="preserve"><value>xref ของไฟล์เสีย iText ต้องสร้างใหม่ทุกครั้งที่เปิดไฟล์ — ทุก thread จะช้าลงมาก แนะนำให้ซ่อมไฟล์ก่อน</value></data>
+  <data name="Protect_Done" xml:space="preserve"><value>{0} เสร็จ {1:N0} ไฟล์, ล้มเหลว {2:N0} ({3:N1}s)</value></data>
+  <data name="Protect_FileCount" xml:space="preserve"><value>{0}: {1:N0} ไฟล์</value></data>
+  <data name="Protect_NotEncrypted" xml:space="preserve"><value>{0} ไม่ได้เข้ารหัสอยู่แล้ว — คัดลอกไฟล์ไปตามเดิม</value></data>
+  <data name="Protect_SourceEncrypted" xml:space="preserve"><value>ไฟล์ต้นฉบับเข้ารหัสอยู่ — ต้องระบุ --input-password เป็นรหัส owner (admin) ของไฟล์ต้นฉบับ</value></data>
+  <data name="Protect_WrongPassword" xml:space="preserve"><value>รหัสผ่านไม่ถูกต้อง หรือเป็นรหัสผู้ใช้ — การถอดรหัสต้องใช้รหัส owner (admin)</value></data>
+  <data name="Pwd_Confirm" xml:space="preserve"><value>{0} (ยืนยัน): </value></data>
+  <data name="Pwd_EnvMissing" xml:space="preserve"><value>ไม่พบ environment variable '{0}' สำหรับ {1}</value></data>
+  <data name="Pwd_FileMissing" xml:space="preserve"><value>ไม่พบไฟล์รหัสผ่าน '{0}' สำหรับ {1}</value></data>
+  <data name="Pwd_LabelBoth" xml:space="preserve"><value>รหัสผ่าน (เปิดอ่าน + admin)</value></data>
+  <data name="Pwd_LabelInput" xml:space="preserve"><value>รหัสของไฟล์ต้นฉบับ</value></data>
+  <data name="Pwd_LabelOwner" xml:space="preserve"><value>รหัส owner (admin)</value></data>
+  <data name="Pwd_LabelUser" xml:space="preserve"><value>รหัสผู้ใช้ (เปิดอ่าน)</value></data>
+  <data name="Pwd_Mismatch" xml:space="preserve"><value>{0} ที่ยืนยันไม่ตรงกัน</value></data>
+  <data name="Range_Invalid" xml:space="preserve"><value>ช่วงหน้า '{0}' ไม่ถูกต้อง</value></data>
+  <data name="Range_TooWide" xml:space="preserve"><value>ช่วงหน้า '{0}' กว้างเกินไป (ไม่เกิน {1:N0} หน้า) — ใช้ '{2}-' ถ้าหมายถึงถึงหน้าสุดท้าย</value></data>
+  <data name="Redact_AllPages" xml:space="preserve"><value>ทุกหน้า</value></data>
+  <data name="Redact_Done" xml:space="preserve"><value>{0} เสร็จ {1:N0} ไฟล์, ล้มเหลว {2:N0} ({3:N1}s)</value></data>
+  <data name="Redact_FileResult" xml:space="preserve"><value>{0}: พื้นที่ {1:N0} กล่อง, regex พบ {2:N0} จุด ({3:N0} หน้า)</value></data>
+  <data name="Redact_LabelArea" xml:space="preserve"><value>พื้นที่ [{0}]</value></data>
+  <data name="Redact_ListFile" xml:space="preserve"><value>-- {0} ({1:N0} จุด)</value></data>
+  <data name="Redact_ListItem" xml:space="preserve"><value>   หน้า {0,-4} {1,-28} {2,-34} {3}</value></data>
+  <data name="Redact_ListNoChange" xml:space="preserve"><value>list: ยังไม่ได้แก้ไขหรือสร้างไฟล์ PDF ใดๆ</value></data>
+  <data name="Redact_ListNone" xml:space="preserve"><value>   (ไม่พบจุดที่จะถูกปิด)</value></data>
+  <data name="Redact_ListPreviewConflict" xml:space="preserve"><value>ใช้ --list กับ --preview พร้อมกันไม่ได้ (--list ไม่สร้างไฟล์ PDF)</value></data>
+  <data name="Redact_ListTitle" xml:space="preserve"><value>========== ข้อความที่จะถูกปิด ==========</value></data>
+  <data name="Redact_ListTruncated" xml:space="preserve"><value>   ... แสดง {0:N0} จาก {1:N0} จุด — ใช้ --report &lt;ไฟล์.csv&gt; เพื่อดูทั้งหมด</value></data>
+  <data name="Redact_NoMatch" xml:space="preserve"><value>{0:N0} ไฟล์ไม่มีจุดที่ถูกปิดเลย — ตรวจพิกัด/regex หรือข้อความใน PDF อาจเป็นรูปภาพ (สแกน)</value></data>
+  <data name="Redact_NoRules" xml:space="preserve"><value>ต้องระบุสิ่งที่จะปิดอย่างน้อย 1 อย่าง: --area, --area-file, --regex, --regex-file หรือ --preset</value></data>
+  <data name="Redact_NoText" xml:space="preserve"><value>(ไม่มีข้อความ — อาจเป็นรูปภาพ/เส้น หรือพื้นที่ว่าง)</value></data>
+  <data name="Redact_Pages" xml:space="preserve"><value>หน้า {0}</value></data>
+  <data name="Redact_PreviewLegend" xml:space="preserve"><value>preview: กรอบแดง = พื้นที่ที่ระบุ, กรอบน้ำเงิน = ข้อความที่ตรง regex (ยังไม่ได้ลบข้อมูล)</value></data>
+  <data name="Redact_ProbeMatch" xml:space="preserve"><value>  พบ [{0}] &quot;{1}&quot; --area {2} ({3})</value></data>
+  <data name="Redact_ProbeNeedsFile" xml:space="preserve"><value>--probe ต้องระบุ --input-file เป็นไฟล์ PDF ไฟล์เดียว: {0}</value></data>
+  <data name="Redact_ProbeNoMatch" xml:space="preserve"><value>  (ไม่พบในหน้านี้)</value></data>
+  <data name="Redact_ReportSensitive" xml:space="preserve"><value>ไฟล์รายงานมีข้อความที่ถูกปิด (ข้อมูลลับ) — เก็บในที่ปลอดภัย หรือลบเมื่อตรวจเสร็จ</value></data>
+  <data name="Redact_ReportWritten" xml:space="preserve"><value>รายงานจุดที่ถูกปิด: {0}</value></data>
+  <data name="Redact_Scope" xml:space="preserve"><value>ตรวจเฉพาะ {0} (เปลี่ยนด้วย --preview-pages เช่น 1-3 หรือ all) — ตอนลบจริงจะทำทุกหน้า</value></data>
+  <data name="Redactor_File" xml:space="preserve"><value>{0}: {1} (พื้นที่ {2}, regex {3})</value></data>
+  <data name="Redactor_Rotated" xml:space="preserve"><value>{0} หน้า {1} ถูก rotate {2}° — พิกัดพื้นที่อ้างอิงหน้าก่อนหมุน</value></data>
+  <data name="Redactor_Start" xml:space="preserve"><value>{0}: {1:N0} ไฟล์, พื้นที่ {2} กล่อง, regex {3} รูปแบบ</value></data>
+  <data name="Rules_AreaFileMissing" xml:space="preserve"><value>ไม่พบไฟล์พื้นที่: {0}</value></data>
+  <data name="Rules_AreaFormat" xml:space="preserve"><value>--area ต้องเป็นรูปแบบ หน้า:ซ้าย,บน,กว้าง,สูง (ได้ '{0}')</value></data>
+  <data name="Rules_AreaRow" xml:space="preserve"><value>{0} แถว {1}</value></data>
+  <data name="Rules_AreaRowFields" xml:space="preserve"><value>{0} แถว {1}: ต้องมี pages,left,top,width,height</value></data>
+  <data name="Rules_BadColor" xml:space="preserve"><value>สีไม่ถูกต้อง '{0}' (ใช้ black, white, none หรือ #RRGGBB)</value></data>
+  <data name="Rules_BadRegex" xml:space="preserve"><value>regex ไม่ถูกต้อง '{0}': {1}</value></data>
+  <data name="Rules_BadUnits" xml:space="preserve"><value>--units ไม่รองรับ '{0}' (ใช้ pt, mm, cm, in)</value></data>
+  <data name="Rules_FourValues" xml:space="preserve"><value>{0}: ต้องมี 4 ค่า ซ้าย,บน,กว้าง,สูง</value></data>
+  <data name="Rules_NotNumber" xml:space="preserve"><value>{0}: '{1}' ไม่ใช่ตัวเลข</value></data>
+  <data name="Rules_PositiveSize" xml:space="preserve"><value>{0}: กว้างและสูงต้องมากกว่า 0</value></data>
+  <data name="Rules_RegexFileMissing" xml:space="preserve"><value>ไม่พบไฟล์ regex: {0}</value></data>
+  <data name="Rules_UnknownPreset" xml:space="preserve"><value>ไม่รู้จัก preset '{0}' (มี: {1})</value></data>
+  <data name="Skip_DisposalFailed" xml:space="preserve"><value>แยกครบแล้ว แต่ลบ/ย้ายต้นฉบับไม่สำเร็จ: {0}</value></data>
+  <data name="Skip_NoBookmark" xml:space="preserve"><value>ไม่พบ bookmark ที่ใช้แยกไฟล์</value></data>
+  <data name="Skip_Partial" xml:space="preserve"><value>สร้างไม่สำเร็จ {0:N0} จาก {1:N0} ไฟล์ (รายละเอียด: {2})</value></data>
+  <data name="Skip_ReportFailed" xml:space="preserve"><value>เขียนรายงานต้นฉบับที่มีปัญหาไม่ได้: {0}</value></data>
+  <data name="Split_CtrlC" xml:space="preserve"><value>ได้รับ Ctrl+C — กำลังหยุดหลังไฟล์ที่เขียนอยู่เสร็จ (กดซ้ำไม่มีผล)</value></data>
+  <data name="Split_DisposalExclusive" xml:space="preserve"><value>เลือกได้อย่างเดียวระหว่าง --{0} กับ --{1}</value></data>
+  <data name="Split_DryRunDisposal" xml:space="preserve"><value>dry-run: ไม่ลบ/ย้ายต้นฉบับ (ถ้ารันจริง ต้นฉบับที่แยกสำเร็จครบจะถูก{0})</value></data>
+  <data name="Split_DryRunPlan" xml:space="preserve"><value>dry-run: จะสร้าง {0:N0} ไฟล์ จาก {1:N0} หน้า (วางแผน {2:N1}s)</value></data>
+  <data name="Split_FailureLine" xml:space="preserve"><value>#{0} {1} (หน้า {2}-{3}): {4}</value></data>
+  <data name="Split_FailureReportPath" xml:space="preserve"><value>รายการที่ล้มเหลวทั้งหมด: {0}</value></data>
+  <data name="Split_FlatNeedsOutput" xml:space="preserve"><value>--{0} ต้องระบุ --{1} (ไม่ระบุ = เขียนข้างต้นฉบับแต่ละไฟล์อยู่แล้ว)</value></data>
+  <data name="Split_FlatSameFolder" xml:space="preserve"><value>--flat ต้องใช้ --output-path คนละโฟลเดอร์กับ --input-file (เช่น โฟลเดอร์ย่อยใต้ input)</value></data>
+  <data name="Split_FolderOnlyOptions" xml:space="preserve"><value>--{0}, --{1} และ --{2} ใช้ได้เมื่อ --input-file เป็นโฟลเดอร์เท่านั้น — ข้ามไป</value></data>
+  <data name="Split_FoundFiles" xml:space="preserve"><value>พบไฟล์ PDF {0:N0} ไฟล์ใน {1} (pattern: {2}, โฟลเดอร์ย่อย: {3}, ผลลัพธ์: {4}, PDF {5}, ต้นฉบับที่สำเร็จ: {6})</value></data>
+  <data name="Split_ExportIndexNeedsFolder" xml:space="preserve"><value>เมื่อ --input-file เป็นโฟลเดอร์ --export-index ต้องเป็นโฟลเดอร์ (index แยกต่อต้นฉบับ): {0}</value></data>
+  <data name="Split_IndexNeedsFile" xml:space="preserve"><value>--index-file ใช้ได้เฉพาะเมื่อ --input-file เป็นไฟล์เดียว (ไม่ใช่โฟลเดอร์)</value></data>
+  <data name="Split_LayoutFlat" xml:space="preserve"><value>รวมโฟลเดอร์เดียว</value></data>
+  <data name="Split_LayoutNextToSource" xml:space="preserve"><value>ข้างต้นฉบับแต่ละไฟล์</value></data>
+  <data name="Split_LayoutPerSource" xml:space="preserve"><value>แยกโฟลเดอร์ตามต้นฉบับ</value></data>
+  <data name="Split_MoreFiles" xml:space="preserve"><value>... และอีก {0:N0} ไฟล์</value></data>
+  <data name="Split_MoreSources" xml:space="preserve"><value>... และอีก {0:N0} ต้นฉบับ</value></data>
+  <data name="Split_MoveSameFolder" xml:space="preserve"><value>--{0} ต้องเป็นคนละโฟลเดอร์กับที่อยู่ของต้นฉบับ ({1})</value></data>
+  <data name="Split_NoMatchingFiles" xml:space="preserve"><value>ไม่พบไฟล์ PDF ที่ตรงกับ '{0}' ใน {1}</value></data>
+  <data name="Split_NoOutputNeedsDisposal" xml:space="preserve"><value>เมื่อไม่ระบุ --{0} ในโหมดโฟลเดอร์ ต้องใช้คู่กับ --{1} หรือ --{2}</value></data>
+  <data name="Split_SkipReportPath" xml:space="preserve"><value>รายชื่อต้นฉบับที่มีปัญหาทั้งหมด: {0}</value></data>
+  <data name="Split_SubfoldersNo" xml:space="preserve"><value>ไม่ค้น</value></data>
+  <data name="Split_SubfoldersYes" xml:space="preserve"><value>ค้นด้วย</value></data>
+  <data name="Split_SumBatchCancelled" xml:space="preserve"><value>ยกเลิกกลางคัน — ต้นฉบับที่เหลือยังไม่ได้ทำ</value></data>
+  <data name="Split_SumBookmarks" xml:space="preserve"><value>bookmark          : {0:N0} (ข้าม {1:N0})</value></data>
+  <data name="Split_SumCancelled" xml:space="preserve"><value>ยกเลิกกลางคัน — ยังไม่ได้ทำ {0:N0} ไฟล์ (รันคำสั่งเดิมซ้ำได้ ไฟล์เดิมจะถูกเขียนทับ)</value></data>
+  <data name="Split_SumCreated" xml:space="preserve"><value>ไฟล์ที่สร้างสำเร็จ  : {0:N0} จาก {1:N0}</value></data>
+  <data name="Split_SumDisposal" xml:space="preserve"><value>ลบ/ย้ายต้นฉบับ    : สำเร็จ {0:N0}, ไม่สำเร็จ {1:N0}</value></data>
+  <data name="Split_SumElapsed" xml:space="preserve"><value>เวลาที่ใช้          : {0:hh\:mm\:ss}</value></data>
+  <data name="Split_SumElapsedRate" xml:space="preserve"><value>เวลาที่ใช้          : {0:hh\:mm\:ss} ({1:N0} ไฟล์/วินาที)</value></data>
+  <data name="Split_SumFailed" xml:space="preserve"><value>ล้มเหลว           : {0:N0}</value></data>
+  <data name="Split_SumFailedOutputs" xml:space="preserve"><value>ไฟล์ผลลัพธ์ที่ล้มเหลว: {0:N0}</value></data>
+  <data name="Split_SumFolderTitle" xml:space="preserve"><value>========== สรุปผลทั้งโฟลเดอร์ ==========</value></data>
+  <data name="Split_SumJobs" xml:space="preserve"><value>ไฟล์ที่ต้องสร้าง   : {0:N0} (เปลี่ยนชื่อเพราะซ้ำ {1:N0})</value></data>
+  <data name="Split_SumPages" xml:space="preserve"><value>หน้าทั้งหมด       : {0:N0}</value></data>
+  <data name="Split_SumRenamed" xml:space="preserve"><value>เปลี่ยนชื่อเพราะซ้ำ : {0:N0}</value></data>
+  <data name="Split_SumSources" xml:space="preserve"><value>ต้นฉบับที่ทำแล้ว   : {0:N0} (สมบูรณ์ {1:N0}, มีปัญหา {2:N0})</value></data>
+  <data name="Split_SumSucceeded" xml:space="preserve"><value>สำเร็จ            : {0:N0}</value></data>
+  <data name="Split_SumTextPages" xml:space="preserve"><value>หน้าที่เจอค่า     : {0:N0} (ข้ามหน้าปก {1:N0})</value></data>
+  <data name="Split_SumTitle" xml:space="preserve"><value>========== สรุปผล ==========</value></data>
+  <data name="Split_SumToCreate" xml:space="preserve"><value>ไฟล์ที่จะสร้าง     : {0:N0} (dry-run ไม่สร้างไฟล์ PDF)</value></data>
+  <data name="Split_UseRecursiveHint" xml:space="preserve"><value> (ใช้ --recursive เพื่อค้นโฟลเดอร์ย่อย)</value></data>
+  <data name="Splitter_DryRun" xml:space="preserve"><value>dry-run: วางแผนอย่างเดียว ไม่สร้างไฟล์ PDF</value></data>
+  <data name="Splitter_IndexWritten" xml:space="preserve"><value>เขียน index file: {0}</value></data>
+  <data name="Splitter_InputMissing" xml:space="preserve"><value>ไม่พบไฟล์ input: {0}</value></data>
+  <data name="Splitter_JobFailed" xml:space="preserve"><value>สร้างไฟล์ '{0}' (หน้า {1}-{2}) ไม่สำเร็จ</value></data>
+  <data name="Splitter_Planned" xml:space="preserve"><value>วางแผนเสร็จ: {0:N0} หน้า, {1:N0} ไฟล์ ({2:N1}s)</value></data>
+  <data name="Splitter_Progress" xml:space="preserve"><value>ความคืบหน้า {0:N0}/{1:N0} ({2:N1}%) | สำเร็จ {3:N0} | ล้มเหลว {4:N0} | {5:N0} ไฟล์/วินาที | เหลือ ~{6}</value></data>
+  <data name="Splitter_Reading" xml:space="preserve"><value>เริ่มอ่านไฟล์: {0}</value></data>
+  <data name="Splitter_ReportFailed" xml:space="preserve"><value>เขียนรายงานไฟล์ที่ล้มเหลวไม่ได้: {0}</value></data>
+  <data name="Splitter_SharedRenamed" xml:space="preserve"><value>ชื่อซ้ำกับไฟล์ที่มีอยู่แล้ว/ต้นฉบับก่อนหน้า {0:N0} ไฟล์ → เติม _2, _3 ... ต่อท้าย</value></data>
+  <data name="Splitter_SourceNewer" xml:space="preserve"><value>ต้นฉบับเป็น PDF {0} แต่เลือกเขียนเป็น {1} — ฟีเจอร์ที่ใหม่กว่า (เช่น การเข้ารหัสแบบใหม่, transparency, object stream) อาจแสดงผลไม่ครบในโปรแกรมอ่านที่รองรับเฉพาะเวอร์ชันนั้น</value></data>
+  <data name="Splitter_Start" xml:space="preserve"><value>เริ่มแยกไฟล์ไปที่: {0} ({1} threads, {2:N0} งานย่อย x {3:N0} ไฟล์)</value></data>
+  <data name="Splitter_UsingIndex" xml:space="preserve"><value>ใช้ index file: {0} (ไม่อ่าน bookmark)</value></data>
+  <data name="Template_DocFailed" xml:space="preserve"><value>สร้าง '{0}' (record {1}) ไม่สำเร็จ</value></data>
+  <data name="Template_DryRun" xml:space="preserve"><value>dry-run: อ่านข้อมูลแล้ว {0:N0} เอกสาร</value></data>
+  <data name="Template_Invalid" xml:space="preserve"><value>template ผิดรูปแบบ ({0}):{1}{2}</value></data>
+  <data name="Template_NoSections" xml:space="preserve"><value>ไม่มี section ให้สร้าง (ทุก section ถูกข้ามเพราะ skipWhenEmpty)</value></data>
+  <data name="Template_Progress" xml:space="preserve"><value>ความคืบหน้า: อ่านข้อมูล {0:N0} | สร้างแล้ว {1:N0} (สำเร็จ {2:N0}, ล้มเหลว {3:N0}) | {4:N1} ไฟล์/วินาที</value></data>
+  <data name="Template_Renamed" xml:space="preserve"><value>ชื่อไฟล์ซ้ำ {0:N0} รายการ — เติม _2, _3 ... ต่อท้าย (ตรวจ fileName ใน template.json)</value></data>
+  <data name="Template_RendererFailed" xml:space="preserve"><value>เตรียม renderer ไม่สำเร็จ: {0}</value></data>
+  <data name="TextSplit_BadGroupMode" xml:space="preserve"><value>ค่า --group-on &apos;{0}&apos; ไม่ถูกต้อง (ใช้ change หรือ match)</value></data>
+  <data name="TextSplit_BadRegex" xml:space="preserve"><value>regex ของ --match &apos;{0}&apos; ไม่ถูกต้อง: {1}</value></data>
+  <data name="TextSplit_BadSplitBy" xml:space="preserve"><value>ค่า --split-by &apos;{0}&apos; ไม่ถูกต้อง (ใช้ bookmark หรือ text)</value></data>
+  <data name="TextSplit_Cancelled" xml:space="preserve"><value>ยกเลิกระหว่างอ่านข้อความ — ยังไม่ได้สร้างไฟล์</value></data>
+  <data name="TextSplit_IndexWins" xml:space="preserve"><value>ระบุ --index-file ไว้ — ใช้ index file แทนการอ่านข้อความ</value></data>
+  <data name="TextSplit_LeadingSkipped" xml:space="preserve"><value>ข้าม {0:N0} หน้าก่อนเจอค่าแรก (หน้าปก)</value></data>
+  <data name="TextSplit_NeedsRegionAndMatch" xml:space="preserve"><value>--split-by text ต้องระบุทั้ง --{0} และ --{1}</value></data>
+  <data name="TextSplit_NeedsTextMode" xml:space="preserve"><value>--region, --match, --strip และ --group-on ใช้ได้เฉพาะเมื่อระบุ --{0} text</value></data>
+  <data name="TextSplit_NoMatch" xml:space="preserve"><value>ไม่มีหน้าไหนที่ข้อความใน --region ตรงกับ --match — ตรวจค่าด้วย --probe</value></data>
+  <data name="TextSplit_ProbeNeedsFile" xml:space="preserve"><value>--probe ต้องระบุ --input-file เป็นไฟล์ PDF ไฟล์เดียว: {0}</value></data>
+  <data name="TextSplit_ProbeNoPages" xml:space="preserve"><value>ไม่มีหน้าที่จะแสดง (ไฟล์มี {0:N0} หน้า)</value></data>
+  <data name="TextSplit_ProbeNoValue" xml:space="preserve"><value>(ไม่พบค่า)</value></data>
+  <data name="TextSplit_ProbePage" xml:space="preserve"><value>--- หน้า {0} ({1} x {2} {3}, หมุน {4}) — left,top,width,height | ข้อความ</value></data>
+  <data name="TextSplit_ProbeRegion" xml:space="preserve"><value>  ข้อความในกรอบ : {0}</value></data>
+  <data name="TextSplit_ProbeValue" xml:space="preserve"><value>  ค่าที่จับได้   : {0}</value></data>
+  <data name="TextSplit_Progress" xml:space="preserve"><value>อ่านข้อความ: {0:N0}/{1:N0} หน้า ({2:hh\:mm\:ss})</value></data>
+  <data name="TextSplit_RegionFormat" xml:space="preserve"><value>--region &apos;{0}&apos; ไม่ถูกต้อง (ใช้ left,top,width,height เช่น 520,135,60,16 และ width/height ต้องมากกว่า 0)</value></data>
+  <data name="TextSplit_Renamed" xml:space="preserve"><value>มีค่าซ้ำ {0:N0} ค่า (ไม่ได้อยู่ติดกัน) — ไฟล์ถัดไปได้ชื่อ _2, _3 (ตรวจด้วย --export-index)</value></data>
+  <data name="TextSplit_Rotated" xml:space="preserve"><value>มี {0:N0} หน้าที่ถูกหมุน — --region วัดบนหน้าก่อนหมุน (ตรวจด้วย --probe)</value></data>
+  <data name="TextSplit_Scanned" xml:space="preserve"><value>อ่านข้อความ {0:N0} หน้า: เจอค่า {1:N0} หน้า → {2:N0} ไฟล์ ({3:N1}s)</value></data>
+  <data name="Vault_DecryptFailed" xml:space="preserve"><value>ถอดรหัส license ไม่ได้ (ไฟล์ถูกแก้ไข หรือถูกคัดลอกมาจากเครื่องอื่น) — ต้องติดตั้ง license ใหม่</value></data>
+  <data name="Vault_Invalid" xml:space="preserve"><value>ไฟล์ license.dat ไม่ถูกต้อง</value></data>
+  <data name="Vault_MigrateFailed" xml:space="preserve"><value>แปลง license.dat เป็นรูปแบบใหม่ไม่สำเร็จ: {0} — license ยังใช้งานได้ ให้รันด้วยสิทธิ์ Administrator หนึ่งครั้งเพื่อแปลงให้เสร็จ</value></data>
+  <data name="Vault_Migrated" xml:space="preserve"><value>แปลง license.dat ไปใช้ Windows DPAPI แล้ว และลบ secret.key เดิมออกแล้ว</value></data>
+  <data name="Vault_NotInstalled" xml:space="preserve"><value>ยังไม่ได้ติดตั้ง license</value></data>
+  <data name="Vault_Version" xml:space="preserve"><value>ไม่รองรับ license.dat เวอร์ชัน {0}</value></data>
+  <data name="Version_Unsupported" xml:space="preserve"><value>--pdf-version ไม่รองรับค่า '{0}' (รองรับ: {1})</value></data>
+  <data name="Watermark_Cancelled" xml:space="preserve"><value>หยุดเพราะ Ctrl+C — ยังไม่ได้ทำ {0:N0} ไฟล์ รันคำสั่งเดิมอีกครั้งเพื่อทำต่อ (ไฟล์ที่เสร็จแล้วจะถูกข้าม)</value></data>
+  <data name="Watermark_ColorNone" xml:space="preserve"><value>--color ของลายน้ำต้องไม่เป็น none</value></data>
+  <data name="Watermark_CtrlC" xml:space="preserve"><value>ได้รับ Ctrl+C — กำลังหยุดหลังไฟล์ที่กำลังใส่ลายน้ำเสร็จ (กดซ้ำไม่มีผล)</value></data>
+  <data name="Watermark_Done" xml:space="preserve"><value>watermark เสร็จ {0:N0} ไฟล์ ({1:N0} หน้า), ล้มเหลว {2:N0} ({3:N1}s)</value></data>
+  <data name="Watermark_FolderOnlyOptions" xml:space="preserve"><value>--{0} / --{1} ใช้ได้เฉพาะเมื่อ input เป็นโฟลเดอร์ — ไม่ถูกใช้</value></data>
+  <data name="Watermark_NeedText" xml:space="preserve"><value>ต้องระบุ --text ข้อความลายน้ำ</value></data>
+  <data name="Watermark_SkippedExisting" xml:space="preserve"><value>ข้าม {0:N0} ไฟล์ — มีไฟล์ผลลัพธ์อยู่แล้ว (ใช้ --overwrite เพื่อเขียนทับ)</value></data>
+  <data name="Watermark_UsingFont" xml:space="preserve"><value>ใช้ฟอนต์ {0} ({1})</value></data>
+  <data name="Watermarker_BadPosition" xml:space="preserve"><value>--position ไม่รองรับ '{0}'</value></data>
+  <data name="Watermarker_ChooseOtherFont" xml:space="preserve"><value>เลือกฟอนต์อื่นที่มีตัวอักษรเหล่านี้</value></data>
+  <data name="Watermarker_File" xml:space="preserve"><value>watermark: {0} → {1} ({2} หน้า)</value></data>
+  <data name="Watermarker_FontFileMissing" xml:space="preserve"><value>ไม่พบไฟล์ฟอนต์: {0}</value></data>
+  <data name="Watermarker_MissingGlyphs" xml:space="preserve"><value>ฟอนต์ไม่มีตัวอักษร: {0} — {1}</value></data>
+  <data name="Watermarker_NoThaiInDefault" xml:space="preserve"><value>ฟอนต์เริ่มต้น (Helvetica) ไม่มีอักษรไทย ให้ระบุ --font เช่น "Tahoma" หรือ --font-file</value></data>
+  <data name="Watermarker_OutputExists" xml:space="preserve"><value>ข้าม (มีไฟล์ผลลัพธ์แล้ว): {0}</value></data>
+  <data name="Watermarker_Start" xml:space="preserve"><value>watermark: {0:N0} ไฟล์, ฟอนต์ {1}</value></data>
+</root>

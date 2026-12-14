@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @page { size: A4; margin: 15mm 12mm 20mm 12mm; }
+  </style>
+</head>
+<body>
+{{ for page in pages }}
+  <div{{ if !page.is_first }} style="page-break-before: always"{{ end }}>
+    <h2>รายการเคลื่อนไหว — {{ AccountNo | html.escape }}
+      <span class="muted">(หน้า {{ page.number }}/{{ page.count }})</span></h2>
+
+    <table>
+      <thead>
+        <tr><th>วันที่</th><th>รายการ</th><th class="num">จำนวนเงิน</th><th class="num">คงเหลือ</th></tr>
+      </thead>
+      <tbody>
+        <tr class="carry">
+          <td colspan="3">ยอดยกมา</td>
+          <td class="num">{{ page.carry_in.Amount | math.format "N2" }}</td>
+        </tr>
+        {{ for t in page.rows }}
+        <tr>
+          <td>{{ t.Date | date.to_string "%d/%m/%Y" }}</td>
+          <td>{{ t.Description | html.escape }}</td>
+          <td class="num">{{ t.Amount | math.format "N2" }}</td>
+          <td class="num">{{ t._running.Amount | math.format "N2" }}</td>
+        </tr>
+        {{ end }}
+        <tr class="total">
+          <td colspan="2">{{ if page.is_last }}ยอดคงเหลือ{{ else }}ยอดยกไป{{ end }}</td>
+          <td class="num">{{ page.page_total.Amount | math.format "N2" }}</td>
+          <td class="num">{{ page.carry_out.Amount | math.format "N2" }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+{{ end }}
+</body>
+</html>

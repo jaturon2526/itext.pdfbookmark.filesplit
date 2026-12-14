@@ -1,0 +1,3696 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iText Utils — คู่มือการใช้งาน</title>
+<style>
+:root {
+  --bg:#ffffff; --fg:#1f2328; --muted:#59636e; --line:#d1d9e0; --soft:#f6f8fa;
+  --accent:#0969da; --accent-soft:#ddf4ff; --code-bg:#f6f8fa; --side:#fbfbfc;
+  --note:#fff8c5; --note-line:#d4a72c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --line:#30363d; --soft:#151b23;
+    --accent:#4493f8; --accent-soft:#12263f; --code-bg:#151b23; --side:#010409;
+    --note:#272115; --note-line:#9e6a03;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --line:#30363d; --soft:#151b23;
+  --accent:#4493f8; --accent-soft:#12263f; --code-bg:#151b23; --side:#010409;
+  --note:#272115; --note-line:#9e6a03;
+}
+* { box-sizing:border-box; }
+html { scroll-padding-top:16px; }
+body { margin:0; background:var(--bg); color:var(--fg);
+  font-family:"Leelawadee UI","Segoe UI","Sarabun","Noto Sans Thai",Tahoma,sans-serif;
+  font-size:16px; line-height:1.7; }
+a { color:var(--accent); text-decoration:none; }
+a:hover { text-decoration:underline; }
+
+.layout { display:flex; min-height:100vh; }
+nav.side { position:sticky; top:0; align-self:flex-start; width:300px; flex:0 0 300px; height:100vh;
+  overflow-y:auto; border-right:1px solid var(--line); background:var(--side); padding:20px 14px 40px; }
+nav.side .brand { font-weight:700; font-size:18px; margin:0 6px 2px; }
+nav.side .ver { color:var(--muted); font-size:13px; margin:0 6px 12px; }
+nav.side input { width:100%; padding:7px 10px; border:1px solid var(--line); border-radius:6px;
+  background:var(--bg); color:var(--fg); font:inherit; font-size:14px; margin-bottom:10px; }
+nav.side ul { list-style:none; margin:0; padding:0; }
+nav.side li.l2 > a { display:block; padding:4px 8px; border-radius:6px; font-weight:600; font-size:14px; color:var(--fg); }
+nav.side li.l2 > ul { margin:0 0 6px 10px; border-left:1px solid var(--line); }
+nav.side li.l3 > a { display:block; padding:2px 8px 2px 12px; font-size:13px; color:var(--muted); }
+nav.side a.active { background:var(--accent-soft); color:var(--accent) !important; text-decoration:none; }
+nav.side li.l2:not(.open) > ul { display:none; }
+nav.side .hidden { display:none; }
+
+main { flex:1; min-width:0; padding:32px 48px 80px; }
+.content { max-width:1000px; margin:0 auto; }
+header.top { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;
+  border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:8px; }
+header.top h1 { margin:0; font-size:28px; }
+header.top .meta { color:var(--muted); font-size:14px; }
+.tools button { font:inherit; font-size:13px; padding:5px 10px; border:1px solid var(--line); border-radius:6px;
+  background:var(--soft); color:var(--fg); cursor:pointer; }
+.menu-btn { display:none; }
+
+h2 { font-size:24px; border-bottom:1px solid var(--line); padding-bottom:6px; margin:48px 0 16px; }
+h3 { font-size:19px; margin:32px 0 12px; }
+h4 { font-size:16px; margin:24px 0 8px; }
+.anchor { opacity:0; margin-left:8px; font-size:.8em; color:var(--muted); }
+h2:hover .anchor, h3:hover .anchor { opacity:1; }
+hr { display:none; }
+p, ul, ol { margin:0 0 14px; }
+li { margin:3px 0; }
+li > ul, li > ol { margin:4px 0 4px; }
+code { font-family:"Cascadia Mono",Consolas,"Courier New",monospace; font-size:.88em;
+  background:var(--code-bg); border:1px solid var(--line); border-radius:4px; padding:.05em .35em; }
+:not(pre) > code { overflow-wrap:anywhere; }
+pre { position:relative; background:var(--code-bg); border:1px solid var(--line); border-radius:8px;
+  padding:14px 16px; overflow-x:auto; line-height:1.5; margin:0 0 16px; }
+pre code { background:none; border:0; padding:0; font-size:13.5px; white-space:pre; }
+pre .copy { position:absolute; top:8px; right:8px; font:inherit; font-size:12px; padding:3px 8px;
+  border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--muted); cursor:pointer; opacity:0; }
+pre:hover .copy, pre .copy:focus { opacity:1; }
+.table-wrap { overflow-x:auto; margin:0 0 16px; }
+table { border-collapse:collapse; width:100%; font-size:14.5px; }
+th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+th { background:var(--soft); font-weight:600; }
+tr:nth-child(even) td { background:color-mix(in srgb, var(--soft) 55%, transparent); }
+td code { white-space:nowrap; }
+blockquote { margin:0 0 16px; padding:10px 16px; background:var(--note); border-left:4px solid var(--note-line); border-radius:0 6px 6px 0; }
+blockquote p:last-child { margin-bottom:0; }
+.totop { position:fixed; right:20px; bottom:20px; width:40px; height:40px; border-radius:50%;
+  border:1px solid var(--line); background:var(--bg); color:var(--fg); font-size:18px; cursor:pointer; display:none; }
+
+@media (max-width: 900px) {
+  nav.side { position:fixed; z-index:20; left:0; top:0; transform:translateX(-100%); transition:transform .2s; box-shadow:0 0 24px rgba(0,0,0,.25); }
+  body.nav-open nav.side { transform:none; }
+  main { padding:20px 16px 60px; }
+  .menu-btn { display:inline-block; }
+}
+@media print {
+  nav.side, .tools, .totop, .anchor, pre .copy { display:none !important; }
+  main { padding:0; }
+  h2 { break-after:avoid; }
+  pre, table, blockquote { break-inside:avoid; }
+  a { color:inherit; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="side" aria-label="สารบัญ">
+    <div class="brand">iText Utils — คู่มือการใช้งาน</div>
+    <div class="ver">1.14 (30.09.2026)</div>
+    <input id="filter" type="search" placeholder="ค้นหาหัวข้อ..." aria-label="ค้นหาหัวข้อ">
+    <ul id="toc">
+<li class="l2"><a href="#1-ภาพรวม">1. ภาพรวม</a>
+</li>
+<li class="l2"><a href="#2-ความต้องการของระบบ">2. ความต้องการของระบบ</a>
+</li>
+<li class="l2"><a href="#3-การติดตั้งและ-build">3. การติดตั้งและ build</a>
+<ul>
+<li class="l3"><a href="#31-ติดตั้งจาก-github-release-แนะนำ">3.1 ติดตั้งจาก GitHub Release (แนะนำ)</a></li>
+<li class="l3"><a href="#32-build-จาก-source">3.2 Build จาก source</a></li>
+<li class="l3"><a href="#33-publish-เอง">3.3 Publish เอง</a></li>
+<li class="l3"><a href="#34-ขั้นตอนหลังติดตั้งบนเครื่องใหม่">3.4 ขั้นตอนหลังติดตั้งบนเครื่องใหม่</a></li>
+</ul></li>
+<li class="l2"><a href="#4-เริ่มต้นใช้งานอย่างรวดเร็ว">4. เริ่มต้นใช้งานอย่างรวดเร็ว</a>
+</li>
+<li class="l2"><a href="#5-รูปแบบการเรียกใช้และกติกาของ-argument">5. รูปแบบการเรียกใช้และกติกาของ argument</a>
+<ul>
+<li class="l3"><a href="#51-รูปแบบของ-option">5.1 รูปแบบของ option</a></li>
+<li class="l3"><a href="#52-กติกาทั่วไป">5.2 กติกาทั่วไป</a></li>
+<li class="l3"><a href="#53-ข้อควรระวังเรื่อง--ท้าย-path">5.3 ข้อควรระวังเรื่อง <code>\</code> ท้าย path</a></li>
+<li class="l3"><a href="#54-การขอดูวิธีใช้">5.4 การขอดูวิธีใช้</a></li>
+<li class="l3"><a href="#55-ข้อควรระวังเวลาคัดลอกคำสั่งใน-cmd">5.5 ข้อควรระวังเวลาคัดลอกคำสั่งใน cmd</a></li>
+</ul></li>
+<li class="l2"><a href="#6-โหมดเมนู">6. โหมดเมนู</a>
+</li>
+<li class="l2"><a href="#7-คำสั่ง-split">7. คำสั่ง <code>split</code></a>
+<ul>
+<li class="l3"><a href="#71-options">7.1 Options</a></li>
+<li class="l3"><a href="#72-หลักการแยกไฟล์-ตาม-bookmark">7.2 หลักการแยกไฟล์ (ตาม bookmark)</a></li>
+<li class="l3"><a href="#73-การหา-bookmark-target">7.3 การหา bookmark target</a></li>
+<li class="l3"><a href="#74-index-file">7.4 Index file</a></li>
+<li class="l3"><a href="#75---export-index-และ---dry-run">7.5 <code>--export-index</code> และ <code>--dry-run</code></a></li>
+<li class="l3"><a href="#76-กติกาการตั้งชื่อไฟล์ผลลัพธ์">7.6 กติกาการตั้งชื่อไฟล์ผลลัพธ์</a></li>
+<li class="l3"><a href="#77-ความคืบหน้า-การยกเลิก-และรายงานไฟล์ที่ล้มเหลว">7.7 ความคืบหน้า การยกเลิก และรายงานไฟล์ที่ล้มเหลว</a></li>
+<li class="l3"><a href="#78-ตัวอย่าง">7.8 ตัวอย่าง</a></li>
+<li class="l3"><a href="#79-แยกตามข้อความในกรอบ---split-by-text">7.9 แยกตามข้อความในกรอบ (<code>--split-by text</code>)</a></li>
+</ul></li>
+<li class="l2"><a href="#8-คำสั่ง-pdf2html">8. คำสั่ง <code>pdf2html</code></a>
+<ul>
+<li class="l3"><a href="#81-options">8.1 Options</a></li>
+<li class="l3"><a href="#82-สิ่งที่ได้และข้อจำกัด">8.2 สิ่งที่ได้และข้อจำกัด</a></li>
+<li class="l3"><a href="#83-ตัวอย่าง">8.3 ตัวอย่าง</a></li>
+</ul></li>
+<li class="l2"><a href="#9-คำสั่ง-html2pdf">9. คำสั่ง <code>html2pdf</code></a>
+<ul>
+<li class="l3"><a href="#91-options">9.1 Options</a></li>
+<li class="l3"><a href="#92-ภาษาไทย">9.2 ภาษาไทย</a></li>
+<li class="l3"><a href="#93-สิ่งที่-htmlcss-ทำได้-pdfhtml-40x">9.3 สิ่งที่ HTML/CSS ทำได้ (pdfHTML 4.0.x)</a></li>
+<li class="l3"><a href="#94-ตัวอย่าง">9.4 ตัวอย่าง</a></li>
+<li class="l3"><a href="#95-โหมด-template--data-สร้างเอกสารจำนวนมาก">9.5 โหมด template + data (สร้างเอกสารจำนวนมาก)</a></li>
+<li class="l3"><a href="#96-โครงสร้าง-template">9.6 โครงสร้าง template</a></li>
+<li class="l3"><a href="#97-หน้ารายการที่ต่อหลายหน้า-และยอดยกมา--ยอดยกไป">9.7 หน้ารายการที่ต่อหลายหน้า และยอดยกมา / ยอดยกไป</a></li>
+<li class="l3"><a href="#98-ข้อมูล-csv--excel--json">9.8 ข้อมูล: CSV / Excel / JSON</a></li>
+<li class="l3"><a href="#99-ตัวอย่างการใช้งาน">9.9 ตัวอย่างการใช้งาน</a></li>
+</ul></li>
+<li class="l2"><a href="#10-คำสั่ง-pdf2data">10. คำสั่ง <code>pdf2data</code></a>
+<ul>
+<li class="l3"><a href="#101-template">10.1 Template</a></li>
+<li class="l3"><a href="#102-options">10.2 Options</a></li>
+<li class="l3"><a href="#103-ผลลัพธ์">10.3 ผลลัพธ์</a></li>
+<li class="l3"><a href="#104-ตัวอย่าง">10.4 ตัวอย่าง</a></li>
+<li class="l3"><a href="#105-ตรวจ-template-ด้วย---probe">10.5 ตรวจ template ด้วย --probe</a></li>
+<li class="l3"><a href="#106-คำสั่ง-extract">10.6 คำสั่ง extract (ไม่ต้องใช้ license pdf2Data)</a></li>
+</ul></li>
+<li class="l2"><a href="#11-คำสั่ง-redact">11. คำสั่ง <code>redact</code></a>
+<ul>
+<li class="l3"><a href="#111-options">11.1 Options</a></li>
+<li class="l3"><a href="#112-การระบุพื้นที่">11.2 การระบุพื้นที่</a></li>
+<li class="l3"><a href="#113-regex-และ-preset">11.3 Regex และ preset</a></li>
+<li class="l3"><a href="#114-ตัวอย่างงานจริง">11.4 ตัวอย่างงานจริง</a></li>
+<li class="l3"><a href="#115-ดูข้อความที่จะถูกปิด---list---report">11.5 ดูข้อความที่จะถูกปิด (<code>--list</code>, <code>--report</code>)</a></li>
+</ul></li>
+<li class="l2"><a href="#12-คำสั่ง-watermark">12. คำสั่ง <code>watermark</code></a>
+<ul>
+<li class="l3"><a href="#121-options">12.1 Options</a></li>
+<li class="l3"><a href="#122-ตำแหน่ง---position">12.2 ตำแหน่ง (<code>--position</code>)</a></li>
+<li class="l3"><a href="#123-ตัวแปรในข้อความ">12.3 ตัวแปรในข้อความ</a></li>
+<li class="l3"><a href="#124-ฟอนต์และภาษาไทย">12.4 ฟอนต์และภาษาไทย</a></li>
+<li class="l3"><a href="#125-ตัวอย่าง">12.5 ตัวอย่าง</a></li>
+</ul></li>
+<li class="l2"><a href="#13-คำสั่ง-encrypt">13. คำสั่ง <code>encrypt</code></a>
+<ul>
+<li class="l3"><a href="#131-options">13.1 Options</a></li>
+<li class="l3"><a href="#132-สิทธิ์---permissions">13.2 สิทธิ์ (<code>--permissions</code>)</a></li>
+<li class="l3"><a href="#133-วิธีใส่รหัสผ่านอย่างปลอดภัย">13.3 วิธีใส่รหัสผ่านอย่างปลอดภัย</a></li>
+<li class="l3"><a href="#134-ตัวอย่าง">13.4 ตัวอย่าง</a></li>
+</ul></li>
+<li class="l2"><a href="#14-คำสั่ง-decrypt">14. คำสั่ง <code>decrypt</code></a>
+<ul>
+<li class="l3"><a href="#141-options">14.1 Options</a></li>
+<li class="l3"><a href="#142-ตัวอย่าง">14.2 ตัวอย่าง</a></li>
+</ul></li>
+<li class="l2"><a href="#15-คำสั่ง-install-license">15. คำสั่ง <code>install-license</code></a>
+<ul>
+<li class="l3"><a href="#151-options">15.1 Options</a></li>
+<li class="l3"><a href="#152-ขั้นตอนการติดตั้ง">15.2 ขั้นตอนการติดตั้ง</a></li>
+<li class="l3"><a href="#153-ตอนใช้งาน">15.3 ตอนใช้งาน</a></li>
+<li class="l3"><a href="#154-ตัวอย่าง">15.4 ตัวอย่าง</a></li>
+<li class="l3"><a href="#155-ข้อควรรู้ด้านความปลอดภัย">15.5 ข้อควรรู้ด้านความปลอดภัย</a></li>
+<li class="l3"><a href="#156-secretkey">15.6 การเข้ารหัส license (DPAPI) และ secret.key เดิม</a></li>
+</ul></li>
+<li class="l2"><a href="#16-คำสั่ง-set-log-path">16. คำสั่ง <code>set-log-path</code></a>
+<ul>
+<li class="l3"><a href="#161-options">16.1 Options</a></li>
+<li class="l3"><a href="#162-ตัวอย่าง">16.2 ตัวอย่าง</a></li>
+<li class="l3"><a href="#163-รูปแบบไฟล์-log">16.3 รูปแบบไฟล์ log</a></li>
+</ul></li>
+<li class="l2"><a href="#17-คำสั่ง-fonts">17. คำสั่ง <code>fonts</code></a>
+</li>
+<li class="l2"><a href="#18-คำสั่ง-help">18. คำสั่ง <code>help</code></a>
+</li>
+<li class="l2"><a href="#19-exit-code">19. Exit code</a>
+</li>
+<li class="l2"><a href="#20-ไฟล์และโฟลเดอร์ของโปรแกรม">20. ไฟล์และโฟลเดอร์ของโปรแกรม</a>
+</li>
+<li class="l2"><a href="#21-การปรับประสิทธิภาพสำหรับงานขนาดใหญ่">21. การปรับประสิทธิภาพสำหรับงานขนาดใหญ่</a>
+<ul>
+<li class="l3"><a href="#211-โปรแกรมทำงานอย่างไร">21.1 โปรแกรมทำงานอย่างไร</a></li>
+<li class="l3"><a href="#212-การเลือกค่า">21.2 การเลือกค่า</a></li>
+<li class="l3"><a href="#213-การตั้งค่าเครื่องที่ช่วยได้มาก">21.3 การตั้งค่าเครื่องที่ช่วยได้มาก</a></li>
+<li class="l3"><a href="#214-license">21.4 License</a></li>
+<li class="l3"><a href="#215-งานระดับหลายล้านไฟล์">21.5 งานระดับหลายล้านไฟล์</a></li>
+</ul></li>
+<li class="l2"><a href="#22-การแก้ปัญหา">22. การแก้ปัญหา</a>
+</li>
+<li class="l2"><a href="#23-สำหรับนักพัฒนา-การเพิ่มคำสั่งใหม่">23. สำหรับนักพัฒนา: การเพิ่มคำสั่งใหม่</a>
+<ul>
+<li class="l3"><a href="#231-โครงสร้างโปรเจ็ค">23.1 โครงสร้างโปรเจ็ค</a></li>
+<li class="l3"><a href="#232-ขั้นตอนเพิ่มคำสั่ง">23.2 ขั้นตอนเพิ่มคำสั่ง</a></li>
+<li class="l3"><a href="#233-แม่แบบหัวข้อคำสั่งในคู่มือ">23.3 แม่แบบหัวข้อคำสั่งในคู่มือ</a></li>
+</ul></li>
+<li class="l2"><a href="#24-ประวัติการเปลี่ยนแปลง">24. ประวัติการเปลี่ยนแปลง</a>
+</li>
+    </ul>
+  </nav>
+  <main>
+    <div class="content">
+      <header class="top">
+        <div>
+          <h1>iText Utils — คู่มือการใช้งาน</h1>
+          <div class="meta">1.14 (30.09.2026)</div>
+        </div>
+        <div class="tools">
+          <button class="menu-btn" id="menuBtn" type="button">☰ สารบัญ</button>
+          <button id="expandAll" type="button">ขยายสารบัญทั้งหมด</button>
+          <button id="themeBtn" type="button">สลับธีม</button>
+          <button type="button" onclick="window.print()">พิมพ์</button>
+        </div>
+      </header>
+<blockquote>
+<p>เวอร์ชันเอกสาร: 1.14 (30.09.2026)
+โปรแกรม: <code>itext-utils.exe</code> — ชุดเครื่องมือ PDF แบบ command line สร้างบน .NET 10 และ iText 7.2.6</p>
+</blockquote>
+<hr />
+<hr />
+<h2 id="1-ภาพรวม">1. ภาพรวม<a class="anchor" href="#1-ภาพรวม" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>คำสั่ง</th>
+<th>ชื่อในเมนู</th>
+<th>หน้าที่</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>split</code></td>
+<td>SplitPDF</td>
+<td>แยก PDF ไฟล์ใหญ่ออกเป็นหลายไฟล์ ตาม bookmark, ข้อความในกรอบ (เช่น เลขที่บัญชี) หรือ index file รองรับการทำงานแบบ parallel</td>
+</tr>
+<tr>
+<td><code>pdf2html</code></td>
+<td>PDF2HTML</td>
+<td>แปลง PDF เป็น HTML โดยวางข้อความตามตำแหน่งเดิม</td>
+</tr>
+<tr>
+<td><code>html2pdf</code></td>
+<td>HTML2PDF</td>
+<td>แปลง HTML เป็น PDF ด้วย pdfHTML (ไฟล์เดียว หรือทั้งโฟลเดอร์)</td>
+</tr>
+<tr>
+<td><code>pdf2data</code></td>
+<td>PDF2Data</td>
+<td>ดึงข้อมูลจาก PDF ตาม template ของ pdf2Data 3.x เป็น JSON / XML</td>
+</tr>
+<tr>
+<td><code>extract</code></td>
+<td>Extract Fields</td>
+<td>ดึงค่าจากตำแหน่งที่กำหนดเป็น JSON / CSV / Excel / TXT ไม่ต้องใช้ license pdf2Data (ดู 10.6)</td>
+</tr>
+<tr>
+<td><code>redact</code></td>
+<td>Redact</td>
+<td>เซ็นเซอร์ข้อมูลใน PDF ด้วย pdfSweep: ระบุพื้นที่ และ/หรือ regex</td>
+</tr>
+<tr>
+<td><code>watermark</code></td>
+<td>Watermark</td>
+<td>ใส่ลายน้ำข้อความ รองรับภาษาไทย เลือกฟอนต์ในเครื่องหรือไฟล์ฟอนต์ได้</td>
+</tr>
+<tr>
+<td><code>encrypt</code></td>
+<td>Encrypt PDF</td>
+<td>ใส่รหัสผ่าน (owner/admin + ผู้ใช้) และกำหนดสิทธิ์</td>
+</tr>
+<tr>
+<td><code>decrypt</code></td>
+<td>Decrypt PDF</td>
+<td>ถอดรหัสผ่าน (ต้องใช้รหัส owner) หรือดูสถานะการเข้ารหัส</td>
+</tr>
+<tr>
+<td><code>install-license</code></td>
+<td>Install IText License</td>
+<td>ติดตั้งไฟล์ license ของ iText (.json) แบบเข้ารหัส</td>
+</tr>
+<tr>
+<td><code>fonts</code></td>
+<td>Fonts</td>
+<td>แสดงรายชื่อฟอนต์ในเครื่อง / อัปเดตรายชื่อหลังติดตั้งฟอนต์ใหม่</td>
+</tr>
+<tr>
+<td><code>set-log-path</code></td>
+<td>Set IText Log Path</td>
+<td>กำหนดโฟลเดอร์ log และโฟลเดอร์ usage report ของ license</td>
+</tr>
+<tr>
+<td><code>help</code></td>
+<td>Help</td>
+<td>แสดงวิธีใช้</td>
+</tr>
+</tbody>
+</table></div>
+<p>โปรแกรมทำงานได้ 2 โหมด:</p>
+<ul>
+<li><strong>โหมดเมนู</strong>: ดับเบิลคลิก หรือรันโดยไม่ใส่ argument</li>
+<li><strong>โหมดคำสั่ง</strong>: ใส่ argument แล้วโปรแกรมทำงานทันทีโดยไม่แสดงเมนู เหมาะกับ script, Task Scheduler หรือการเรียกจากระบบอื่น</li>
+</ul>
+<hr />
+<h2 id="2-ความต้องการของระบบ">2. ความต้องการของระบบ<a class="anchor" href="#2-ความต้องการของระบบ" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>รายการ</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ระบบปฏิบัติการ</td>
+<td>Windows 10 / Windows Server 2016 ขึ้นไป (ระบบ license ใช้ Windows DPAPI)</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>ไม่ต้องติดตั้ง ถ้าใช้ zip จาก GitHub Release (รวม .NET runtime แล้ว) หรือ publish แบบ self-contained; ถ้า publish แบบ framework-dependent ต้องมี .NET 10 Runtime</td>
+</tr>
+<tr>
+<td>สิทธิ์</td>
+<td>เขียนไฟล์ใน <code>%ProgramData%\ITextUtils</code> ได้ (ครั้งแรกอาจต้องรันด้วยสิทธิ์ Administrator)</td>
+</tr>
+<tr>
+<td>Internet</td>
+<td>ไม่จำเป็น เพราะ usage report ของ license เก็บไว้ในเครื่อง</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="3-การติดตั้งและ-build">3. การติดตั้งและ build<a class="anchor" href="#3-การติดตั้งและ-build" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<h3 id="31-ติดตั้งจาก-github-release-แนะนำ">3.1 ติดตั้งจาก GitHub Release (แนะนำ)<a class="anchor" href="#31-ติดตั้งจาก-github-release-แนะนำ" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ol>
+<li>ดาวน์โหลด <code>itext-utils-win-x64-vX.Y.Z.zip</code> จากหน้า <a href="https://github.com/jaturon2526/itext.pdfbookmark.filesplit/releases/latest">Releases</a> (รวม .NET runtime แล้ว ไม่ต้องติดตั้งเพิ่ม)</li>
+<li>แตกไฟล์ไปไว้ในโฟลเดอร์ใดก็ได้ เช่น <code>D:\tools\itext-utils</code> (อัปเกรดเวอร์ชัน = แตกไฟล์ทับโฟลเดอร์เดิม ไม่ต้องติดตั้ง license ใหม่)</li>
+<li>ติดตั้ง license ตาม <a href="#34-ขั้นตอนหลังติดตั้งบนเครื่องใหม่">3.4</a></li>
+<li>(ไม่บังคับ) ตรวจไฟล์ที่ดาวน์โหลด เทียบค่ากับไฟล์ <code>.sha256</code> ใน Release ต้องตรงกัน</li>
+</ol>
+<pre><code class="language-powershell">(Get-FileHash .\itext-utils-win-x64-vX.Y.Z.zip -Algorithm SHA256).Hash.ToLowerInvariant()
+</code></pre>
+<h3 id="32-build-จาก-source">3.2 Build จาก source<a class="anchor" href="#32-build-จาก-source" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p>ต้องมี .NET SDK ตาม <code>global.json</code> (10.0.404 หรือ patch ใหม่กว่า) รันที่โฟลเดอร์ solution</p>
+<pre><code class="language-bat">dotnet build itext.pdfbookmark.filesplit.sln -c Release
+dotnet test --solution itext.pdfbookmark.filesplit.sln
+dotnet run --project itext.pdfbookmark.filesplit -- help
+</code></pre>
+<h3 id="33-publish-เอง">3.3 Publish เอง<a class="anchor" href="#33-publish-เอง" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code class="language-bat">:: รวม runtime ไปด้วย ไม่ต้องติดตั้ง .NET บนเครื่องปลายทาง (แบบเดียวกับ zip ใน Release)
+dotnet publish itext.pdfbookmark.filesplit -c Release -r win-x64 --self-contained true -o D:\deploy\itext-utils
+
+:: ต้องติดตั้ง .NET 10 Runtime บนเครื่องปลายทาง
+dotnet publish itext.pdfbookmark.filesplit -c Release -r win-x64 --self-contained false -o D:\deploy\itext-utils
+</code></pre>
+<ul>
+<li>ห้ามใช้ <code>PublishSingleFile</code> / <code>PublishTrimmed</code> เพราะ <code>pdfium.dll</code> เป็น native และ pdf2Data/pdfSweep เป็น assembly ของ .NET Framework</li>
+<li>แนะนำให้เพิ่มโฟลเดอร์ที่ติดตั้งไว้ใน <code>PATH</code> จะได้เรียก <code>itext-utils</code> จากที่ไหนก็ได้</li>
+</ul>
+<h3 id="34-ขั้นตอนหลังติดตั้งบนเครื่องใหม่">3.4 ขั้นตอนหลังติดตั้งบนเครื่องใหม่<a class="anchor" href="#34-ขั้นตอนหลังติดตั้งบนเครื่องใหม่" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<blockquote>
+<p>license ถูกเข้ารหัสด้วย Windows DPAPI ระดับเครื่องโดยตรง ไม่มีไฟล์ key ต้องสร้างหรือเก็บรักษา แนะนำให้รัน <code>install-license</code> ด้วยสิทธิ์ Administrator เพื่อให้สร้างโฟลเดอร์ใน <code>%ProgramData%</code> ได้</p>
+</blockquote>
+<pre><code class="language-bat">:: 1) ติดตั้ง license (ทำครั้งเดียวต่อเครื่อง)
+itext-utils install-license --file &quot;D:\keys\itext-csp-license.json&quot;
+
+:: 2) กำหนดโฟลเดอร์ log และ report (ไม่บังคับ ถ้าไม่กำหนดจะใช้ค่าเริ่มต้น)
+itext-utils set-log-path --path &quot;D:\logs\itext-utils&quot; --report-path &quot;D:\reports\itext-license&quot;
+
+:: 3) ตรวจสอบ
+itext-utils install-license --status
+itext-utils set-log-path --show
+</code></pre>
+<blockquote>
+<p><strong>สำคัญ:</strong> license ที่ติดตั้งแล้วผูกกับเครื่องนั้น ถ้าย้ายเครื่องต้องติดตั้งใหม่จากไฟล์ .json ต้นฉบับ</p>
+</blockquote>
+<hr />
+<h2 id="4-เริ่มต้นใช้งานอย่างรวดเร็ว">4. เริ่มต้นใช้งานอย่างรวดเร็ว<a class="anchor" href="#4-เริ่มต้นใช้งานอย่างรวดเร็ว" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<pre><code class="language-bat">:: แยก PDF ตาม bookmark &quot;ArchiveFilename&quot; (ค่าเริ่มต้น)
+itext-utils split --input-file &quot;D:\input.pdf&quot; --output-path &quot;D:\output&quot;
+
+:: แยกตาม bookmark อื่น
+itext-utils split --input-file &quot;D:\input.pdf&quot; --output-path &quot;D:\output&quot; --bookmark-target &quot;a.b.c&quot;
+
+:: แยกตาม index file
+itext-utils split --input-file &quot;D:\input.pdf&quot; --output-path &quot;D:\output&quot; --index-file &quot;D:\input-index.csv&quot;
+
+:: แยกตามเลขที่บัญชีในกรอบ: หาพิกัดก่อน แล้วแยก (ดู 7.9)
+itext-utils split -i &quot;D:\statement.pdf&quot; --probe 1
+itext-utils split -i &quot;D:\statement.pdf&quot; -o &quot;D:\output&quot; --split-by text --region 520,135,60,16 --match &quot;\d{10}&quot;
+
+:: เปิดเมนูภาษาไทย
+itext-utils --lang th
+
+:: แปลงเป็น HTML
+itext-utils pdf2html --input-file &quot;D:\input.pdf&quot; --output-path &quot;D:\html&quot;
+
+:: ดูวิธีใช้ของคำสั่ง
+itext-utils split --help
+</code></pre>
+<hr />
+<h2 id="5-รูปแบบการเรียกใช้และกติกาของ-argument">5. รูปแบบการเรียกใช้และกติกาของ argument<a class="anchor" href="#5-รูปแบบการเรียกใช้และกติกาของ-argument" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<pre><code>itext-utils &lt;command&gt; [options]
+</code></pre>
+<h3 id="51-รูปแบบของ-option">5.1 รูปแบบของ option<a class="anchor" href="#51-รูปแบบของ-option" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>รูปแบบ</th>
+<th>ตัวอย่าง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ชื่อเต็ม + ค่า</td>
+<td><code>--input-file &quot;D:\a.pdf&quot;</code></td>
+</tr>
+<tr>
+<td>ชื่อเต็ม=ค่า</td>
+<td><code>--input-file=&quot;D:\a.pdf&quot;</code></td>
+</tr>
+<tr>
+<td>ชื่อย่อ + ค่า</td>
+<td><code>-i &quot;D:\a.pdf&quot;</code></td>
+</tr>
+<tr>
+<td>flag (ไม่มีค่า)</td>
+<td><code>--dry-run</code></td>
+</tr>
+<tr>
+<td>flag พร้อมค่า</td>
+<td><code>--dry-run=true</code> (รับค่า <code>true</code>, <code>yes</code>, <code>y</code>, <code>1</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="52-กติกาทั่วไป">5.2 กติกาทั่วไป<a class="anchor" href="#52-กติกาทั่วไป" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ul>
+<li>ชื่อคำสั่งและชื่อ option แบบเต็มไม่สนตัวพิมพ์เล็กใหญ่ เช่น <code>--Input-File</code> ใช้ได้</li>
+<li>ชื่อย่อต้องพิมพ์ให้ตรงตัวพิมพ์ เช่น <code>-i</code></li>
+<li>ใส่ option เรียงลำดับไหนก็ได้</li>
+<li>ถ้าใส่ option ซ้ำ โปรแกรมใช้ค่าตัวสุดท้าย</li>
+<li>ถ้าใส่ option ที่ไม่รู้จัก หรือไม่ได้ใส่ option ที่จำเป็น โปรแกรมจะแสดงวิธีใช้ของคำสั่งนั้นและคืน exit code <code>2</code></li>
+<li>path ที่มีช่องว่างต้องใส่ <code>&quot;...&quot;</code></li>
+<li>path แบบ relative จะถูกแปลงเป็น path เต็ม โดยนับจากโฟลเดอร์ที่รันคำสั่ง</li>
+</ul>
+<h3 id="53-ข้อควรระวังเรื่อง--ท้าย-path">5.3 ข้อควรระวังเรื่อง <code>\</code> ท้าย path<a class="anchor" href="#53-ข้อควรระวังเรื่อง--ท้าย-path" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p>Windows ตีความ <code>\&quot;</code> เป็นเครื่องหมาย <code>&quot;</code> ธรรมดา ไม่ใช่เครื่องหมายปิดคำพูด</p>
+<pre><code class="language-bat">:: ไม่แนะนำ: ถ้ามี option ตามหลัง อาจอ่านค่าผิด
+itext-utils split -i &quot;D:\in.pdf&quot; -o &quot;D:\output\&quot; -t 8
+
+:: แนะนำ: ไม่ต้องใส่ \ ท้าย path
+itext-utils split -i &quot;D:\in.pdf&quot; -o &quot;D:\output&quot; -t 8
+</code></pre>
+<h3 id="54-การขอดูวิธีใช้">5.4 การขอดูวิธีใช้<a class="anchor" href="#54-การขอดูวิธีใช้" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code class="language-bat">itext-utils help                 :: รายการคำสั่งทั้งหมด
+itext-utils help split           :: วิธีใช้ของคำสั่ง split
+itext-utils split --help         :: เหมือนกัน (ใช้ -h, /? หรือ -? ก็ได้)
+</code></pre>
+<h3 id="55-ข้อควรระวังเวลาคัดลอกคำสั่งใน-cmd">5.5 ข้อควรระวังเวลาคัดลอกคำสั่งใน cmd<a class="anchor" href="#55-ข้อควรระวังเวลาคัดลอกคำสั่งใน-cmd" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p>อย่าคัดลอกข้อความ prompt เช่น <code>D:\work&gt;</code> ติดมากับคำสั่ง เพราะ cmd อ่าน <code>&gt;</code> เป็นการส่งผลลัพธ์ไปเขียนทับไฟล์ ถ้าหลัง <code>&gt;</code> เป็น path ของ <code>itext-utils.exe</code> ไฟล์ exe จะกลายเป็น 0 byte แล้วขึ้น <em>This app can't run on your PC</em> หรือ <em>Access is denied</em></p>
+<pre><code class="language-bat">:: ผิด: มี prompt ติดมา
+D:\work&gt;&quot;D:\tools\itext-utils\itext-utils.exe&quot; split -i ...
+
+:: ถูก: วางเฉพาะคำสั่ง
+&quot;D:\tools\itext-utils\itext-utils.exe&quot; split -i ...
+</code></pre>
+<p>ถ้าเกิดขึ้นแล้ว ให้แตก zip ของเวอร์ชันเดิมทับโฟลเดอร์ติดตั้ง (license และข้อมูลใน <code>%ProgramData%\ITextUtils</code> ไม่ได้รับผลกระทบ)</p>
+<hr />
+<h2 id="6-โหมดเมนู">6. โหมดเมนู<a class="anchor" href="#6-โหมดเมนู" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<p>รัน <code>itext-utils</code> โดยไม่ใส่ argument จะได้เมนูนี้:</p>
+<pre><code>========================================
+  iText Utils
+========================================
+  1. SplitPDF
+  2. PDF2HTML
+  3. HTML2PDF
+  4. PDF2Data
+  5. Extract Fields
+  6. Redact
+  7. Watermark
+  8. Encrypt PDF
+  9. Decrypt PDF
+  10. Install IText License
+  11. Set IText Log Path
+  12. Fonts (รายชื่อ / อัปเดตฟอนต์)
+  13. Help
+  0. Exit
+เลือกเมนู:
+</code></pre>
+<ul>
+<li>เลือกหมายเลขเมนู แล้วโปรแกรมจะถามค่า option ของคำสั่งนั้นทีละตัว</li>
+<li>ช่องที่มี <code>*</code> เป็นช่องที่จำเป็น ถ้าเว้นว่างจะยกเลิกคำสั่งนั้นแล้วกลับไปที่เมนู</li>
+<li>ช่องที่มี <code>[ค่า]</code> แสดงค่าเริ่มต้น กด Enter เพื่อใช้ค่านั้น</li>
+<li>ช่องที่เป็น flag ให้ตอบ <code>y</code> เพื่อเปิด หรือกด Enter เพื่อข้าม</li>
+<li>พิมพ์ <code>0</code> หรือ <code>q</code> เพื่อออกจากโปรแกรม</li>
+</ul>
+<hr />
+<h2 id="7-คำสั่ง-split">7. คำสั่ง <code>split</code><a class="anchor" href="#7-คำสั่ง-split" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<p>แยก PDF ต้นฉบับ 1 ไฟล์ออกเป็นหลายไฟล์ ออกแบบให้รองรับไฟล์ผลลัพธ์จำนวนหลายแสนไฟล์ และเขียนไฟล์พร้อมกันหลาย thread</p>
+<p><strong>ชื่ออื่นของคำสั่ง:</strong> <code>splitpdf</code></p>
+<h3 id="71-options">7.1 Options<a class="anchor" href="#71-options" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>ย่อ</th>
+<th>ชื่ออื่น</th>
+<th>จำเป็น</th>
+<th>ค่าเริ่มต้น</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--input-file</code></td>
+<td><code>-i</code></td>
+<td><code>--input</code></td>
+<td>✔</td>
+<td>–</td>
+<td>ไฟล์ PDF ต้นฉบับ</td>
+</tr>
+<tr>
+<td><code>--output-path</code></td>
+<td><code>-o</code></td>
+<td><code>--output</code></td>
+<td>✔</td>
+<td>–</td>
+<td>โฟลเดอร์ปลายทาง (ถ้ายังไม่มี โปรแกรมจะสร้างให้)</td>
+</tr>
+<tr>
+<td><code>--bookmark-target</code></td>
+<td><code>-b</code></td>
+<td><code>--bookmark</code></td>
+<td></td>
+<td><code>ArchiveFilename</code></td>
+<td>bookmark แม่ที่ใช้แยกไฟล์ ดู <a href="#73-การหา-bookmark-target">7.3</a></td>
+</tr>
+<tr>
+<td><code>--split-by</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>bookmark</code></td>
+<td>วิธีหาหน้าแรกของแต่ละไฟล์: <code>bookmark</code> หรือ <code>text</code> ดู <a href="#79-แยกตามข้อความในกรอบ---split-by-text">7.9</a></td>
+</tr>
+<tr>
+<td><code>--region</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td>–</td>
+<td>[text] กรอบที่อ่านข้อความ <code>left,top,width,height</code> วัดจากมุมบนซ้ายของหน้า</td>
+</tr>
+<tr>
+<td><code>--units</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>pt</code></td>
+<td>หน่วยของ <code>--region</code> และ <code>--probe</code>: <code>pt</code> <code>mm</code> <code>cm</code> <code>in</code></td>
+</tr>
+<tr>
+<td><code>--match</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td>–</td>
+<td>[text] regex ของค่าในกรอบ เช่น <code>\d{3}-\d-\d{5}-\d</code> (group ชื่อ <code>value</code> = ใช้เฉพาะส่วนนั้น)</td>
+</tr>
+<tr>
+<td><code>--strip</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td>–</td>
+<td>[text] ตัวอักษรที่ลบออกจากค่าก่อนตั้งชื่อไฟล์ เช่น <code>-</code></td>
+</tr>
+<tr>
+<td><code>--group-on</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>change</code></td>
+<td>[text] <code>change</code> = ไฟล์ใหม่เมื่อค่าเปลี่ยน, <code>match</code> = ไฟล์ใหม่ทุกหน้าที่เจอค่า</td>
+</tr>
+<tr>
+<td><code>--probe</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td>–</td>
+<td>แสดงบรรทัดข้อความพร้อมพิกัดของหน้าที่ระบุ (เช่น <code>1-3</code>) เพื่อหา <code>--region</code> ไม่สร้างไฟล์</td>
+</tr>
+<tr>
+<td><code>--index-file</code></td>
+<td><code>-x</code></td>
+<td></td>
+<td></td>
+<td>–</td>
+<td>ใช้ index file แทนการอ่าน bookmark ดู <a href="#74-index-file">7.4</a></td>
+</tr>
+<tr>
+<td><code>--export-index</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td>–</td>
+<td>เขียนแผนการแยกไฟล์ออกเป็น index file (CSV) — ถ้า input เป็นโฟลเดอร์ ให้ระบุ<strong>โฟลเดอร์</strong> แต่ละต้นฉบับได้ <code>&lt;โฟลเดอร์&gt;\&lt;ชื่อต้นฉบับ&gt;.csv</code> (ดู <a href="#75---export-index-และ---dry-run">7.5</a>)</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td>ปิด</td>
+<td>วางแผนอย่างเดียว ไม่สร้างไฟล์ PDF</td>
+</tr>
+<tr>
+<td><code>--threads</code></td>
+<td><code>-t</code></td>
+<td></td>
+<td></td>
+<td>จำนวน CPU ของเครื่อง ÷ 2 (ไม่เกิน 8)</td>
+<td>จำนวน thread ที่ทำงานพร้อมกัน ทั้งตอนอ่านข้อความและเขียนไฟล์ (1–256) — ไฟล์เดียวใช้เกิน 8 ไม่เร็วขึ้น ดู <a href="#215-งานระดับหลายล้านไฟล์">21.5</a></td>
+</tr>
+<tr>
+<td><code>--chunk-size</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td><code>1000</code></td>
+<td>จำนวนไฟล์ที่แต่ละ thread เขียนก่อนเปิดไฟล์ต้นฉบับใหม่เพื่อคืน RAM (1–1,000,000) ดู <a href="#21-การปรับประสิทธิภาพสำหรับงานขนาดใหญ่">21</a></td>
+</tr>
+<tr>
+<td><code>--smart-mode</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td>ปิด</td>
+<td>เปิด smart mode ของ PdfWriter ไฟล์อาจเล็กลงเล็กน้อยแต่ช้ากว่า</td>
+</tr>
+<tr>
+<td><code>--compress</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td>ปิด</td>
+<td>บีบอัดไฟล์ที่แยกแบบไม่เสียคุณภาพ (ไม่ต้องมี license เพิ่ม) ไฟล์เล็กลงราว 3–15% ตามชนิดเอกสาร ใช้เวลาเพิ่มเล็กน้อย ดู <a href="#21-การปรับประสิทธิภาพสำหรับงานขนาดใหญ่">21</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="72-หลักการแยกไฟล์-ตาม-bookmark">7.2 หลักการแยกไฟล์ (ตาม bookmark)<a class="anchor" href="#72-หลักการแยกไฟล์-ตาม-bookmark" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ol>
+<li>หา bookmark แม่ตาม <code>--bookmark-target</code></li>
+<li>bookmark <strong>ลูก</strong> แต่ละตัวของ bookmark แม่ = ไฟล์ผลลัพธ์ 1 ไฟล์</li>
+<li>ชื่อไฟล์ = ชื่อของ bookmark ลูก + <code>.pdf</code></li>
+<li>หน้าเริ่ม = หน้าที่ bookmark ลูกชี้ไป</li>
+<li>หน้าจบ = หน้าก่อน bookmark ลูกตัวถัดไป ส่วน bookmark ตัวสุดท้ายไปจบที่หน้าสุดท้ายของไฟล์</li>
+</ol>
+<p>ตัวอย่าง: PDF 10 หน้า มี bookmark แบบนี้</p>
+<pre><code>ArchiveFilename
+ ├─ INV-0001   → หน้า 1
+ ├─ INV-0002   → หน้า 4
+ └─ INV-0003   → หน้า 6
+</code></pre>
+<p>ผลลัพธ์:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ไฟล์</th>
+<th>หน้า</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>INV-0001.pdf</code></td>
+<td>1–3</td>
+</tr>
+<tr>
+<td><code>INV-0002.pdf</code></td>
+<td>4–5</td>
+</tr>
+<tr>
+<td><code>INV-0003.pdf</code></td>
+<td>6–10</td>
+</tr>
+</tbody>
+</table></div>
+<p>รายละเอียดเพิ่มเติม:</p>
+<ul>
+<li><strong>ลำดับ</strong>: โปรแกรมเรียง bookmark ตามเลขหน้าก่อนคำนวณช่วงหน้า ถ้า bookmark ในไฟล์ไม่ได้เรียงตามหน้าก็ยังแยกได้ถูกต้อง</li>
+<li><strong>bookmark ที่อยู่หน้าเดียวกัน</strong>: ถ้า bookmark สองตัวติดกันชี้ไปหน้าเดียวกัน ตัวแรกจะได้ 1 หน้า และจะมีคำเตือนใน log</li>
+<li><strong>bookmark ที่หาเลขหน้าไม่ได้</strong>: ข้ามไป บันทึกรายละเอียดลง log และแสดงจำนวนที่ข้ามในสรุปผล</li>
+<li><strong>ชนิดของ bookmark ที่รองรับ</strong>:
+<ul>
+<li><code>/Dest</code> ปกติ</li>
+<li>named destination ทั้งแบบ name tree และแบบ <code>/Dests</code> รุ่นเก่า</li>
+<li>GoTo action</li>
+</ul>
+</li>
+</ul>
+<h3 id="73-การหา-bookmark-target">7.3 การหา bookmark target<a class="anchor" href="#73-การหา-bookmark-target" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p>โปรแกรมหาตามลำดับนี้:</p>
+<ol>
+<li><strong>ชื่อตรงตัว</strong>: หา bookmark ที่ชื่อตรงกับค่าที่ระบุทุกตัวอักษร (ตรงตัวพิมพ์ ไม่นับช่องว่างหน้าและหลัง) ในทุกระดับ ถ้าเจอหลายตัว จะใช้ bookmark ลูกของทุกตัวรวมกัน</li>
+<li><strong>path คั่นด้วยจุด</strong>: ถ้าไม่เจอชื่อตรงตัว และค่าที่ระบุมี <code>.</code> จะถือเป็น path ที่เริ่มจากชั้นบนสุด</li>
+</ol>
+<pre><code>--bookmark-target &quot;a.b.c&quot;     →   a  &gt;  b  &gt;  c   แล้วแยกตามลูกของ c
+</code></pre>
+<pre><code>a
+└─ b
+   └─ c
+      ├─ file1   ← ไฟล์ผลลัพธ์
+      ├─ file2   ← ไฟล์ผลลัพธ์
+      └─ ...
+</code></pre>
+<blockquote>
+<p>ถ้ามี bookmark ที่ชื่อ <code>a.b.c</code> จริงๆ ในไฟล์ โปรแกรมจะใช้ตัวนั้นก่อน</p>
+</blockquote>
+<h3 id="74-index-file">7.4 Index file<a class="anchor" href="#74-index-file" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p>ใช้เมื่อรู้ช่วงหน้าของแต่ละไฟล์อยู่แล้ว เช่น ได้จากระบบที่สร้าง PDF หรือเมื่อต้องการรันซ้ำเฉพาะบางไฟล์ เมื่อใส่ <code>--index-file</code> โปรแกรมจะไม่อ่าน bookmark และจะไม่ใช้ <code>--bookmark-target</code></p>
+<p><strong>รูปแบบพื้นฐาน</strong> มี 3 ช่อง: <code>ชื่อไฟล์, หน้าเริ่ม, หน้าจบ</code></p>
+<pre><code class="language-csv">file1.pdf, 1, 3
+file2.pdf, 4, 5
+file3.pdf, 6, 10
+</code></pre>
+<p><strong>กติกา</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>หัวข้อ</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encoding</td>
+<td>UTF-8 (มีหรือไม่มี BOM ก็ได้) ชื่อภาษาไทยใช้ได้</td>
+</tr>
+<tr>
+<td>ตัวคั่น</td>
+<td><code>,</code> tab <code>;</code> หรือ <code>|</code> โปรแกรมดูจากบรรทัดแรกเอง</td>
+</tr>
+<tr>
+<td>เครื่องหมายคำพูด</td>
+<td>ถ้าค่ามีตัวคั่นอยู่ข้างใน ใส่ไว้ใน <code>&quot;...&quot;</code> และใช้ <code>&quot;&quot;</code> แทน <code>&quot;</code> ในค่า</td>
+</tr>
+<tr>
+<td>Header</td>
+<td>ไม่บังคับ ถ้ามี โปรแกรมหา column จากชื่อ (ไม่สนตัวพิมพ์เล็กใหญ่ <code>_</code> หรือช่องว่าง) ดูตารางถัดไป</td>
+</tr>
+<tr>
+<td>เลขหน้า</td>
+<td>เริ่มที่ 1 และนับหน้าจบด้วย (<code>1, 3</code> = หน้า 1, 2, 3)</td>
+</tr>
+<tr>
+<td><code>.pdf</code></td>
+<td>จะใส่หรือไม่ใส่ท้ายชื่อก็ได้</td>
+</tr>
+<tr>
+<td>path ในชื่อ</td>
+<td>ใช้เฉพาะชื่อไฟล์ เช่น <code>2024\file1.pdf</code> → <code>file1.pdf</code></td>
+</tr>
+<tr>
+<td>บรรทัดว่าง / ขึ้นต้นด้วย <code>#</code></td>
+<td>ข้าม</td>
+</tr>
+<tr>
+<td>ช่วงหน้าซ้อนกัน</td>
+<td>อนุญาต หน้าที่ซ้อนกันจะอยู่ในทั้งสองไฟล์</td>
+</tr>
+<tr>
+<td>ชื่อซ้ำ</td>
+<td>แถวแรกได้ชื่อเดิม แถวถัดไปได้ <code>_2</code>, <code>_3</code> ...</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ชื่อ column ที่ header รองรับ</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ข้อมูล</th>
+<th>ชื่อ column ที่ใช้ได้</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ชื่อไฟล์</td>
+<td><code>FileName</code>, <code>File</code>, <code>Name</code>, <code>OutputFile</code></td>
+</tr>
+<tr>
+<td>หน้าเริ่ม</td>
+<td><code>StartPage</code>, <code>Start</code>, <code>From</code>, <code>PageFrom</code></td>
+</tr>
+<tr>
+<td>หน้าจบ</td>
+<td><code>EndPage</code>, <code>End</code>, <code>To</code>, <code>PageTo</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>ตัวอย่างที่มี header, column อื่นปน และชื่อที่มี comma:</p>
+<pre><code class="language-csv"># ชุดเอกสารงวด 09/2026
+Seq,FileName,StartPage,EndPage,Remark
+1,&quot;INV-0001, สาขา 1.pdf&quot;,1,3,ok
+2,INV-0002.pdf,4,5,
+</code></pre>
+<p><strong>การตรวจสอบก่อนเริ่มงาน:</strong> โปรแกรมตรวจ index ทั้งไฟล์ก่อน ถ้ามีแถวใดผิด เช่น ช่องไม่ครบ, เลขหน้าไม่ใช่ตัวเลข, หน้าจบน้อยกว่าหน้าเริ่ม หรือหน้าเกินจำนวนหน้าของ PDF โปรแกรมจะ<strong>ไม่สร้างไฟล์ใดเลย</strong> จะแสดงแถวที่ผิด 20 แถวแรกพร้อมเลขบรรทัด แล้วคืน exit code <code>2</code></p>
+<h3 id="75---export-index-และ---dry-run">7.5 <code>--export-index</code> และ <code>--dry-run</code><a class="anchor" href="#75---export-index-และ---dry-run" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ul>
+<li>
+<p><code>--export-index &lt;file&gt;</code> เขียนแผนการแยกไฟล์เป็น CSV (UTF-8 BOM เปิดด้วย Excel ได้) มี column ดังนี้:</p>
+<pre><code class="language-csv">FileName,StartPage,EndPage,Title
+&quot;INV-0001.pdf&quot;,1,3,&quot;INV-0001&quot;
+</code></pre>
+<p><code>FileName</code> คือชื่อไฟล์จริงที่จะใช้ หลังแก้อักขระและเติม <code>_2</code> แล้ว ส่วน <code>Title</code> คือชื่อ bookmark ต้นฉบับ</p>
+</li>
+<li>
+<p><code>--dry-run</code> หยุดหลังวางแผน ไม่สร้างไฟล์ PDF แต่ยังต้องใส่ <code>--output-path</code></p>
+</li>
+<li>
+<p>ใช้คู่กันเพื่อตรวจแผนก่อนแยกจริง หรือเพื่อเก็บ index ไว้ใช้รอบถัดไปโดยไม่ต้องอ่าน bookmark อีก</p>
+</li>
+<li>
+<p><strong>input เป็นโฟลเดอร์</strong> (ตั้งแต่ v1.4.0): <code>--export-index</code> ต้องเป็น<strong>โฟลเดอร์</strong> แต่ละต้นฉบับได้ index ของตัวเองเป็น <code>&lt;โฟลเดอร์&gt;\&lt;โฟลเดอร์ย่อย&gt;\&lt;ชื่อต้นฉบับ&gt;.csv</code> (โฟลเดอร์ย่อยตามต้นฉบับเมื่อใช้ <code>--recursive</code>) เขียนก่อนแยกไฟล์ของต้นฉบับนั้น ใช้ได้ทั้งแยกจริงและ <code>--dry-run</code> ระบุชื่อไฟล์ <code>.csv</code> หรือไฟล์ที่มีอยู่แล้ว = exit code 2 · ไฟล์ index ชื่อเดิมถูกเขียนทับ</p>
+<pre><code class="language-bat">itext-utils split -i &quot;D:\in&quot; -o &quot;D:\out&quot; --file-pattern &quot;STM_KPC_HY_*.pdf&quot; --split-by text --region 302.8,88.8,267.2,11.5 --match &quot;\d{10}&quot; --export-index &quot;D:\out&quot;
+</code></pre>
+<p>ได้ <code>D:\out\STM_KPC_HY_U0-4948\*.pdf</code> + <code>D:\out\STM_KPC_HY_U0-4948.csv</code> และของต้นฉบับอื่นแบบเดียวกัน — <code>--index-file</code> ยังใช้กับโฟลเดอร์ไม่ได้ (index ระบุหน้าของไฟล์เดียว)</p>
+</li>
+</ul>
+<h3 id="76-กติกาการตั้งชื่อไฟล์ผลลัพธ์">7.6 กติกาการตั้งชื่อไฟล์ผลลัพธ์<a class="anchor" href="#76-กติกาการตั้งชื่อไฟล์ผลลัพธ์" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>กรณี</th>
+<th>การจัดการ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>อักขระที่ใช้ตั้งชื่อไฟล์ไม่ได้ <code>\ / : * ? &quot; &lt; &gt; |</code></td>
+<td>แทนด้วย <code>_</code></td>
+</tr>
+<tr>
+<td>ชื่อมี path ติดมา เช่น <code>D:\archive\A001</code></td>
+<td>ใช้เฉพาะ <code>A001</code></td>
+</tr>
+<tr>
+<td>ลงท้ายด้วย <code>.pdf</code> อยู่แล้ว</td>
+<td>ไม่เติม <code>.pdf</code> ซ้ำ</td>
+</tr>
+<tr>
+<td>ชื่อสงวนของ Windows (<code>CON</code>, <code>PRN</code>, <code>AUX</code>, <code>NUL</code>, <code>COM1–9</code>, <code>LPT1–9</code>)</td>
+<td>เติม <code>_</code> ข้างหน้า</td>
+</tr>
+<tr>
+<td>ชื่อยาวเกิน 200 ตัวอักษร</td>
+<td>ตัดให้เหลือ 200</td>
+</tr>
+<tr>
+<td>ชื่อว่าง</td>
+<td>ใช้ <code>bookmark_0000001.pdf</code> (ตามลำดับ)</td>
+</tr>
+<tr>
+<td>ชื่อซ้ำ (ไม่สนตัวพิมพ์เล็กใหญ่)</td>
+<td>เติม <code>_2</code>, <code>_3</code> ...</td>
+</tr>
+<tr>
+<td>มีไฟล์ชื่อเดียวกันในโฟลเดอร์ปลายทางอยู่แล้ว</td>
+<td><strong>เขียนทับ</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="77-ความคืบหน้า-การยกเลิก-และรายงานไฟล์ที่ล้มเหลว">7.7 ความคืบหน้า การยกเลิก และรายงานไฟล์ที่ล้มเหลว<a class="anchor" href="#77-ความคืบหน้า-การยกเลิก-และรายงานไฟล์ที่ล้มเหลว" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p>ระหว่างทำงาน โปรแกรมแสดงความคืบหน้าทุก 5 วินาที:</p>
+<pre><code>29.09.2026 15:20:05 ความคืบหน้า 125,000/700,000 (17.9%) | สำเร็จ 125,000 | ล้มเหลว 0 | 850 ไฟล์/วินาที | เหลือ ~00:11:16
+</code></pre>
+<ul>
+<li><strong>Ctrl+C</strong>: โปรแกรมจะหยุดรับงานใหม่ รอไฟล์ที่กำลังเขียนให้เสร็จ แสดงสรุปผล แล้วคืน exit code <code>4</code> รันคำสั่งเดิมซ้ำได้ ไฟล์เดิมจะถูกเขียนทับ</li>
+<li><strong>ไฟล์ที่ล้มเหลว</strong>: ไฟล์ที่ล้มเหลวไม่ทำให้งานทั้งหมดหยุด โปรแกรมจะลบไฟล์ที่เขียนไม่ครบ แล้วทำไฟล์ถัดไป</li>
+<li><strong>รายงานไฟล์ที่ล้มเหลว</strong>: ถ้ามีไฟล์ล้มเหลว โปรแกรมจะเขียน <code>split-failed-yyyyMMdd-HHmmss.csv</code> ไว้ในโฟลเดอร์ log ไฟล์นี้<strong>ใช้เป็น <code>--index-file</code> ได้ทันที</strong> เพื่อรันซ้ำเฉพาะไฟล์ที่ล้มเหลว</li>
+</ul>
+<p>ตัวอย่างสรุปผล:</p>
+<pre><code>========== สรุปผล ==========
+หน้าทั้งหมด       : 2,100,000
+bookmark          : 700,000 (ข้าม 0)
+ไฟล์ที่ต้องสร้าง   : 700,000 (เปลี่ยนชื่อเพราะซ้ำ 12)
+สำเร็จ            : 699,998
+ล้มเหลว           : 2
+เวลาที่ใช้          : 00:14:02 (831 ไฟล์/วินาที)
+รายการที่ล้มเหลวทั้งหมด: C:\ProgramData\ITextUtils\logs\split-failed-20260929-153407.csv
+</code></pre>
+<h3 id="78-ตัวอย่าง">7.8 ตัวอย่าง<a class="anchor" href="#78-ตัวอย่าง" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code class="language-bat">:: 1) ใช้งานพื้นฐาน (bookmark &quot;ArchiveFilename&quot;)
+itext-utils split --input-file &quot;D:\in\bill.pdf&quot; --output-path &quot;D:\out\bill&quot;
+
+:: 2) ใช้ชื่อย่อ
+itext-utils split -i &quot;D:\in\bill.pdf&quot; -o &quot;D:\out\bill&quot;
+
+:: 3) ระบุ bookmark แม่แบบ path
+itext-utils split -i &quot;D:\in\bill.pdf&quot; -o &quot;D:\out\bill&quot; -b &quot;Statements.2026.September&quot;
+
+:: 4) งานใหญ่: 16 threads, งานย่อยละ 2,000 ไฟล์
+itext-utils split -i &quot;D:\in\bill.pdf&quot; -o &quot;E:\out\bill&quot; -t 16 --chunk-size 2000
+
+:: 5) ตรวจแผนก่อน (ไม่สร้าง PDF) แล้วเปิด CSV ดูใน Excel
+itext-utils split -i &quot;D:\in\bill.pdf&quot; -o &quot;E:\out\bill&quot; --export-index &quot;D:\in\bill-index.csv&quot; --dry-run
+
+:: 6) แยกตาม index file
+itext-utils split -i &quot;D:\in\bill.pdf&quot; -o &quot;E:\out\bill&quot; --index-file &quot;D:\in\bill-index.csv&quot;
+
+:: 7) รันซ้ำเฉพาะไฟล์ที่ล้มเหลว
+itext-utils split -i &quot;D:\in\bill.pdf&quot; -o &quot;E:\out\bill&quot; -x &quot;C:\ProgramData\ITextUtils\logs\split-failed-20260929-153407.csv&quot;
+
+:: 8) ทั้งโฟลเดอร์: -i เป็นโฟลเดอร์ เลือกไฟล์ด้วย --file-pattern (ผลลัพธ์ = E:\out\&lt;ชื่อไฟล์ต้นฉบับ&gt;\...)
+itext-utils split -i &quot;D:\in&quot; -o &quot;E:\out&quot; --file-pattern &quot;CLETTER_U*.pdf&quot;
+
+:: 9) ทั้งโฟลเดอร์ + แยกตามข้อความในกรอบ + เก็บแผนแยกต่อไฟล์ (--export-index เป็นโฟลเดอร์)
+itext-utils split -i &quot;D:\in&quot; -o &quot;E:\out&quot; --file-pattern &quot;CLETTER_U*.pdf&quot; --split-by text --region 48.2,339.4,498.5,119.9 --match &quot;(?&lt;!\d)\d{3}-?\d-?\d{5}-?\d(?!\d)&quot; --strip &quot;-&quot; --export-index &quot;E:\out\index&quot;
+
+:: 10) รวมโฟลเดอร์ย่อยด้วย (--recursive) และเขียนไฟล์ผลลัพธ์รวมในโฟลเดอร์เดียว (--flat)
+itext-utils split -i &quot;D:\in&quot; -o &quot;E:\out&quot; --file-pattern &quot;*.pdf&quot; --recursive --flat
+</code></pre>
+<p>โหมดโฟลเดอร์ทำงานเมื่อ <code>-i</code> เป็นโฟลเดอร์ที่มีอยู่จริง ถ้า path ผิด (เช่น มีโฟลเดอร์ย่อยเกินมา) โปรแกรมจะแจ้ง <code>Input file or folder not found</code> ตรวจ path ก่อนด้วย <code>Test-Path &quot;D:\in&quot;</code> รายละเอียดอยู่ใน <code>docs\COMMANDS.md</code> หัวข้อ "โหมดโฟลเดอร์"</p>
+<p>ตัวอย่าง batch file ที่ตรวจ exit code:</p>
+<pre><code class="language-bat">@echo off
+itext-utils split -i &quot;D:\in\bill.pdf&quot; -o &quot;E:\out\bill&quot; -t 8
+if %ERRORLEVEL%==0 (
+    echo สำเร็จทั้งหมด
+) else if %ERRORLEVEL%==4 (
+    echo ถูกยกเลิก
+) else (
+    echo มีข้อผิดพลาด exit code %ERRORLEVEL% - ดู log
+    exit /b %ERRORLEVEL%
+)
+</code></pre>
+<p>ตัวอย่าง PowerShell:</p>
+<pre><code class="language-powershell">&amp; itext-utils split -i &quot;D:\in\bill.pdf&quot; -o &quot;E:\out\bill&quot; -t 8
+if ($LASTEXITCODE -ne 0) { throw &quot;split failed with exit code $LASTEXITCODE&quot; }
+</code></pre>
+<h3 id="79-แยกตามข้อความในกรอบ---split-by-text">7.9 แยกตามข้อความในกรอบ (<code>--split-by text</code>)<a class="anchor" href="#79-แยกตามข้อความในกรอบ---split-by-text" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p>ใช้กับ PDF ที่ไม่มี bookmark แต่ทุกเอกสารย่อยมีค่าระบุตัวตนพิมพ์อยู่ตำแหน่งเดิม เช่น เลขที่บัญชีที่มุมขวาบน โปรแกรมอ่านข้อความเฉพาะในกรอบ <code>--region</code> ของทุกหน้า หาค่าด้วย <code>--match</code> แล้วจัดกลุ่มหน้า</p>
+<ul>
+<li><strong>หน้าก่อนเจอค่าแรก</strong> (เช่น ปก) ถูกข้าม ไม่อยู่ในไฟล์ใด</li>
+<li><strong><code>--group-on change</code></strong> (ค่าเริ่มต้น): เริ่มไฟล์ใหม่เมื่อเจอค่าที่ต่างจากไฟล์ปัจจุบัน ใช้ได้ทั้งแบบค่าอยู่เฉพาะหน้าแรกและแบบพิมพ์ค่าซ้ำทุกหน้า</li>
+<li><strong><code>--group-on match</code></strong>: เริ่มไฟล์ใหม่ทุกหน้าที่เจอค่า แม้เป็นค่าเดิม (เช่น ใบเสร็จหลายใบของบัญชีเดียวกันที่ต้องแยกไฟล์) ชื่อซ้ำได้ <code>_2</code>, <code>_3</code></li>
+<li>หน้าที่ไม่เจอค่ารวมเข้าไฟล์ปัจจุบัน</li>
+<li><strong>ชื่อไฟล์ = ค่าที่จับได้</strong> ใช้ <code>(?&lt;value&gt;...)</code> เลือกบางส่วน และ <code>--strip "-"</code> ลบเครื่องหมาย เช่น <code>111-2-12345-1</code> → <code>1112123451.pdf</code> เพื่อนำไปจับคู่กับข้อมูลอื่น</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>หน้า</th>
+<th>ค่าในกรอบ</th>
+<th>ผล</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>1</td><td><code>111-2-12345-1</code></td><td>เริ่ม <code>1112123451.pdf</code> (หน้า 1–3)</td></tr>
+<tr><td>2–3</td><td>–</td><td>รวมในไฟล์ก่อนหน้า</td></tr>
+<tr><td>4</td><td><code>222-3-45678-9</code></td><td>เริ่ม <code>2223456789.pdf</code> (หน้า 4–5)</td></tr>
+<tr><td>6</td><td><code>333-4-56789-0</code></td><td><code>3334567890.pdf</code> (หน้า 6)</td></tr>
+<tr><td>7</td><td><code>444-5-67890-1</code></td><td><code>4445678901.pdf</code> (หน้า 7)</td></tr>
+</tbody>
+</table></div>
+<p><strong>หาพิกัดด้วย <code>--probe</code></strong>: แสดงทุกบรรทัดพร้อม <code>left,top,width,height</code> คัดลอกไปใช้เป็น <code>--region</code> ได้ทันที (ขยายกรอบเผื่อเล็กน้อย) ถ้าใส่ <code>--region</code> / <code>--match</code> ด้วย จะแสดงค่าที่จับได้ของแต่ละหน้า</p>
+<p><strong>ภาษาไทยใน probe</strong>: โปรแกรมแก้ข้อความไทยที่ฟอนต์ใน PDF เก็บรหัสไว้เพี้ยนให้อัตโนมัติ (เช่น <code>ชำาระ</code> → <code>ชำระ</code>, วรรณยุกต์รหัส PUA ของฟอนต์รุ่นเก่า, อักขระควบคุมจากฟอนต์บาร์โค้ด) และเว้นวรรคระหว่างข้อความที่อยู่ห่างกัน — ข้อความในกรอบที่ใช้ตอน split ผ่านการแก้แบบเดียวกัน จึงเห็นค่าตรงกับ probe; จุดที่ PDF ต้นฉบับวางสระผิดตำแหน่งเองยังแก้ไม่ได้ ถ้าใน cmd ยังเห็นสระ/วรรณยุกต์ซ้อนไม่สวย ให้ใช้ Windows Terminal (ข้อความที่ได้ถูกต้องแล้ว เป็นข้อจำกัดของฟอนต์ใน cmd)</p>
+<pre><code class="language-bat">itext-utils split -i D:\in\stm.pdf --probe 1
+itext-utils split -i D:\in\stm.pdf --probe 1-4 --region 520,135,60,16 --match "\d{10}"
+
+:: ครั้งแรก: วางแผน + ตรวจ index ก่อน
+itext-utils split -i D:\in\stm.pdf -o D:\out --split-by text --region 520,135,60,16 --match "\d{10}" --dry-run --export-index D:\out\stm-index.csv
+
+:: รันจริงจาก index (ไม่ต้องอ่านข้อความซ้ำ)
+itext-utils split -i D:\in\stm.pdf -o D:\out --index-file D:\out\stm-index.csv
+
+:: เลขที่บัญชีมีขีด → ตัดขีดออกจากชื่อไฟล์
+itext-utils split -i D:\in\pn.pdf -o D:\out --split-by text --region 40,305,70,16 --match "\d{3}-\d-\d{5}-\d" --strip "-"
+</code></pre>
+<p><strong>เลขบัญชีมีทั้งแบบมีขีดและไม่มีขีดในไฟล์เดียวกัน</strong> (เช่น หนังสือแจ้งผลสินเชื่อที่บางฉบับพิมพ์ <code>123-4-56789-0</code> บางฉบับพิมพ์ <code>9876543210</code>): ใช้ <code>-?</code> ให้ขีดมีหรือไม่มีก็ได้ แล้ว <code>--strip "-"</code> ให้ทั้งสองแบบเป็นเลข 10 หลักเหมือนกัน — <code>(?&lt;!\d)</code> / <code>(?!\d)</code> กันไม่ให้จับ 10 หลักกลางตัวเลขที่ยาวกว่า และการตัดขีดทำก่อนเทียบค่าระหว่างหน้า บัญชีเดียวกันที่พิมพ์ต่างแบบจึงยังรวมเป็นไฟล์เดียว</p>
+<div class="table-wrap"><table>
+<thead><tr><th>ข้อความในหน้า</th><th>ชื่อไฟล์ / ค่าใน index</th></tr></thead>
+<tbody>
+<tr><td><code>123-4-56789-0</code></td><td><code>1234567890.pdf</code></td></tr>
+<tr><td><code>9876543210</code></td><td><code>9876543210.pdf</code></td></tr>
+</tbody>
+</table></div>
+<pre><code class="language-powershell"># PowerShell: ครอบ regex ด้วย ' ' เพื่อไม่ให้ PowerShell ตีความ
+itext-utils split -i "D:\in" -o "D:\out" --file-pattern "WLC_SMC_U*.pdf" `
+  --split-by text --region 46.8,332.3,515.9,14.2 `
+  --match '(?&lt;!\d)\d{3}-?\d-?\d{5}-?\d(?!\d)' --strip "-" `
+  --export-index "D:\out"
+</code></pre>
+<p>ผลทดสอบกับไฟล์จริง 8,000 หน้า: <code>--match "\d{10}"</code> จับได้แค่ 444 ไฟล์ (ข้าม 341 หน้าแรกที่เลขมีขีด และหน้าที่จับไม่ได้ไปรวมกับไฟล์ก่อนหน้าจนยาวถึง 309 หน้า) ส่วน regex ข้างบนได้ 1,388 ไฟล์ ไฟล์ละ 5–6 หน้า ครบทุกหน้า — <strong>หลังรันให้ตรวจจำนวนหน้าต่อไฟล์ใน index</strong> ถ้ามีไฟล์ที่ยาวผิดปกติ แปลว่ามีหน้าที่ regex จับไม่ได้</p>
+<ul>
+<li>PDF ที่สแกนเป็นรูปภาพไม่มีข้อความให้อ่าน (ต้อง OCR ซึ่งไม่อยู่ใน license)</li>
+<li>หน้าที่ถูกหมุนวัด <code>--region</code> บนหน้าก่อนหมุน โปรแกรมจะเตือน ให้ตรวจด้วย <code>--probe</code></li>
+<li>ไม่เจอค่าเลย → 0 ไฟล์ และ exit code 1</li>
+<li>ความเร็ว: ไฟล์ 9,521 หน้า อ่านข้อความประมาณ 1 นาที</li>
+</ul>
+<hr />
+<h2 id="8-คำสั่ง-pdf2html">8. คำสั่ง <code>pdf2html</code><a class="anchor" href="#8-คำสั่ง-pdf2html" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<p>แปลง PDF เป็นไฟล์ HTML ไฟล์เดียว แต่ละหน้าเป็นกล่องที่มีขนาดเท่าหน้า PDF และวางข้อความตามตำแหน่งเดิม</p>
+<h3 id="81-options">8.1 Options<a class="anchor" href="#81-options" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>ย่อ</th>
+<th>ชื่ออื่น</th>
+<th>จำเป็น</th>
+<th>ค่าเริ่มต้น</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--input-file</code></td>
+<td><code>-i</code></td>
+<td><code>--input</code></td>
+<td>✔</td>
+<td>–</td>
+<td>ไฟล์ PDF ต้นฉบับ</td>
+</tr>
+<tr>
+<td><code>--output-path</code></td>
+<td><code>-o</code></td>
+<td><code>--output</code></td>
+<td></td>
+<td>ชื่อเดียวกับ input แต่นามสกุล <code>.html</code></td>
+<td>ไฟล์ HTML ปลายทาง หรือโฟลเดอร์</td>
+</tr>
+<tr>
+<td><code>--pages</code></td>
+<td><code>-p</code></td>
+<td></td>
+<td></td>
+<td>ทุกหน้า</td>
+<td>หน้าที่ต้องการ ดูรูปแบบด้านล่าง</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><code>--output-path</code></strong></p>
+<ul>
+<li>ถ้าเป็นโฟลเดอร์ที่มีอยู่แล้ว หรือลงท้ายด้วย <code>\</code> โปรแกรมจะตั้งชื่อไฟล์ตาม input เช่น <code>bill.html</code></li>
+<li>ถ้าเป็นชื่อไฟล์ โปรแกรมจะเขียนไฟล์ชื่อนั้น และสร้างโฟลเดอร์ให้ถ้ายังไม่มี</li>
+</ul>
+<p><strong>รูปแบบ <code>--pages</code></strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ค่า</th>
+<th>ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5</code></td>
+<td>หน้า 5</td>
+</tr>
+<tr>
+<td><code>1-3</code></td>
+<td>หน้า 1 ถึง 3</td>
+</tr>
+<tr>
+<td><code>1-3,5,9</code></td>
+<td>หน้า 1, 2, 3, 5, 9</td>
+</tr>
+<tr>
+<td><code>8-</code></td>
+<td>หน้า 8 ถึงหน้าสุดท้าย</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="82-สิ่งที่ได้และข้อจำกัด">8.2 สิ่งที่ได้และข้อจำกัด<a class="anchor" href="#82-สิ่งที่ได้และข้อจำกัด" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ul>
+<li><strong>สิ่งที่ได้จาก PDF</strong>: ข้อความ, ตำแหน่ง, ขนาดฟอนต์, ชื่อฟอนต์, ตัวหนา/ตัวเอียง (ดูจากชื่อฟอนต์) และสีตัวอักษร</li>
+<li><strong>ไม่มีรูปภาพ เส้น และพื้นหลัง</strong></li>
+<li><strong>ฟอนต์</strong>: ไม่ได้ฝังฟอนต์จาก PDF เบราว์เซอร์จะใช้ฟอนต์ที่มีในเครื่องที่เปิดดู</li>
+<li><strong>หน้าที่ถูก rotate และข้อความเอียง</strong>: ตำแหน่งอาจไม่ตรง โปรแกรมจะเตือนเมื่อพบหน้าที่ถูก rotate</li>
+<li><strong>PDF ที่ข้อความภาษาไทยเข้ารหัสไม่ถูกต้อง</strong>: ถ้า PDF ไม่มีตาราง ToUnicode ที่ถูกต้อง ข้อความที่ดึงออกมาอาจเพี้ยน ซึ่งเป็นข้อจำกัดของตัวไฟล์ต้นฉบับ</li>
+<li><strong>การพิมพ์</strong>: พิมพ์จากเบราว์เซอร์ได้ โดยแต่ละหน้าของ PDF จะขึ้นหน้ากระดาษใหม่</li>
+</ul>
+<h3 id="83-ตัวอย่าง">8.3 ตัวอย่าง<a class="anchor" href="#83-ตัวอย่าง" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code class="language-bat">:: ทุกหน้า → D:\in\bill.html
+itext-utils pdf2html -i &quot;D:\in\bill.pdf&quot;
+
+:: ระบุไฟล์ปลายทาง และเลือกเฉพาะหน้า 1-2
+itext-utils pdf2html --input-file &quot;D:\in\bill.pdf&quot; --output-path &quot;D:\html\bill.html&quot; --pages 1-2
+
+:: ระบุเป็นโฟลเดอร์ → D:\html\bill.html
+itext-utils pdf2html -i &quot;D:\in\bill.pdf&quot; -o &quot;D:\html&quot;
+</code></pre>
+<hr />
+<h2 id="9-คำสั่ง-html2pdf">9. คำสั่ง <code>html2pdf</code><a class="anchor" href="#9-คำสั่ง-html2pdf" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<p>แปลง HTML เป็น PDF ด้วย iText pdfHTML แปลงได้ทั้งไฟล์เดียว หรือทั้งโฟลเดอร์แบบ parallel</p>
+<p>มี 2 โหมด:</p>
+<ul>
+<li><strong>โหมดไฟล์</strong> (<code>--input-file</code>): แปลงไฟล์ HTML ที่มีอยู่แล้ว (หัวข้อ 9.1–9.4)</li>
+<li><strong>โหมด template + data</strong> (<code>--template</code> + <code>--data</code>): สร้างเอกสารจำนวนมากจาก template ที่แยกเป็นส่วนๆ กับข้อมูล CSV, Excel หรือ JSON (หัวข้อ 9.5–9.9)</li>
+</ul>
+<h3 id="91-options">9.1 Options<a class="anchor" href="#91-options" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>ย่อ</th>
+<th>ชื่ออื่น</th>
+<th>จำเป็น</th>
+<th>ค่าเริ่มต้น</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--input-file</code></td>
+<td><code>-i</code></td>
+<td><code>--input</code></td>
+<td>✔ (โหมดไฟล์)</td>
+<td>–</td>
+<td>ไฟล์ <code>.html</code> หรือโฟลเดอร์ที่มีไฟล์ <code>.html</code> / <code>.htm</code> (ไม่รวมโฟลเดอร์ย่อย)</td>
+</tr>
+<tr>
+<td><code>--output-path</code></td>
+<td><code>-o</code></td>
+<td><code>--output</code></td>
+<td></td>
+<td>ที่เดียวกับ input</td>
+<td>ไฟล์ <code>.pdf</code> หรือโฟลเดอร์ปลายทาง</td>
+</tr>
+<tr>
+<td><code>--font-dir</code></td>
+<td><code>-f</code></td>
+<td></td>
+<td></td>
+<td>–</td>
+<td>โฟลเดอร์ฟอนต์เพิ่มเติม (<code>.ttf</code> / <code>.otf</code>) เช่น ฟอนต์ไทย</td>
+</tr>
+<tr>
+<td><code>--system-fonts</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td>ปิด</td>
+<td>ใช้ฟอนต์ที่ติดตั้งใน Windows ด้วย (เริ่มงานช้าลง)</td>
+</tr>
+<tr>
+<td><code>--base-uri</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td>โฟลเดอร์ของไฟล์ html</td>
+<td>ตำแหน่งอ้างอิงของรูปและ CSS แบบ relative</td>
+</tr>
+<tr>
+<td><code>--bookmarks</code></td>
+<td></td>
+<td></td>
+<td></td>
+<td>ปิด</td>
+<td>สร้าง bookmark จากหัวข้อ <code>h1</code>–<code>h6</code></td>
+</tr>
+<tr>
+<td><code>--threads</code></td>
+<td><code>-t</code></td>
+<td></td>
+<td></td>
+<td>จำนวน CPU</td>
+<td>จำนวน thread เมื่อ input เป็นโฟลเดอร์ (1–256)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="92-ภาษาไทย">9.2 ภาษาไทย<a class="anchor" href="#92-ภาษาไทย" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ul>
+<li><strong>ฟอนต์</strong>: ต้องระบุฟอนต์ไทยด้วย <code>--font-dir</code> หรือ <code>--system-fonts</code> และใน CSS ต้องใช้ชื่อฟอนต์นั้น เช่น <code>font-family: 'TH Sarabun New';</code> ไม่อย่างนั้นอักษรไทยจะไม่แสดง</li>
+<li><strong>ตำแหน่งสระและวรรณยุกต์</strong>: จะวางถูกต้องเมื่อมี pdfCalligraph (มีใน project แล้ว) และติดตั้ง license แล้ว</li>
+<li><strong>การตัดคำไทยตอนขึ้นบรรทัดใหม่</strong>: ควรทดสอบกับข้อความจริง</li>
+</ul>
+<h3 id="93-สิ่งที่-htmlcss-ทำได้-pdfhtml-40x">9.3 สิ่งที่ HTML/CSS ทำได้ (pdfHTML 4.0.x)<a class="anchor" href="#93-สิ่งที่-htmlcss-ทำได้-pdfhtml-40x" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ul>
+<li><strong>ขนาดกระดาษและขอบ</strong>: กำหนดด้วย <code>@page { size: A4; margin: 20mm; }</code></li>
+<li><strong>header/footer</strong>: ใช้ margin box เช่น <code>@top-center</code>, <code>@bottom-right</code></li>
+<li><strong>เลขหน้า</strong>: ใช้ <code>content: &quot;หน้า &quot; counter(page) &quot; / &quot; counter(pages);</code></li>
+<li><strong>ขึ้นหน้าใหม่</strong>: ใช้ <code>page-break-before</code> / <code>page-break-after</code> / <code>page-break-inside: avoid</code></li>
+<li><strong>ตารางยาวหลายหน้า</strong>: <code>&lt;thead&gt;</code> จะพิมพ์ซ้ำทุกหน้า</li>
+<li><strong>รูปภาพและฟอนต์</strong>: รองรับ png, jpg, gif, SVG แบบ inline และรูปแบบ base64 รวมถึง <code>@font-face</code> และ flexbox แบบพื้นฐาน</li>
+<li><strong>ข้อจำกัด</strong>:
+<ul>
+<li>ไม่รัน JavaScript</li>
+<li>CSS grid น่าจะยังไม่รองรับในรุ่นนี้</li>
+<li>หน้าตาอาจต่างจากเบราว์เซอร์ ควรออกแบบ HTML สำหรับพิมพ์โดยเฉพาะ</li>
+</ul>
+</li>
+</ul>
+<h3 id="94-ตัวอย่าง">9.4 ตัวอย่าง<a class="anchor" href="#94-ตัวอย่าง" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code class="language-bat">:: ไฟล์เดียว → D:\in\page.pdf
+itext-utils html2pdf -i &quot;D:\in\page.html&quot; --font-dir &quot;D:\fonts&quot;
+
+:: ระบุไฟล์ปลายทาง และสร้าง bookmark จากหัวข้อ
+itext-utils html2pdf -i &quot;D:\in\page.html&quot; -o &quot;D:\out\page.pdf&quot; -f &quot;D:\fonts&quot; --bookmarks
+
+:: ทั้งโฟลเดอร์ 8 threads
+itext-utils html2pdf -i &quot;D:\in\html&quot; -o &quot;D:\out\pdf&quot; -f &quot;D:\fonts&quot; -t 8
+</code></pre>
+<p>ตัวอย่าง CSS สำหรับเอกสาร A4 ภาษาไทย:</p>
+<pre><code class="language-css">@page {
+  size: A4;
+  margin: 20mm 15mm;
+  @bottom-right { content: &quot;หน้า &quot; counter(page) &quot; / &quot; counter(pages); font-size: 10pt; }
+}
+body { font-family: 'TH Sarabun New', sans-serif; font-size: 16pt; }
+thead { display: table-header-group; }
+.page-break { page-break-before: always; }
+</code></pre>
+<h3 id="95-โหมด-template--data-สร้างเอกสารจำนวนมาก">9.5 โหมด template + data (สร้างเอกสารจำนวนมาก)<a class="anchor" href="#95-โหมด-template--data-สร้างเอกสารจำนวนมาก" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p>ใช้สร้างเอกสารแบบใบแจ้งยอดหรือใบแจ้งหนี้ทีละหลายแสนฉบับ จาก template ที่แยกเป็นส่วน ๆ (หน้าแรก / รายการ / ใบเสร็จ) กับข้อมูล CSV, Excel หรือ JSON</p>
+<pre><code class="language-bat">itext-utils html2pdf --template &quot;D:\templates\statement&quot; --data &quot;D:\data\2026-09.jsonl&quot; -o &quot;D:\out&quot; -f &quot;D:\fonts&quot; -t 8
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>ย่อ</th>
+<th>ค่าเริ่มต้น</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--template</code></td>
+<td></td>
+<td>–</td>
+<td>โฟลเดอร์ template (มี <code>template.json</code>) หรือ path ของ <code>template.json</code></td>
+</tr>
+<tr>
+<td><code>--data</code></td>
+<td><code>-d</code></td>
+<td>–</td>
+<td>ไฟล์ข้อมูลหลัก ดู <a href="#98-ข้อมูล-csv--excel--json">9.8</a></td>
+</tr>
+<tr>
+<td><code>--detail</code></td>
+<td></td>
+<td>–</td>
+<td>ข้อมูลรายการของ CSV/Excel รูปแบบ <code>ชื่อ=path</code> คั่นหลายชุดด้วย <code>;</code></td>
+</tr>
+<tr>
+<td><code>--key</code></td>
+<td><code>-k</code></td>
+<td><code>data.key</code> ใน template.json</td>
+<td>column ที่ใช้เชื่อมข้อมูลหลักกับรายการ</td>
+</tr>
+<tr>
+<td><code>--data-sorted</code></td>
+<td></td>
+<td>ปิด</td>
+<td>ข้อมูลหลักและรายการเรียงตาม key แล้ว ทำให้อ่านแบบ stream ได้ ใช้ RAM น้อย</td>
+</tr>
+<tr>
+<td><code>--output-path</code></td>
+<td><code>-o</code></td>
+<td>– (จำเป็น)</td>
+<td>โฟลเดอร์ปลายทาง</td>
+</tr>
+<tr>
+<td><code>--font-dir</code> / <code>--system-fonts</code></td>
+<td><code>-f</code></td>
+<td>–</td>
+<td>ฟอนต์ (เหมือนโหมดไฟล์)</td>
+</tr>
+<tr>
+<td><code>--threads</code></td>
+<td><code>-t</code></td>
+<td>จำนวน CPU</td>
+<td>จำนวนเอกสารที่สร้างพร้อมกัน</td>
+</tr>
+<tr>
+<td><code>--limit</code></td>
+<td></td>
+<td>ทั้งหมด</td>
+<td>ทำแค่ N เอกสารแรก (ใช้ทดสอบ template)</td>
+</tr>
+<tr>
+<td><code>--save-html</code></td>
+<td></td>
+<td>ปิด</td>
+<td>เก็บ HTML ที่ render แล้วไว้ใน <code>&lt;output&gt;\_html\</code> เพื่อเปิดดูในเบราว์เซอร์</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td></td>
+<td>ปิด</td>
+<td>อ่านข้อมูลและตั้งชื่อไฟล์อย่างเดียว ไม่สร้าง PDF (ใช้ตรวจข้อมูล)</td>
+</tr>
+</tbody>
+</table></div>
+<p>ใช้ <code>--input-file</code> กับ <code>--template</code> พร้อมกันไม่ได้</p>
+<p><strong>ลำดับการทำงาน</strong></p>
+<ol>
+<li>อ่านข้อมูลทีละเอกสารแบบ stream</li>
+<li>ตั้งชื่อไฟล์ตาม <code>fileName</code> ใน template.json</li>
+<li>แต่ละ thread นำข้อมูลไปสร้าง PDF ทีละ section ใน memory แล้วรวม section เป็นไฟล์เดียว</li>
+<li>ใส่เลขหน้า (ถ้าตั้งไว้)</li>
+</ol>
+<p>ระหว่างทำงานจะแสดงความคืบหน้าทุก 5 วินาที กด Ctrl+C เพื่อหยุดได้ ถ้ามีเอกสารที่สร้างไม่สำเร็จ จะมีรายการใน <code>html2pdf-failed-&lt;เวลา&gt;.csv</code> ในโฟลเดอร์ log</p>
+<h3 id="96-โครงสร้าง-template">9.6 โครงสร้าง template<a class="anchor" href="#96-โครงสร้าง-template" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code>templates\statement\
+├─ template.json        ← ลำดับ section + การตั้งค่า
+├─ cover.html           ← หน้าแรก
+├─ transactions.html    ← รายการเคลื่อนไหว (ต่อหลายหน้าได้)
+├─ receipt.html         ← ใบเสร็จ / ใบนำฝาก
+├─ style.css            ← CSS ใช้ร่วมกัน (&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;)
+└─ images\logo.png      ← รูปอ้างแบบ relative ได้ (&lt;img src=&quot;images/logo.png&quot;&gt;)
+</code></pre>
+<ul>
+<li><strong>แต่ละ section แปลงเป็น PDF แยกกัน</strong>: จึงมี <code>@page</code> เป็นของตัวเองได้ เช่น ใบเสร็จขนาดครึ่ง A4 หรือแต่ละส่วนใช้ header/footer ต่างกัน</li>
+<li><strong>path แบบ relative</strong> ของรูปภาพและ CSS นับจากโฟลเดอร์ template</li>
+<li><strong>ตัวอย่างที่ใช้ได้ทันที</strong> อยู่ใน <code>Samples\statement\</code> และ <code>Samples\data\</code></li>
+</ul>
+<p><strong>template.json</strong> (ใส่ comment <code>//</code> ได้)</p>
+<pre><code class="language-jsonc">{
+  &quot;name&quot;: &quot;Monthly statement&quot;,
+  &quot;fileName&quot;: &quot;{{ AccountNo }}_{{ Period | string.replace '/' '-' }}.pdf&quot;,
+  &quot;culture&quot;: &quot;th-TH&quot;,
+  &quot;data&quot;: {
+    &quot;key&quot;: &quot;AccountNo&quot;,
+    &quot;columnTypes&quot;: { &quot;OpeningBalance&quot;: &quot;decimal&quot;, &quot;Amount&quot;: &quot;decimal&quot;, &quot;Date&quot;: &quot;date&quot;, &quot;DueDate&quot;: &quot;date&quot; }
+  },
+  &quot;sections&quot;: [
+    { &quot;name&quot;: &quot;cover&quot;, &quot;file&quot;: &quot;cover.html&quot; },
+    { &quot;name&quot;: &quot;transactions&quot;, &quot;file&quot;: &quot;transactions.html&quot;, &quot;skipWhenEmpty&quot;: &quot;Transactions&quot;,
+      &quot;paging&quot;: { &quot;items&quot;: &quot;Transactions&quot;, &quot;rowsPerPage&quot;: 30, &quot;firstPageRows&quot;: 30,
+                  &quot;sumFields&quot;: [&quot;Amount&quot;], &quot;opening&quot;: { &quot;Amount&quot;: &quot;OpeningBalance&quot; } } },
+    { &quot;name&quot;: &quot;receipt&quot;, &quot;file&quot;: &quot;receipt.html&quot;, &quot;pageNumber&quot;: false }
+  ],
+  &quot;pageNumber&quot;: { &quot;format&quot;: &quot;{page} / {pages}&quot;, &quot;position&quot;: &quot;bottom-right&quot;, &quot;fontSize&quot;: 9, &quot;margin&quot;: 20 }
+}
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ค่า</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fileName</code></td>
+<td>ชื่อไฟล์ผลลัพธ์ (เขียนแบบ Scriban) ถ้าชื่อซ้ำจะเติม <code>_2</code>, <code>_3</code> และแทนอักขระที่ใช้ไม่ได้ให้เอง</td>
+</tr>
+<tr>
+<td><code>culture</code></td>
+<td>รูปแบบตัวเลข/วันที่ เช่น <code>th-TH</code>, <code>en-US</code> <strong>หมายเหตุ:</strong> <code>th-TH</code> แสดงปีเป็น พ.ศ.</td>
+</tr>
+<tr>
+<td><code>data.key</code></td>
+<td>column ที่ใช้เชื่อมข้อมูลหลักกับรายการ (CSV/Excel)</td>
+</tr>
+<tr>
+<td><code>data.columnTypes</code></td>
+<td>ชนิดข้อมูลของ column: <code>decimal</code>, <code>int</code>, <code>date</code>, <code>bool</code>, <code>string</code> ถ้าไม่ระบุจะเป็นข้อความ เลขบัญชีอย่าง <code>00123</code> จึงไม่ถูกตัดเลข 0 ข้างหน้า</td>
+</tr>
+<tr>
+<td><code>sections[].name</code> / <code>.file</code></td>
+<td>ชื่อ section และไฟล์ HTML</td>
+</tr>
+<tr>
+<td><code>sections[].skipWhenEmpty</code></td>
+<td>ถ้ารายการชื่อนี้ว่าง จะไม่สร้าง section นั้น</td>
+</tr>
+<tr>
+<td><code>sections[].pageNumber</code></td>
+<td>ใส่เลขหน้าบน section นี้หรือไม่ (ค่าเริ่มต้น <code>true</code>)</td>
+</tr>
+<tr>
+<td><code>sections[].paging</code></td>
+<td>แบ่งหน้าเองพร้อมยอดยกมา/ยอดยกไป ดู <a href="#97-หน้ารายการที่ต่อหลายหน้า-และยอดยกมา--ยอดยกไป">9.7</a></td>
+</tr>
+<tr>
+<td><code>pageNumber</code></td>
+<td>เลขหน้ารวมทั้งเอกสาร: <code>format</code> (<code>{page}</code>, <code>{pages}</code>), <code>position</code> (<code>bottom-right</code>, <code>bottom-center</code>, <code>bottom-left</code>, <code>top-…</code>), <code>fontSize</code>, <code>margin</code> (pt) และ <code>font</code> (ไฟล์ .ttf ต้องระบุถ้าข้อความเป็นภาษาไทย)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>การเขียน template (Scriban)</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ต้องการ</th>
+<th>เขียน</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>แสดงค่า</td>
+<td><code>{{ Name }}</code></td>
+</tr>
+<tr>
+<td>แสดงค่าแบบกันอักขระ HTML (<strong>ควรใช้กับข้อความทุกช่อง</strong>)</td>
+<td><code>{{ Name | html.escape }}</code></td>
+</tr>
+<tr>
+<td>ตัวเลข 2 ตำแหน่ง</td>
+<td><code>{{ Amount | math.format &quot;N2&quot; }}</code></td>
+</tr>
+<tr>
+<td>วันที่</td>
+<td><code>{{ Date | date.to_string &quot;%d/%m/%Y&quot; }}</code></td>
+</tr>
+<tr>
+<td>วนรายการ</td>
+<td><code>{{ for t in Transactions }} ... {{ t.Amount }} ... {{ end }}</code></td>
+</tr>
+<tr>
+<td>เงื่อนไข</td>
+<td><code>{{ if Amount &lt; 0 }}...{{ else }}...{{ end }}</code></td>
+</tr>
+<tr>
+<td>จำนวนรายการ</td>
+<td><code>{{ Transactions | array.size }}</code></td>
+</tr>
+<tr>
+<td>ค่าแทนเมื่อว่าง</td>
+<td><code>{{ Remark ?? &quot;-&quot; }}</code></td>
+</tr>
+<tr>
+<td>ขึ้นบรรทัดใหม่ในที่อยู่</td>
+<td><code>{{ Address | html.escape | string.replace &quot;\n&quot; &quot;&lt;br&gt;&quot; }}</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ตัวแปรที่โปรแกรมเตรียมให้</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ตัวแปร</th>
+<th>ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>_index</code></td>
+<td>ลำดับเอกสาร (เริ่มที่ 1)</td>
+</tr>
+<tr>
+<td><code>_file_name</code></td>
+<td>ชื่อไฟล์ผลลัพธ์</td>
+</tr>
+<tr>
+<td><code>_section</code></td>
+<td>ชื่อ section ที่กำลังสร้าง</td>
+</tr>
+<tr>
+<td><code>pages</code></td>
+<td>หน้าที่โปรแกรมแบ่งไว้ ใช้ได้เฉพาะ section ที่มี <code>paging</code></td>
+</tr>
+<tr>
+<td><code>grand_total.&lt;field&gt;</code></td>
+<td>ยอดรวมทั้งหมด (รวมยอดยกมาเริ่มต้นแล้ว) ใช้ได้ทุก section ถ้ามี section ที่มี <code>paging</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>ชื่อ field ใน template</strong>: ตรงกับชื่อ column/key ในข้อมูล</li>
+<li><strong>ชื่อ column ที่มีช่องว่าง</strong>: ใช้ได้ แต่ควรหลีกเลี่ยง</li>
+</ul>
+<h3 id="97-หน้ารายการที่ต่อหลายหน้า-และยอดยกมา--ยอดยกไป">9.7 หน้ารายการที่ต่อหลายหน้า และยอดยกมา / ยอดยกไป<a class="anchor" href="#97-หน้ารายการที่ต่อหลายหน้า-และยอดยกมา--ยอดยกไป" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p><strong>แบบที่ 1: ไม่ใส่ <code>paging</code></strong> ให้ pdfHTML ตัดหน้าเอง</p>
+<pre><code class="language-html">&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;วันที่&lt;/th&gt;&lt;th&gt;รายการ&lt;/th&gt;&lt;th&gt;จำนวนเงิน&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;   &lt;!-- ซ้ำทุกหน้า --&gt;
+  &lt;tbody&gt;{{ for t in Transactions }}&lt;tr&gt;...&lt;/tr&gt;{{ end }}&lt;/tbody&gt;
+&lt;/table&gt;
+</code></pre>
+<p>แบบนี้ง่ายที่สุด แต่ทำยอดยกมา/ยอดยกไปรายหน้าไม่ได้ เพราะไม่รู้ล่วงหน้าว่าแถวไหนตกอยู่หน้าไหน</p>
+<p><strong>แบบที่ 2: ใส่ <code>paging</code></strong> โปรแกรมแบ่งหน้าให้ก่อน ตามจำนวนแถวต่อหน้า</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ค่าใน <code>paging</code></th>
+<th>ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>items</code></td>
+<td>ชื่อรายการในข้อมูล เช่น <code>Transactions</code></td>
+</tr>
+<tr>
+<td><code>rowsPerPage</code></td>
+<td>จำนวนแถวต่อหน้า</td>
+</tr>
+<tr>
+<td><code>firstPageRows</code></td>
+<td>จำนวนแถวของหน้าแรก (ถ้าหน้าแรกมีหัวเอกสารกินที่)</td>
+</tr>
+<tr>
+<td><code>sumFields</code></td>
+<td>field ที่ต้องรวมยอด เช่น <code>[&quot;Amount&quot;]</code></td>
+</tr>
+<tr>
+<td><code>opening</code></td>
+<td>ยอดเริ่มต้นจาก field ของเอกสาร เช่น <code>{ &quot;Amount&quot;: &quot;OpeningBalance&quot; }</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>ตัวแปรที่ใช้ใน template:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ตัวแปร</th>
+<th>ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>page.number</code> / <code>page.count</code></td>
+<td>หน้าที่ / จำนวนหน้าของส่วนรายการ</td>
+</tr>
+<tr>
+<td><code>page.is_first</code> / <code>page.is_last</code></td>
+<td>เป็นหน้าแรก / หน้าสุดท้าย</td>
+</tr>
+<tr>
+<td><code>page.rows</code></td>
+<td>แถวในหน้านั้น</td>
+</tr>
+<tr>
+<td><code>page.carry_in.Amount</code></td>
+<td>ยอดยกมา</td>
+</tr>
+<tr>
+<td><code>page.page_total.Amount</code></td>
+<td>ยอดรวมเฉพาะหน้านี้</td>
+</tr>
+<tr>
+<td><code>page.carry_out.Amount</code></td>
+<td>ยอดยกไป (ยอดสะสมถึงหน้านี้)</td>
+</tr>
+<tr>
+<td><code>t._running.Amount</code></td>
+<td>ยอดสะสมถึงแถวนั้น (เช่น คงเหลือ)</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-html">{{ for page in pages }}
+&lt;div{{ if !page.is_first }} style=&quot;page-break-before: always&quot;{{ end }}&gt;
+  &lt;table&gt;
+    &lt;thead&gt;...&lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr class=&quot;carry&quot;&gt;&lt;td colspan=&quot;3&quot;&gt;ยอดยกมา&lt;/td&gt;&lt;td&gt;{{ page.carry_in.Amount | math.format &quot;N2&quot; }}&lt;/td&gt;&lt;/tr&gt;
+      {{ for t in page.rows }}
+      &lt;tr&gt;&lt;td&gt;{{ t.Date | date.to_string &quot;%d/%m/%Y&quot; }}&lt;/td&gt;&lt;td&gt;{{ t.Description | html.escape }}&lt;/td&gt;
+          &lt;td&gt;{{ t.Amount | math.format &quot;N2&quot; }}&lt;/td&gt;&lt;td&gt;{{ t._running.Amount | math.format &quot;N2&quot; }}&lt;/td&gt;&lt;/tr&gt;
+      {{ end }}
+      &lt;tr class=&quot;total&quot;&gt;&lt;td colspan=&quot;3&quot;&gt;{{ if page.is_last }}ยอดคงเหลือ{{ else }}ยอดยกไป{{ end }}&lt;/td&gt;
+          &lt;td&gt;{{ page.carry_out.Amount | math.format &quot;N2&quot; }}&lt;/td&gt;&lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;
+{{ end }}
+</code></pre>
+<blockquote>
+<p><strong>ต้องตั้ง <code>rowsPerPage</code> ให้พอดีกับหน้ากระดาษ</strong> ถ้าแถวสูงไม่เท่ากัน เช่น ข้อความยาวจนขึ้นบรรทัดใหม่ ให้ตั้งค่าเผื่อไว้ หรือกำหนดความยาวข้อความใน CSS ถ้าเนื้อหาในหน้าเกินขนาดกระดาษ pdfHTML จะดันแถวที่เหลือไปหน้าถัดไปเอง แต่ยอดยกไปจะไม่ตรงกับหน้านั้น ทดสอบด้วย <code>--limit</code> และ <code>--save-html</code></p>
+</blockquote>
+<h3 id="98-ข้อมูล-csv--excel--json">9.8 ข้อมูล: CSV / Excel / JSON<a class="anchor" href="#98-ข้อมูล-csv--excel--json" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>รูปแบบ</th>
+<th>การระบุ</th>
+<th>รายการ (เช่น transaction)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON array</td>
+<td><code>--data data.json</code></td>
+<td>ใส่ในเอกสารได้เลย เช่น <code>&quot;Transactions&quot;: [ ... ]</code></td>
+</tr>
+<tr>
+<td>JSON Lines (<strong>แนะนำสำหรับงานใหญ่</strong>)</td>
+<td><code>--data data.jsonl</code> (1 บรรทัด = 1 เอกสาร)</td>
+<td>เหมือน JSON</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td><code>--data customers.csv</code></td>
+<td><code>--detail Transactions=transactions.csv</code> เชื่อมกันด้วย key</td>
+</tr>
+<tr>
+<td>Excel</td>
+<td><code>--data book.xlsx#Customers</code> (<code>#ชื่อ sheet</code>, ไม่ระบุ = sheet แรก)</td>
+<td><code>--detail Transactions=book.xlsx#Transactions</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>ตัวอย่างข้อมูลอยู่ใน <code>Samples\data\</code> (<code>statements.jsonl</code>, <code>customers.csv</code> + <code>transactions.csv</code>, <code>statements.xlsx</code>):</p>
+<pre><code class="language-json">{&quot;AccountNo&quot;:&quot;A0001&quot;,&quot;Name&quot;:&quot;สมชาย ใจดี&quot;,&quot;Period&quot;:&quot;09/2026&quot;,&quot;OpeningBalance&quot;:1500.00,&quot;DueDate&quot;:&quot;2026-10-15&quot;,
+ &quot;Transactions&quot;:[{&quot;Date&quot;:&quot;2026-09-01&quot;,&quot;Description&quot;:&quot;ค่าบริการรายเดือน&quot;,&quot;Amount&quot;:500.00}]}
+</code></pre>
+<pre><code>customers.csv:     AccountNo,Name,Address,Period,OpeningBalance,DueDate
+transactions.csv:  AccountNo,Date,Description,Amount
+</code></pre>
+<p><strong>รายละเอียดการอ่านข้อมูล</strong></p>
+<ul>
+<li><strong>Encoding และ header</strong>: ใช้ UTF-8 (มีหรือไม่มี BOM ก็ได้) และแถวแรกต้องเป็น header</li>
+<li><strong>ตัวคั่นของ CSV</strong>: ใช้ <code>,</code> tab <code>;</code> หรือ <code>|</code> ก็ได้ โปรแกรมหาเอง</li>
+<li><strong>ค่าใน <code>&quot;...&quot;</code></strong>: รองรับ รวมถึงการขึ้นบรรทัดใหม่ภายในค่า เช่น ที่อยู่หลายบรรทัด</li>
+<li><strong>ชนิดข้อมูล</strong>:
+<ul>
+<li>CSV อ่านทุกค่าเป็นข้อความ ให้ระบุชนิดใน <code>data.columnTypes</code></li>
+<li>Excel ได้ชนิดตามเซลล์ ส่วน JSON ได้ชนิดตามค่าใน JSON</li>
+<li>ค่าที่เป็นข้อความวันที่ใน JSON แปลงได้ด้วย <code>columnTypes</code> เช่นกัน</li>
+</ul>
+</li>
+<li><strong>รูปแบบวันที่ที่รองรับ</strong>: <code>yyyy-MM-dd</code>, <code>yyyy-MM-dd HH:mm:ss</code>, <code>dd/MM/yyyy</code></li>
+<li><strong>การเชื่อมข้อมูลหลักกับรายการ (CSV/Excel)</strong>:
+<ul>
+<li>ค่าเริ่มต้น โปรแกรมโหลดรายการทั้งหมดเข้า RAM แล้วจับคู่ ไฟล์ไม่ต้องเรียง แต่ใช้ RAM ตามขนาดข้อมูลรายการ</li>
+<li><code>--data-sorted</code>: ถ้าทุกไฟล์เรียงตาม key แล้ว (เรียงแบบ ordinal เหมือน <code>sort</code> ของระบบ) โปรแกรมจะอ่านพร้อมกันแบบ stream ใช้ RAM น้อย เหมาะกับรายการหลายล้านแถว ถ้าพบข้อมูลที่ไม่เรียง จะหยุดพร้อมแจ้งตำแหน่ง</li>
+<li>รายการที่ไม่มี key ตรงกับข้อมูลหลัก จะถูกข้าม และโปรแกรมจะเตือนจำนวน</li>
+<li>ถ้า key ซ้ำในข้อมูลหลัก เอกสารแรกได้รายการทั้งหมด เอกสารถัดไปได้รายการว่าง</li>
+</ul>
+</li>
+<li><strong>Excel</strong>:
+<ul>
+<li>มีได้ไม่เกิน 1,048,576 แถวต่อ sheet ถ้าข้อมูลมากกว่านั้นให้ใช้ CSV หรือ JSON Lines</li>
+<li>แถวที่ว่างทั้งแถวจะถูกข้าม</li>
+</ul>
+</li>
+</ul>
+<h3 id="99-ตัวอย่างการใช้งาน">9.9 ตัวอย่างการใช้งาน<a class="anchor" href="#99-ตัวอย่างการใช้งาน" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code class="language-bat">:: ทดสอบ template กับ 3 เอกสารแรก และเก็บ HTML ไว้ดู
+itext-utils html2pdf --template Samples\statement --data Samples\data\statements.jsonl -o D:\out\test -f D:\fonts --limit 3 --save-html
+
+:: ตรวจข้อมูลและชื่อไฟล์ก่อน (ไม่สร้าง PDF)
+itext-utils html2pdf --template Samples\statement --data Samples\data\customers.csv --detail Transactions=Samples\data\transactions.csv -o D:\out --dry-run
+
+:: CSV 2 ไฟล์
+itext-utils html2pdf --template Samples\statement --data Samples\data\customers.csv --detail Transactions=Samples\data\transactions.csv -o D:\out -f D:\fonts
+
+:: Excel 2 sheet
+itext-utils html2pdf --template Samples\statement --data &quot;Samples\data\statements.xlsx#Customers&quot; --detail &quot;Transactions=Samples\data\statements.xlsx#Transactions&quot; -o D:\out -f D:\fonts
+
+:: งานใหญ่: ข้อมูลเรียงตาม key แล้ว, 16 threads
+itext-utils html2pdf --template D:\templates\statement --data D:\data\customers.csv --detail Transactions=D:\data\transactions.csv --data-sorted -o E:\out -f D:\fonts -t 16
+</code></pre>
+<blockquote>
+<p><strong>License:</strong> iText นับการใช้งานทุกเอกสารที่สร้าง ในโหมดนี้แต่ละ section และไฟล์รวมอาจนับแยกกัน ควรตรวจกับเงื่อนไข license ของคุณ</p>
+</blockquote>
+<hr />
+<h2 id="10-คำสั่ง-pdf2data">10. คำสั่ง <code>pdf2data</code><a class="anchor" href="#10-คำสั่ง-pdf2data" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<p>ดึงข้อมูลจาก PDF เป็น JSON หรือ XML ด้วย iText pdf2Data <strong>3.x</strong> (package <code>itext7.pdf2data</code> 3.0.0 ตรงกับ license ที่ครอบคลุม 3.0.x) โดยต้องมี template ที่บอกว่าข้อมูลแต่ละช่อง (field) อยู่ตรงไหน เช่น เลขที่ใบแจ้งหนี้ วันที่ ยอดรวม หรือตารางรายการ เหมาะกับเอกสารที่มีรูปแบบเดิมซ้ำ ๆ จำนวนมาก ใช้ได้กับไฟล์เดียวหรือทั้งโฟลเดอร์ (ทำหลายไฟล์พร้อมกัน)</p>
+<blockquote>
+<p><strong>ต้องมี license ของ pdf2Data</strong> อยู่ในไฟล์ license .json และต้อง<strong>ติดตั้ง license ใหม่</strong> ทุกครั้งที่แก้ไฟล์ .json เพราะโปรแกรมใช้สำเนาที่เข้ารหัสเก็บไว้ ดู <a href="#15-คำสั่ง-install-license">15</a></p>
+</blockquote>
+<h3 id="101-template">10.1 Template<a class="anchor" href="#101-template" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ol>
+<li>สร้าง template ใน <strong>pdf2Data Editor</strong> รุ่นที่ใช้กับ pdf2Data 3.x โดยใช้ PDF ตัวอย่าง แล้วกำหนด field ที่ต้องการดึง</li>
+<li>บันทึกหรือดาวน์โหลด template ออกมาเป็น<strong>ไฟล์ PDF</strong> (ใน pdf2Data 3.x template เป็นไฟล์ PDF ส่วนไฟล์ <code>.p2d</code> ใช้กับ pdf2Data 4.x ขึ้นไป)</li>
+<li>ใช้ไฟล์นั้นกับ <code>--template</code></li>
+</ol>
+<p><strong>หลักการของ template</strong> (<a href="https://kb.itextpdf.com/2data/basic-concepts-of-data-extraction" target="_blank" rel="noopener">Basic concepts of data extraction</a>):</p>
+<ul>
+<li><strong>Template</strong> ประกอบด้วย PDF ตัวอย่าง (ใช้สร้างและทดสอบ) และ data field หลายตัว</li>
+<li><strong>Data field</strong> แต่ละตัวมี <strong>region</strong> คือกรอบสี่เหลี่ยมบนหน้า กับ <strong>parsing pipeline</strong> คือ selector หลายตัวที่ต่อกันเป็นลำดับ แต่ละตัวรับข้อมูลจากตัวก่อนหน้า แปลงหรือกรองข้อมูล แล้วส่งต่อให้ตัวถัดไป</li>
+<li><strong>ชื่อ field ใน template</strong> จะเป็นชื่อข้อมูลในไฟล์ JSON / XML ที่ได้</li>
+<li><strong>template ชุดเดียวกัน</strong> ใช้ได้ทั้งกับ pdf2Data CLI และ SDK ซึ่ง <code>itext-utils pdf2data</code> ใช้ SDK</li>
+</ul>
+<p>โปรแกรมนี้ไม่ได้สร้างหรือแก้ template เองได้ ถ้าเอกสารเปลี่ยนรูปแบบ ต้องแก้ template ใน pdf2Data Editor แล้ว export ใหม่</p>
+<h3 id="102-options">10.2 Options<a class="anchor" href="#102-options" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>ย่อ</th>
+<th>ชื่ออื่น</th>
+<th>ค่าเริ่มต้น</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--template</code></td>
+<td><code>-m</code></td>
+<td></td>
+<td>– (จำเป็น ยกเว้น <code>--probe</code>)</td>
+<td>ไฟล์ template (PDF) จาก pdf2Data Editor</td>
+</tr>
+<tr>
+<td><code>--input-file</code></td>
+<td><code>-i</code></td>
+<td><code>--input</code></td>
+<td>– (จำเป็น)</td>
+<td>ไฟล์ PDF หรือโฟลเดอร์ที่มีไฟล์ PDF</td>
+</tr>
+<tr>
+<td><code>--output-path</code></td>
+<td><code>-o</code></td>
+<td><code>--output</code></td>
+<td>ข้างไฟล์ต้นฉบับ ชื่อเดียวกัน</td>
+<td>ไฟล์ผลลัพธ์ (ไม่ต้องใส่นามสกุลก็ได้) หรือโฟลเดอร์</td>
+</tr>
+<tr>
+<td><code>--format</code></td>
+<td><code>-f</code></td>
+<td></td>
+<td><code>json</code></td>
+<td>รูปแบบผลลัพธ์: <code>json</code>, <code>xml</code> หรือ <code>both</code> ดูความต่างในหัวข้อ 10.3</td>
+</tr>
+<tr>
+<td><code>--summary</code></td>
+<td></td>
+<td></td>
+<td>–</td>
+<td>ไฟล์ CSV สรุปผลทุกไฟล์</td>
+</tr>
+<tr>
+<td><code>--probe</code></td>
+<td></td>
+<td></td>
+<td>–</td>
+<td><strong>ไม่เขียน JSON/XML</strong> แสดงผลของหน้าที่ระบุ (เช่น <code>1-2</code>) ไม่ใส่ <code>--template</code> = บรรทัดข้อความพร้อมพิกัด ใส่ <code>--template</code> = ค่าที่แต่ละ field จับได้ ดู <a href="#105-ตรวจ-template-ด้วย---probe">10.5</a></td>
+</tr>
+<tr>
+<td><code>--units</code></td>
+<td><code>-u</code></td>
+<td></td>
+<td><code>pt</code></td>
+<td>หน่วยของพิกัดที่ <code>--probe</code> แสดง: <code>pt</code>, <code>mm</code>, <code>cm</code>, <code>in</code></td>
+</tr>
+<tr>
+<td><code>--threads</code></td>
+<td><code>-t</code></td>
+<td></td>
+<td>จำนวน CPU</td>
+<td>จำนวนไฟล์ที่ทำพร้อมกัน</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="103-ผลลัพธ์">10.3 ผลลัพธ์<a class="anchor" href="#103-ผลลัพธ์" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ul>
+<li>
+<p><strong>ไฟล์ผลลัพธ์</strong>: ได้ 1 ไฟล์ต่อ PDF 1 ไฟล์ เช่น <code>inv001.pdf</code> → <code>inv001.json</code> (และ/หรือ <code>inv001.xml</code>) XML เป็นรูปแบบมาตรฐานของ pdf2Data ส่วน JSON โปรแกรมสร้างเองจากผลของ pdf2Data (pdf2Data 3.0 ไม่มีตัวสร้าง JSON) ตามชื่อ field ใน template</p>
+<pre><code class="language-json">{
+  &quot;file&quot;: &quot;inv001.pdf&quot;,
+  &quot;template&quot;: &quot;invoice-template.pdf&quot;,
+  &quot;statistics&quot;: { &quot;correct&quot;: 11, &quot;warnings&quot;: 0, &quot;errors&quot;: 1 },
+  &quot;fields&quot;: {
+    &quot;invoice_no&quot;: {
+      &quot;message&quot;: null,
+      &quot;values&quot;: [ { &quot;type&quot;: &quot;text&quot;, &quot;page&quot;: 1, &quot;bbox&quot;: { &quot;x&quot;: 402.5, &quot;y&quot;: 733.7, &quot;width&quot;: 88.1, &quot;height&quot;: 12 }, &quot;value&quot;: &quot;INV-2026-0001&quot; } ]
+    },
+    &quot;items&quot;: {
+      &quot;message&quot;: null,
+      &quot;values&quot;: [ { &quot;type&quot;: &quot;table&quot;, &quot;page&quot;: 1, &quot;bbox&quot;: { &quot;x&quot;: 40, &quot;y&quot;: 300, &quot;width&quot;: 515, &quot;height&quot;: 120 }, &quot;rows&quot;: [ [&quot;A-01&quot;, &quot;2&quot;, &quot;150.00&quot;] ] } ]
+    },
+    &quot;due_date&quot;: { &quot;message&quot;: &quot;...&quot;, &quot;values&quot;: [] }
+  }
+}
+</code></pre>
+<ul>
+<li><code>bbox</code> เป็นพิกัด PDF (มุมล่างซ้าย หน่วย pt) ตามที่ pdf2Data ให้มา</li>
+<li><code>type</code> เป็น <code>text</code> (มี <code>value</code>), <code>table</code> (มี <code>rows</code>) หรือ <code>image</code></li>
+<li>field ที่หาไม่เจอจะมี <code>values</code> ว่าง และ <code>message</code> จาก pdf2Data</li>
+<li>ค่าเป็นข้อความดิบจาก pdf2Data (ภาษาไทยที่ฟอนต์ทำเพี้ยนจะยังเพี้ยน ดู <a href="#105-ตรวจ-template-ด้วย---probe">10.5</a>)</li>
+<li>โครงสร้างนี้ไม่เหมือน JSON ของ pdf2Data 3.1 (v1.5.0 และก่อนหน้า) ถ้ามีสคริปต์ที่อ่าน JSON แบบเดิมต้องปรับ</li>
+</ul>
+</li>
+<li>
+<p><strong>สรุปบนหน้าจอ</strong>: แต่ละไฟล์แสดงจำนวน field ที่ดึงได้<strong>ถูกต้อง</strong>, <strong>มีคำเตือน</strong> และ <strong>error</strong> (ดึงไม่ได้หรือไม่ตรงเงื่อนไขใน template) ได้ทุก <code>--format</code></p>
+</li>
+<li>
+<p><strong>ความต่างของแต่ละ <code>--format</code></strong> (ทุกแบบอ่าน PDF รอบเดียว):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th><code>--format</code></th>
+<th>ไฟล์ที่ได้</th>
+<th>สถิติ field</th>
+<th>ความเร็ว</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>json</code></td>
+<td><code>.json</code></td>
+<td>มี</td>
+<td>อ่าน PDF 1 รอบ</td>
+</tr>
+<tr>
+<td><code>xml</code></td>
+<td><code>.xml</code></td>
+<td>มี</td>
+<td>อ่าน PDF 1 รอบ</td>
+</tr>
+<tr>
+<td><code>both</code></td>
+<td><code>.json</code> + <code>.xml</code></td>
+<td>มี</td>
+<td>อ่าน PDF 1 รอบ</td>
+</tr>
+</tbody>
+</table></div>
+</li>
+<li>
+<p><strong><code>--summary</code></strong>: เขียน CSV (UTF-8 BOM เปิดด้วย Excel ได้) เพื่อใช้หาไฟล์ที่ต้องตรวจเอง</p>
+</li>
+</ul>
+<pre><code class="language-csv">File,Status,Correct,Warnings,Errors,Output,Message
+&quot;D:\in\inv001.pdf&quot;,ok,12,0,0,&quot;D:\out\inv001.json&quot;,&quot;&quot;
+&quot;D:\in\inv002.pdf&quot;,error,10,1,1,&quot;D:\out\inv002.json&quot;,&quot;&quot;
+&quot;D:\in\inv003.pdf&quot;,failed,0,0,0,&quot;&quot;,&quot;&lt;ข้อความ error&gt;&quot;
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ok</code></td>
+<td>ทุก field ถูกต้อง</td>
+</tr>
+<tr>
+<td><code>warning</code></td>
+<td>มีบาง field ที่มีคำเตือน</td>
+</tr>
+<tr>
+<td><code>error</code></td>
+<td>มีบาง field ที่ดึงไม่ได้ ควรตรวจเอง</td>
+</tr>
+<tr>
+<td><code>failed</code></td>
+<td>อ่านไฟล์ไม่ได้เลย เช่น ไฟล์เสียหรือมีรหัสผ่าน</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="104-ตัวอย่าง">10.4 ตัวอย่าง<a class="anchor" href="#104-ตัวอย่าง" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code class="language-bat">:: ไฟล์เดียว → D:\in\inv001.json
+itext-utils pdf2data --template &quot;D:\templates\invoice-template.pdf&quot; -i &quot;D:\in\inv001.pdf&quot;
+
+:: ทั้งโฟลเดอร์ ได้ทั้ง JSON และ XML พร้อมสรุปผล
+itext-utils pdf2data --template &quot;D:\templates\invoice-template.pdf&quot; -i &quot;D:\in&quot; -o &quot;D:\out&quot; --format both --summary &quot;D:\out\summary.csv&quot; -t 8
+</code></pre>
+<p><strong>ข้อควรรู้</strong></p>
+<ul>
+<li><strong>PDF สแกน (เป็นรูปภาพ)</strong>: ไม่มีข้อความให้ดึง ต้องทำ OCR ก่อน</li>
+<li><strong>ภาษาไทย</strong>: ถ้า PDF ไม่มีตาราง ToUnicode ที่ถูกต้อง ข้อความภาษาไทยที่ดึงได้อาจเพี้ยน</li>
+<li><strong>PDF ที่มีรหัสผ่าน</strong>: ใช้ <code>decrypt</code> ถอดรหัสก่อน</li>
+<li><strong>เวอร์ชันที่ใช้</strong>: pdf2Data 3.0.0 ตาม license (3.0.x) ใช้กับ itext7 7.2.6 ได้ และมีเฉพาะ build ของ .NET Framework (เหมือน pdfSweep) ถ้า error ตอนรันบน .NET 10 ให้แจ้ง</li>
+<li><strong>v1.5.0 และก่อนหน้า</strong> ใช้ pdf2Data 3.1.1 ซึ่ง license ไม่ครอบคลุม จะได้ error <code>Minor version "1" of product "pdf2Data" doesn't match to supported version "0"</code> ให้อัปเกรดเป็น v1.6.0 ขึ้นไป</li>
+</ul>
+<h3 id="105-ตรวจ-template-ด้วย---probe">10.5 ตรวจ template ด้วย <code>--probe</code><a class="anchor" href="#105-ตรวจ-template-ด้วย---probe" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p>ใช้ <code>--probe &lt;หน้า&gt;</code> ดูผลบนหน้าจอโดยไม่สร้างไฟล์ JSON/XML input ต้องเป็นไฟล์เดียว</p>
+<pre><code class="language-bat">:: ไม่ใส่ template: ดูข้อความแต่ละบรรทัดพร้อมพิกัด (ไม่ต้องใช้ license)
+itext-utils pdf2data -i &quot;D:\in\inv001.pdf&quot; --probe 1
+
+:: ใส่ template: ดูว่าแต่ละ field จับค่าอะไรได้ในหน้า 1-2
+itext-utils pdf2data --template &quot;D:\templates\invoice-template.pdf&quot; -i &quot;D:\in\inv001.pdf&quot; --probe 1-2
+</code></pre>
+<pre><code>  invoice_no [page 1] 402.5,96.3,88.1,12 pt | INV-2026-0001
+  amount_label [page 1] 50,310.2,61.4,14 pt | ชำระคืน
+      raw (what the template matches): ชำาระคืน
+  due_date : (not found) ...
+</code></pre>
+<ul>
+<li><strong>ต้องใช้ license ของ pdf2Data</strong> เมื่อใส่ <code>--template</code> (แบบไม่ใส่ template ไม่ต้องใช้)</li>
+<li><strong>อ่านทั้งไฟล์เสมอ</strong>: pdf2Data 3.x ไม่มีตัวเลือกให้อ่านเฉพาะบางหน้า และการตัดหน้าออกจะทำให้เลขหน้าที่ template ใช้อ้างอิงเปลี่ยน <code>--probe 1-2</code> จึงกรองแค่สิ่งที่แสดง ไฟล์ใหญ่ใช้เวลาเท่ากับการดึงข้อมูลปกติ</li>
+<li><strong>ภาษาไทย</strong>: pdf2Data อ่านข้อความด้วยตัวอ่านของมันเอง ค่าที่แสดงในบรรทัดแรกแก้อักษรไทยที่เพี้ยนแล้ว (เช่น สระอำ) ถ้าค่าดิบต่างกัน จะแสดงบรรทัด <code>raw</code> เพิ่ม ซึ่งเป็นข้อความที่ anchor หรือ regex ใน template ต้องจับคู่ให้ได้จริง ส่วนไฟล์ JSON/XML ที่ได้จากการรันปกติยังเป็นค่าดิบเหมือนเดิม</li>
+<li><strong>พิกัด</strong>: วัดจากมุมบนซ้ายของหน้า (ระบบเดียวกับ <code>split</code>/<code>redact --probe</code>) ใช้ตรวจตำแหน่งเท่านั้น ไม่ใช่ค่าที่คัดลอกไปใส่ใน pdf2Data Editor ได้โดยตรง</li>
+<li><strong>ตาราง</strong> แสดงไม่เกิน 200 ตัวอักษร ส่วน <strong>รูป</strong> แสดงเป็น <code>(image)</code> พร้อมกรอบ</li>
+<li>ค่าที่จับได้แสดงบนหน้าจอเท่านั้น ไม่เขียนลง log</li>
+<li><code>--probe all</code> (หรือ <code>*</code>) = ทุกหน้า</li>
+</ul>
+<p><strong>ข้อแนะนำการทำ template</strong> (จากการทดสอบกับไฟล์จดหมายจริง):</p>
+<ul>
+<li>pdf2Data ใช้ template กับ <strong>ทุกหน้า</strong> ของไฟล์ field ที่กำหนดแค่กรอบ (Boundary) จะจับข้อความจากหน้าอื่นที่อยู่ตำแหน่งเดียวกันด้วย เช่น หน้าข้อกำหนดและเงื่อนไข</li>
+<li>ให้ field อ้างอิงคำที่มีเฉพาะหน้าแรก: selector <em>Regular expression</em> (เช่น <code>^เรียน</code>) ตามด้วย <em>Relative boundary</em> (Right / Below)</li>
+<li>selector <em>Page</em> (<code>page: 1</code>) หมายถึงหน้า 1 ของ<strong>ทั้งไฟล์</strong> ถ้าไฟล์รวมจดหมายหลายฉบับ ให้ <code>split</code> แยกฉบับละไฟล์ก่อน แล้วรัน <code>pdf2data</code> กับโฟลเดอร์</li>
+<li>ไฟล์หลายพันหน้าใช้หน่วยความจำหลาย GB (ไฟล์ 8,000 หน้าเกิน 5 GB) เพราะ pdf2Data อ่านทั้งไฟล์ในครั้งเดียว การ <code>split</code> ก่อนช่วยได้มาก</li>
+<li>field ที่อาจไม่มีค่า (เช่น ที่อยู่บรรทัด 3–4) ให้ติ๊ก <em>Zero results allowed</em> ไม่อย่างนั้นจะถูกนับเป็น error</li>
+<li>ดูผลของ template ทีละหน้าได้ด้วย <code>pdf2data --template ... -i ไฟล์.pdf --probe all</code></li>
+</ul>
+<h3 id="106-คำสั่ง-extract">10.6 คำสั่ง <code>extract</code> (ไม่ต้องใช้ license pdf2Data)<a class="anchor" href="#106-คำสั่ง-extract" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p>ดึงค่าจาก<strong>ตำแหน่งที่กำหนด</strong>ในหน้า PDF ด้วยตัวอ่านของโปรแกรมเอง (ตัวเดียวกับ <code>split --probe</code> ซึ่งแก้อักษรไทยที่เพี้ยนแล้ว) แล้วเขียนเป็นตาราง JSON / CSV / Excel / TXT ไม่ต้องมี template หรือ license ของ pdf2Data เหมาะกับเอกสารที่ข้อมูลอยู่ตำแหน่งเดิมทุกฉบับ เช่น จดหมายหรือแบบฟอร์ม</p>
+<p><strong>ขั้นตอน</strong></p>
+<ol>
+<li><strong>หาตำแหน่ง</strong>: <code>--probe</code> แสดงทุกบรรทัดในรูปแบบไฟล์ field พร้อมคัดลอก
+<pre><code class="language-bat">itext-utils extract -i &quot;D:\in\letter.pdf&quot; --probe 1
+</code></pre>
+<pre><code>--- page 1 (595.3 x 841.9 pt, rotate 0) — left,top,width,height | text
+  1:40.5,86.7,90.3,14  | เรียน สมชาย ใจดี
+  1:63.1,103.7,143.1,14  | 99/9 หมู่บ้านตัวอย่าง
+</code></pre></li>
+<li><strong>เขียนไฟล์ field</strong> (UTF-8) บรรทัดละ 1 field: <code>pages:left,top,width,height | ชื่อ field | regex</code> (regex ไม่บังคับ) หรือตาราง (ดูหัวข้อตารางด้านล่าง) ตัวอย่างอยู่ที่ <code>Samples\extract\fields.txt</code>
+<pre><code class="language-text"># page:left,top,width,height | ชื่อ field | regex (ไม่บังคับ)
+1:35,89,230,10  | FullName  | ^เรียน\s+(?&lt;value&gt;.+)
+1:60,106,200,10 | Address1
+1:60,122,200,10 | Address2
+1:495,335,80,10 | AccountNo | \d{3}-?\d-?\d{5}-?\d
+</code></pre></li>
+<li><strong>ตรวจกับเอกสารจริง</strong> (ไม่เขียนไฟล์): แสดงค่าของแต่ละ field และข้อความในกรอบเมื่อไม่เท่ากับค่า
+<pre><code class="language-bat">itext-utils extract -i &quot;D:\in\letter.pdf&quot; --fields &quot;D:\cfg\fields.txt&quot; --probe 1
+</code></pre></li>
+<li><strong>รันจริง</strong>
+<pre><code class="language-bat">:: ทั้งโฟลเดอร์: 1 ไฟล์ = 1 แถว
+itext-utils extract -i &quot;D:\in&quot; -o &quot;D:\out\result.xlsx&quot; --fields &quot;D:\cfg\fields.txt&quot; -t 8
+
+:: ไฟล์ใหญ่ที่รวมหลายฉบับ: เริ่มแถวใหม่ทุกหน้าที่ FullName มีค่า, เขียน CSV + Excel + JSON
+itext-utils extract -i &quot;D:\in\all-letters.pdf&quot; -o &quot;D:\out\result&quot; --format csv,xlsx,json --fields &quot;D:\cfg\fields.txt&quot; --record-by FullName
+</code></pre></li>
+</ol>
+<p><strong>กติกาของไฟล์ field</strong></p>
+<ul>
+<li><code>pages</code> = หน้าภายในรายการ: 1 = หน้าแรกของไฟล์ หรือหน้าแรกของรายการเมื่อใช้ <code>--record-by</code> หน้าที่อยู่นอกรายการจะถูกข้าม (ไม่มีค่า) เขียนได้หลายแบบ:
+<ul>
+<li><code>2</code> = หน้า 2, <code>last</code> = หน้าสุดท้าย, <code>last-1</code> = หน้ารองสุดท้าย (ใช้เมื่อแต่ละฉบับมีจำนวนหน้าไม่เท่ากัน เช่น ยอดรวมอยู่หน้าท้าย)</li>
+<li><code>1-3</code>, <code>2-last</code>, <code>3-</code> (= 3 ถึงหน้าสุดท้าย), <code>*</code> (ทุกหน้า) = หาจากหลายหน้าตามลำดับ แล้วใช้<strong>ค่าแรกที่เจอ</strong></li>
+</ul></li>
+<li><strong>ตำแหน่งสำรอง</strong>: ถ้าเขียนชื่อ field เดิมหลายบรรทัด โปรแกรมจะลองตามลำดับบรรทัดและใช้ค่าแรกที่เจอ ผลลัพธ์ยังเป็นคอลัมน์เดียว เหมาะกับเอกสารหลายแบบที่ข้อมูลอยู่คนละที่ เช่น เลขบัญชีอยู่หน้า 1 ในแบบหนึ่ง และอยู่หน้า 2 ในอีกแบบ
+<pre><code class="language-text">1:495,335,80,10     | AccountNo | \d{3}-?\d-?\d{5}-?\d
+2:480,120,90,10     | AccountNo | \d{3}-?\d-?\d{5}-?\d
+1-3:400,50,150,12   | ReceiptNo | R\d{8}
+last:300,700,200,14 | Total     | [\d,]+\.\d{2}
+</code></pre></li>
+<li>กรอบวัดจากมุมบนซ้ายของหน้า หน่วยตาม <code>--units</code> (ค่าเริ่มต้น pt) อ่านข้อความที่<strong>เส้นฐาน (baseline)</strong> อยู่ในกรอบ ให้ใช้ค่า top มากกว่าค่าใน <code>--probe</code> เล็กน้อย (ประมาณ 2–3 pt) และสูงพอครอบเส้นฐาน เพื่อไม่ให้ติดบรรทัดข้างเคียง</li>
+<li>ช่องว่างหลายตัวในกรอบถูกยุบเหลือ 1 ตัว แล้วจึงใช้ regex: ได้ค่าที่ match ตัวแรก หรือเฉพาะ group ชื่อ <code>value</code> ถ้าไม่ match ค่าจะว่าง และใน regex ใส่ <code>|</code> ได้</li>
+<li>ห้ามใช้ชื่อ <code>file</code>, <code>record</code>, <code>start_page</code>, <code>end_page</code> และชื่อ field กับชื่อตารางห้ามซ้ำกัน ถ้าไฟล์ผิดรูปแบบ โปรแกรมจะแจ้งเลขบรรทัดและจบด้วย exit code 2</li>
+<li>field ที่ใช้กับ <code>--record-by</code> ต้องมีบรรทัดเดียวและเป็นหน้า <code>1</code> (เช่น <code>FullName</code> ที่มี regex <code>^เรียน</code> จะมีค่าเฉพาะหน้าแรกของจดหมาย)</li>
+</ul>
+<p><strong>ตาราง</strong>: บรรทัดที่ขึ้นต้นด้วย <code>table</code> กำหนดตาราง 1 กรอบ</p>
+<pre><code class="language-text"># table ชื่อ | pages:กรอบ | คอลัมน์=x, คอลัมน์=x, ... | คอลัมน์หลัก [wrap] | regex ของคอลัมน์หลัก
+table Installments | 1:46,540,260,200  | Month=46, Payment=75, Interest=135, Principal=195, Balance=240 | Month | ^\d+$
+table Installments | 1:306,540,264,200 | Month=306, Payment=340, Interest=400, Principal=462, Balance=508 | Month | ^\d+$
+table Transactions | 2-last:30,120,535,650 | Date=30, Detail=90, Amount=420, Balance=490 | Date wrap | ^\d{2}/\d{2}/\d{4}$
+</code></pre>
+<ol>
+<li><strong>หาค่า x ของคอลัมน์</strong>: <code>--probe-region</code> แสดงทุกคำในกรอบพร้อมตำแหน่ง x ทีละบรรทัด (ตัวอย่างข้อมูลสมมติ)
+<pre><code class="language-bat">itext-utils extract -i &quot;D:\in\letter.pdf&quot; --probe 1 --probe-region 40,505,535,225
+</code></pre>
+<pre><code>--- page 1 — top | x:word (pt, x from the left of the page)
+    534.7 | 53.7:ที่  73.7:ชำระต่อเดือน  141.5:ดอกเบี้ย  202.9:เงินต้น  262.3:คงค้าง  321.6:ที่ ...
+    549.8 | 54.1:1  85.3:9,999.99  147.1:999.99  201.5:9,000.00  248.3:99,000.00  319.5:13 ...
+</code></pre></li>
+<li><strong>ตั้ง x ของแต่ละคอลัมน์</strong> = ขอบซ้ายของคอลัมน์ (วัดจากขอบซ้ายของหน้า) คอลัมน์จะสิ้นสุดที่ x ของคอลัมน์ถัดไป และคอลัมน์สุดท้ายสิ้นสุดที่ขอบขวาของกรอบ ตัวอักษรแต่ละตัวจะเข้าคอลัมน์ตาม<strong>จุดกึ่งกลาง</strong> ถ้าตัวเลขชิดขวาและยาวไม่เท่ากัน ให้ใช้ x ที่อยู่ระหว่างคอลัมน์ข้างเคียง</li>
+<li><strong>กำหนดแถว</strong>: บรรทัดที่คอลัมน์หลัก (ค่าเริ่มต้น = คอลัมน์แรก) ตรงกับ regex จะเริ่มแถวใหม่ บรรทัดที่คอลัมน์หลักมีข้อความแต่ไม่ตรง เช่น หัวตารางหรือยอดรวม จะถูกข้าม ส่วนบรรทัดที่คอลัมน์หลักว่าง ถ้าใส่ <code>wrap</code> หลังชื่อคอลัมน์หลักจะต่อท้ายแถวบน (สำหรับข้อความยาวหลายบรรทัด) ถ้าไม่ใส่จะถูกข้าม (หมายเหตุใต้ตาราง เช่น "(มีต่อ)" จึงไม่ปนกับข้อมูล)</li>
+<li><strong>ตารางหลายกรอบ</strong>: ใช้ชื่อตารางเดิมได้หลายบรรทัด (คอลัมน์ต้องชื่อและลำดับเดียวกัน แต่ค่า x ต่างกันได้) เช่น ตารางที่แบ่งซ้าย/ขวา หรือหน้าแรกกับหน้าถัดไปที่ตำแหน่งต่างกัน แถวจะเรียงตามหน้า ตามด้วยลำดับบรรทัดในไฟล์ field แล้วจากบนลงล่าง ส่วนตารางที่ต่อหลายหน้าใช้หน้าแบบช่วง เช่น <code>2-last</code></li>
+<li>ชื่อตารางยาว 1–31 ตัวอักษร ห้ามมี <code>[ ] : * ? / \</code> และห้ามใช้ชื่อ <code>Records</code> ส่วนชื่อคอลัมน์ห้ามใช้ <code>file</code>, <code>record</code>, <code>page</code>, <code>row</code></li>
+</ol>
+<p><strong>ผลลัพธ์</strong>: ตารางหลักมีคอลัมน์ <code>file</code>, <code>record</code>, <code>start_page</code>, <code>end_page</code> ตามด้วย field ตามลำดับที่ชื่อปรากฏครั้งแรก ส่วนแต่ละตารางเป็น<strong>ตารางลูก</strong> ที่มีคอลัมน์ <code>file</code>, <code>record</code>, <code>page</code>, <code>row</code> ตามด้วยคอลัมน์ของตาราง (เชื่อมกับตารางหลักด้วย <code>file</code> + <code>record</code>)</p>
+<ul>
+<li>Excel: sheet <code>Records</code> และ sheet แยกตามชื่อตาราง</li>
+<li>CSV / TXT: ตารางละ 1 ไฟล์ เช่น <code>result.csv</code> คู่กับ <code>result.Installments.csv</code></li>
+<li>JSON: ตารางเป็น array ในแต่ละรายการ เช่น <code>"Installments": [ { "page": 1, "row": 1, "Month": "1", ... } ]</code></li>
+<li><code>-o</code> ลงท้าย <code>.xlsx</code> / <code>.csv</code> / <code>.json</code> / <code>.txt</code> = รูปแบบนั้น หรือระบุ <code>--format csv,xlsx</code> เพื่อเขียนหลายรูปแบบ (ชื่อเดียวกัน)</li>
+<li>CSV และ TXT (คั่นด้วย tab) เป็น UTF-8 มี BOM จึงเปิดภาษาไทยใน Excel ได้ ค่าที่ขึ้นต้นด้วย <code>=</code> <code>+</code> <code>@</code> หรือ <code>-</code> (ที่ไม่ใช่ตัวเลข) จะถูกเติม <code>'</code> ข้างหน้า เพื่อไม่ให้ Excel รันเป็นสูตร</li>
+<li>Excel เก็บทุกค่าเป็นข้อความ เลขบัญชีที่ขึ้นต้นด้วย 0 จึงไม่หาย ส่วน JSON เป็น array ของ object และค่าว่างเป็น <code>null</code></li>
+<li>หน้าจอและ log แสดงเฉพาะจำนวนแถวที่เจอค่าของแต่ละ field และจำนวนแถวของแต่ละตาราง ไม่แสดงตัวค่า ถ้ากด Ctrl+C โปรแกรมจะไม่เขียนไฟล์ผลลัพธ์ (exit 4)</li>
+</ul>
+<p><strong>เทียบกับ <code>pdf2data</code></strong> (ทดสอบกับจดหมายจริง 1,388 ฉบับ / 8,000 หน้า)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>extract</code></th>
+<th><code>pdf2data</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>License</td>
+<td>ใช้เฉพาะ license ของ iText core</td>
+<td>ต้องมี license pdf2Data 3.0</td>
+</tr>
+<tr>
+<td>ความถูกต้อง</td>
+<td>ค่าตรงกับ pdf2Data ทุก field และภาษาไทยถูกต้อง</td>
+<td>3 ค่ามีสระอำเพี้ยน (<code>ำา</code>)</td>
+</tr>
+<tr>
+<td>1,388 ไฟล์ (แยกฉบับแล้ว)</td>
+<td>27 วินาที</td>
+<td>320 วินาที</td>
+</tr>
+<tr>
+<td>ไฟล์เดียว 8,000 หน้า</td>
+<td>22 วินาที ใช้หน่วยความจำ 670 MB (<code>--record-by</code>)</td>
+<td>รันเกิน 14 นาทียังไม่เสร็จ ใช้หน่วยความจำเกิน 5 GB</td>
+</tr>
+<tr>
+<td>ตาราง (ตารางผ่อนชำระแบ่งซ้าย/ขวา)</td>
+<td>32,270 แถว เดือนเรียง 1..N ครบทุกฉบับ ใช้เวลารวม field 31 วินาที (1,388 ไฟล์) หรือ 38 วินาที 1.1 GB (ไฟล์ 8,000 หน้า + <code>--record-by</code>) ได้ผลเท่ากัน</td>
+<td>ต้องตั้ง table ใน Editor</td>
+</tr>
+<tr>
+<td>ตำแหน่งข้อมูล</td>
+<td>กรอบตายตัว + หลายหน้า / หน้าสุดท้าย / ตำแหน่งสำรอง (ไม่มี anchor)</td>
+<td>anchor / relative boundary</td>
+</tr>
+</tbody>
+</table></div>
+<p>ข้อจำกัดของ <code>extract</code>: ใช้ได้เมื่อข้อมูลอยู่ตำแหน่งเดิม หรือมีไม่กี่แบบ (ใช้ตำแหน่งสำรอง) ถ้าตำแหน่งเลื่อนอิสระ ต้องขยายกรอบแล้วใช้ regex ช่วยเลือกค่า หรือใช้ <code>pdf2data</code> แทน และต้องกำหนด x ของคอลัมน์ตารางเอง (โปรแกรมไม่หาเส้นตารางให้อัตโนมัติ)</p>
+<hr />
+<h2 id="11-คำสั่ง-redact">11. คำสั่ง <code>redact</code><a class="anchor" href="#11-คำสั่ง-redact" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<p>เซ็นเซอร์ข้อมูลใน PDF ด้วย iText pdfSweep โดยลบข้อความ รูปภาพ และเส้นในบริเวณนั้นออกจากเนื้อหา PDF <strong>จริง</strong> ไม่ใช่แค่วาดกล่องดำทับ ข้อมูลที่ถูกปิดจึง copy หรือค้นหาไม่ได้อีก</p>
+<p>ระบุสิ่งที่ต้องปิดได้ 2 วิธี และใช้ร่วมกันได้:</p>
+<ol>
+<li><strong>ระบุพื้นที่</strong>: เหมาะกับเอกสารที่รูปแบบตายตัว เช่น แบบฟอร์ม</li>
+<li><strong>regex / preset</strong>: หาข้อความตามรูปแบบ เช่น เลขบัตรประชาชน หรือเบอร์โทร ไม่ว่าจะอยู่ตรงไหนของหน้า</li>
+</ol>
+<h3 id="111-options">11.1 Options<a class="anchor" href="#111-options" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>ย่อ</th>
+<th>ค่าเริ่มต้น</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--input-file</code></td>
+<td><code>-i</code></td>
+<td>– (จำเป็น)</td>
+<td>ไฟล์ PDF หรือโฟลเดอร์ที่มีไฟล์ PDF</td>
+</tr>
+<tr>
+<td><code>--output-path</code></td>
+<td><code>-o</code></td>
+<td><code>&lt;ชื่อเดิม&gt;_redacted.pdf</code></td>
+<td>ไฟล์หรือโฟลเดอร์ปลายทาง (ถ้า input เป็นโฟลเดอร์ต้องระบุ) ต้องไม่ใช่ไฟล์ต้นฉบับ</td>
+</tr>
+<tr>
+<td><code>--area</code></td>
+<td><code>-a</code></td>
+<td>–</td>
+<td>พื้นที่แบบพิมพ์ในคำสั่ง: <code>หน้า:ซ้าย,บน,กว้าง,สูง</code> คั่นหลายกล่องด้วย <code>;</code></td>
+</tr>
+<tr>
+<td><code>--area-file</code></td>
+<td></td>
+<td>–</td>
+<td>ไฟล์ CSV พื้นที่ ดู 11.2</td>
+</tr>
+<tr>
+<td><code>--units</code></td>
+<td><code>-u</code></td>
+<td><code>pt</code></td>
+<td>หน่วยของพื้นที่: <code>pt</code>, <code>mm</code>, <code>cm</code>, <code>in</code></td>
+</tr>
+<tr>
+<td><code>--regex</code></td>
+<td><code>-r</code></td>
+<td>–</td>
+<td>regex 1 รูปแบบ (.NET syntax)</td>
+</tr>
+<tr>
+<td><code>--regex-file</code></td>
+<td></td>
+<td>–</td>
+<td>ไฟล์ regex (1 บรรทัด = 1 รูปแบบ, <code>#</code> = comment)</td>
+</tr>
+<tr>
+<td><code>--preset</code></td>
+<td><code>-p</code></td>
+<td>–</td>
+<td>รูปแบบสำเร็จรูป คั่นด้วย <code>,</code> ดู 11.3</td>
+</tr>
+<tr>
+<td><code>--ignore-case</code></td>
+<td></td>
+<td>ปิด</td>
+<td>regex ไม่สนตัวพิมพ์เล็กใหญ่</td>
+</tr>
+<tr>
+<td><code>--color</code></td>
+<td><code>-c</code></td>
+<td><code>black</code></td>
+<td>สีกล่องปิด: <code>black</code>, <code>white</code>, <code>none</code> (ลบข้อมูลแต่ไม่ระบายสี), <code>#RRGGBB</code></td>
+</tr>
+<tr>
+<td><code>--preview</code></td>
+<td></td>
+<td>ปิด</td>
+<td><strong>ไม่ลบข้อมูล</strong> แค่วาดกรอบให้เห็นตำแหน่ง: แดง = พื้นที่, น้ำเงิน = ข้อความที่ตรง regex ไฟล์ที่ได้จะชื่อ <code>&lt;ชื่อเดิม&gt;_preview.pdf</code></td>
+</tr>
+<tr>
+<td><code>--list</code></td>
+<td><code>-l</code></td>
+<td>ปิด</td>
+<td><strong>ไม่สร้างไฟล์</strong> แสดงข้อความที่จะถูกปิดบนหน้าจอ ดู <a href="#115-ดูข้อความที่จะถูกปิด---list---report">11.5</a></td>
+</tr>
+<tr>
+<td><code>--preview-pages</code></td>
+<td></td>
+<td><code>1</code></td>
+<td>หน้าที่ตรวจเมื่อใช้ <code>--list</code> หรือ <code>--preview</code> เช่น <code>1-3,5</code> หรือ <code>all</code> (ตอนลบจริงจะทำทุกหน้าเสมอ)</td>
+</tr>
+<tr>
+<td><code>--report</code></td>
+<td></td>
+<td>–</td>
+<td>เขียนรายการจุดที่ถูกปิดพร้อมข้อความลงไฟล์ CSV ใช้คู่กับ <code>--list</code> หรือใช้ตอนลบจริงเพื่อเก็บเป็น audit</td>
+</tr>
+<tr>
+<td><code>--probe</code></td>
+<td></td>
+<td>–</td>
+<td><strong>ไม่สร้างไฟล์</strong> แสดงบรรทัดข้อความพร้อมพิกัด <code>left,top,width,height</code> ของหน้าที่ระบุ (เช่น <code>1-3</code>) เพื่อใช้ทำ <code>--area</code> ถ้าใส่ <code>--regex</code>, <code>--regex-file</code> หรือ <code>--preset</code> ด้วย จะแสดงข้อความที่ match พร้อมค่า <code>--area</code> ที่ใช้ได้ทันที ไม่ต้องใช้ license และ input ต้องเป็นไฟล์เดียว ดู <a href="#113-regex-และ-preset">11.3</a></td>
+</tr>
+<tr>
+<td><code>--threads</code></td>
+<td><code>-t</code></td>
+<td>จำนวน CPU</td>
+<td>จำนวนไฟล์ที่ทำพร้อมกัน เมื่อ input เป็นโฟลเดอร์</td>
+</tr>
+</tbody>
+</table></div>
+<p>ต้องระบุ <code>--area</code>, <code>--area-file</code>, <code>--regex</code>, <code>--regex-file</code> หรือ <code>--preset</code> อย่างน้อย 1 อย่าง</p>
+<h3 id="112-การระบุพื้นที่">11.2 การระบุพื้นที่<a class="anchor" href="#112-การระบุพื้นที่" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p><strong>พิกัดวัดจากมุมบนซ้ายของหน้า</strong> เหมือนเวลาวัดด้วยไม้บรรทัด โปรแกรมแปลงเป็นพิกัดของ PDF ให้เอง โดยอ้างอิงส่วนของหน้าที่แสดงจริง (crop box)</p>
+<pre><code>(0,0) ┌───────────────────────── หน้า ──┐
+      │   ← ซ้าย →┌──────────┐              │
+      │   ↑ บน     │  กว้าง    │ สูง          │
+      │            └──────────┘              │
+      └────────────────────────────────────┘
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>หน่วย</th>
+<th>ขนาด A4 (กว้าง × สูง)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pt (1 นิ้ว = 72 pt)</td>
+<td>595 × 842</td>
+</tr>
+<tr>
+<td>mm</td>
+<td>210 × 297</td>
+</tr>
+</tbody>
+</table></div>
+<p>ระบุหน้าได้ดังนี้: <code>1</code>, <code>1-3,5</code>, <code>8-</code> (หน้า 8 ถึงหน้าสุดท้าย) และ <code>all</code> หรือ <code>*</code> (ทุกหน้า)</p>
+<p>แบบพิมพ์ในคำสั่ง:</p>
+<pre><code class="language-bat">itext-utils redact -i &quot;D:\in\form.pdf&quot; --area &quot;1:40,90,250,60;all:400,20,160,30&quot;
+itext-utils redact -i &quot;D:\in\form.pdf&quot; --area &quot;all:15,30,90,20&quot; --units mm
+</code></pre>
+<p>แบบไฟล์ CSV (ตัวอย่างใน <code>Samples\redact\areas.csv</code>):</p>
+<pre><code class="language-csv">pages,left,top,width,height,color
+1,40,90,250,60,black
+all,400,20,160,30,white
+2-,40,700,300,40,
+</code></pre>
+<ul>
+<li>ช่อง <code>color</code> จะใส่หรือไม่ก็ได้ ถ้าว่างจะใช้ค่าจาก <code>--color</code></li>
+<li>header จะมีหรือไม่ก็ได้</li>
+<li>บรรทัดที่ขึ้นต้นด้วย <code>#</code> เป็น comment</li>
+</ul>
+<p><strong>วิธีหาพิกัด</strong></p>
+<ol>
+<li>รัน <code>itext-utils redact -i &quot;D:\in\doc.pdf&quot; --probe 1</code> โปรแกรมจะแสดงทุกบรรทัดของหน้า 1 พร้อม <code>left,top,width,height</code> (หน่วยตาม <code>--units</code>) ใช้เป็นค่า <code>--area</code> ได้เลย</li>
+<li>หรือเปิด PDF ใน Adobe Acrobat แล้วใช้เครื่องมือวัด (Measure) หรือดูพิกัดเมาส์ ตั้งหน่วยให้ตรงกับ <code>--units</code></li>
+<li>รันด้วย <code>--preview</code> แล้วเปิดไฟล์ <code>_preview.pdf</code> ดูว่ากรอบแดงอยู่ตรงตำแหน่งที่ต้องการ</li>
+<li>ปรับค่าจนตรง แล้วรันจริงโดยไม่ใส่ <code>--preview</code></li>
+</ol>
+<h3 id="113-regex-และ-preset">11.3 Regex และ preset<a class="anchor" href="#113-regex-และ-preset" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>preset</th>
+<th>ใช้ปิด</th>
+<th>ตัวอย่างที่ตรง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>thai-id</code></td>
+<td>เลขประจำตัวประชาชน 13 หลัก</td>
+<td><code>1234567890123</code>, <code>1-2345-67890-12-3</code></td>
+</tr>
+<tr>
+<td><code>phone</code></td>
+<td>เบอร์โทรศัพท์ไทย</td>
+<td><code>02-123-4567</code>, <code>081-234-5678</code>, <code>+66 81 234 5678</code></td>
+</tr>
+<tr>
+<td><code>email</code></td>
+<td>อีเมล</td>
+<td><code>name@example.com</code></td>
+</tr>
+<tr>
+<td><code>bank-account</code></td>
+<td>เลขบัญชีธนาคาร 10 หลัก</td>
+<td><code>123-4-56789-0</code>, <code>1234567890</code></td>
+</tr>
+<tr>
+<td><code>credit-card</code></td>
+<td>เลขบัตร 16 หลัก</td>
+<td><code>1234 5678 9012 3456</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-bat">itext-utils redact -i &quot;D:\in\doc.pdf&quot; --preset thai-id,phone,email
+itext-utils redact -i &quot;D:\in\doc.pdf&quot; --regex &quot;CN-\d{4}-\d{6}&quot;
+itext-utils redact -i &quot;D:\in\doc.pdf&quot; --regex-file Samples\redact\regex.txt --ignore-case
+</code></pre>
+<p>ตรวจคำไทยก่อนลบจริงด้วย <code>--probe</code> (ไม่สร้างไฟล์):</p>
+<pre><code class="language-bat">itext-utils redact -i &quot;D:\in\doc.pdf&quot; --probe 2 --regex &quot;ชำระคืน&quot;
+</code></pre>
+<pre><code>  match [--regex] &quot;ชำระคืน&quot; --area 2:141.7,167.7,31.3,14 (pt)
+  match [--regex] &quot;ชำระคืน&quot; --area 2:199.8,167.7,31.3,14 (pt)
+</code></pre>
+<p>ไฟล์ตัวอย่างนี้เก็บสระอำเป็น <code>ำ</code> + <code>า</code> ซึ่ง v1.4.1 หาคำ <code>ชำระคืน</code> ไม่เจอเลย (0 จุด) ส่วนเวอร์ชันนี้เจอครบทั้ง 4 จุดในหน้า</p>
+<p><strong>ข้อควรรู้เรื่อง regex</strong></p>
+<ul>
+<li><strong>ข้อความที่ถูกค้นหา</strong>: โปรแกรมค้นหาในข้อความที่ดึงจาก PDF ทีละหน้า ข้อความที่อยู่ข้ามบรรทัดหรือข้ามหน้าอาจไม่ตรงรูปแบบ</li>
+<li><strong>PDF สแกน (เป็นรูปภาพ)</strong>: ไม่มีข้อความให้ค้นหา regex จึงหาไม่เจอ ต้องใช้วิธีระบุพื้นที่ หรือทำ OCR ก่อน</li>
+<li><strong>ภาษาไทย</strong>: ตั้งแต่ v1.5.0 โปรแกรมแก้อักษรไทยที่เพี้ยนก่อนค้นหา (วิธีเดียวกับ <code>split --split-by text</code>) เช่น สระอำที่ถูกเก็บเป็น <code>ํ</code> + <code>า</code> หรือ <code>ำ</code> + <code>า</code>, วรรณยุกต์รหัสพิเศษ (PUA) ของฟอนต์ไทยรุ่นเก่า และช่องว่างที่แทรกก่อนสระหรือวรรณยุกต์ จึงพิมพ์คำไทยปกติใน <code>--regex</code> ได้เลย และกล่องปิดยังอยู่ตรงตัวอักษรจริง ข้อความใน <code>--list</code> และ <code>--report</code> ก็แสดงแบบแก้แล้ว ถ้าฟอนต์ไม่มีตาราง ToUnicode เลย ข้อความจะยังอ่านไม่ได้และต้องใช้วิธีระบุพื้นที่แทน</li>
+<li><strong>ทดสอบ regex ก่อนด้วย <code>--probe</code></strong>: แสดงข้อความที่ match ในหน้าที่เลือก พร้อมค่า <code>--area</code> โดยไม่สร้างไฟล์</li>
+<li><strong>ไฟล์ที่ลบไม่ได้</strong>: pdfSweep 3.0.2 ลบข้อมูลในไฟล์ที่มีรูปบางชนิดซ้อนใต้ข้อความไม่ได้ โปรแกรมจะรายงานว่าไฟล์นั้นล้มเหลว (<code>Cannot parse content stream</code>) และทำไฟล์อื่นต่อ</li>
+<li><strong>การใส่ regex ใน <code>.bat</code></strong>: <code>%</code> ต้องเขียนเป็น <code>%%</code> และถ้า regex มี <code>|</code>, <code>&amp;</code>, <code>&lt;</code> หรือ <code>&gt;</code> ควรเก็บไว้ใน <code>--regex-file</code> แทน</li>
+</ul>
+<h3 id="114-ตัวอย่างงานจริง">11.4 ตัวอย่างงานจริง<a class="anchor" href="#114-ตัวอย่างงานจริง" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code class="language-bat">:: 1) ตรวจว่าจะปิดข้อความอะไรบ้าง (ไม่สร้างไฟล์)
+itext-utils redact -i &quot;D:\in\statement.pdf&quot; --area-file &quot;D:\cfg\areas.csv&quot; --preset thai-id,phone --list
+
+::    หรือดูตำแหน่งบนหน้าเอกสาร
+itext-utils redact -i &quot;D:\in\statement.pdf&quot; --area-file &quot;D:\cfg\areas.csv&quot; --preset thai-id,phone --preview
+
+:: 2) ปิดจริง
+itext-utils redact -i &quot;D:\in\statement.pdf&quot; -o &quot;D:\out\statement.pdf&quot; --area-file &quot;D:\cfg\areas.csv&quot; --preset thai-id,phone
+
+:: 3) ทั้งโฟลเดอร์ 8 ไฟล์พร้อมกัน ปิดด้วยสีขาว
+itext-utils redact -i &quot;D:\in&quot; -o &quot;D:\out&quot; --preset thai-id,bank-account --color white -t 8
+</code></pre>
+<p>ผลลัพธ์แสดงจำนวนกล่องที่ปิดของแต่ละไฟล์ ถ้ามีไฟล์ที่ไม่ถูกปิดเลย โปรแกรมจะเตือน ซึ่งมักเกิดจากพิกัดหรือ regex ไม่ตรง หรือ PDF เป็นภาพสแกน</p>
+<p><strong>ข้อมูลที่อาจยังเหลือหลังเซ็นเซอร์</strong> ซึ่งยังไม่ได้จัดการในรุ่นนี้:</p>
+<ul>
+<li>metadata ของเอกสาร (Title, Author)</li>
+<li>bookmark</li>
+<li>annotation หรือ comment</li>
+<li>ค่าใน form field</li>
+<li>ไฟล์แนบ</li>
+</ul>
+<p>ถ้าเอกสารมีข้อมูลลับอยู่ในส่วนเหล่านี้ แจ้งได้ครับ จะเพิ่มในรุ่นถัดไป</p>
+<h3 id="115-ดูข้อความที่จะถูกปิด---list---report">11.5 ดูข้อความที่จะถูกปิด (<code>--list</code>, <code>--report</code>)<a class="anchor" href="#115-ดูข้อความที่จะถูกปิด---list---report" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<blockquote>
+<p><strong>ตรวจเฉพาะหน้าแรกเป็นค่าเริ่มต้น:</strong> <code>--list</code> และ <code>--preview</code> ตรวจแค่หน้า 1 ให้ได้ผลเร็ว ถ้าต้องการตรวจหน้าอื่น ให้ใช้ <code>--preview-pages</code> เช่น <code>--preview-pages 2-4</code> หรือ <code>--preview-pages all</code> ส่วนตอนลบจริง (ไม่ใส่ <code>--list</code> / <code>--preview</code>) จะทำ<strong>ทุกหน้า</strong>เสมอ</p>
+<pre><code class="language-bat">itext-utils redact -i &quot;D:\in\doc.pdf&quot; --preset thai-id --list                         :: หน้า 1
+itext-utils redact -i &quot;D:\in\doc.pdf&quot; --preset thai-id --list --preview-pages 3,7-9   :: หน้า 3, 7, 8, 9
+itext-utils redact -i &quot;D:\in\doc.pdf&quot; --preset thai-id --list --preview-pages all     :: ทุกหน้า
+</code></pre>
+</blockquote>
+<p><code>--list</code> ใช้ดูว่าพื้นที่หรือ regex ที่ตั้งไว้จะปิดข้อความอะไรบ้าง โดยไม่ต้องเปิด PDF โปรแกรมหาจุดที่จะถูกปิดเหมือนตอนลบจริง แล้วแสดงข้อความในแต่ละจุด แต่<strong>ไม่แก้ไขหรือสร้างไฟล์ PDF ใดเลย</strong></p>
+<pre><code class="language-bat">itext-utils redact -i &quot;D:\in\statement.pdf&quot; --area &quot;1:40,90,250,60&quot; --preset thai-id,phone --list
+</code></pre>
+<pre><code>========== ข้อความที่จะถูกปิด ==========
+-- D:\in\statement.pdf (4 จุด)
+   หน้า 1    พื้นที่ [--area '1:40,90,250,60'] @ 40,90 250x60 pt          &quot;นายสมชาย ใจดี ⏎ 99/1 ถ.สุขุมวิท กรุงเทพฯ&quot;
+   หน้า 1    regex [thai-id]              @ 312.5,140.2 96.3x11 pt        &quot;1-2345-67890-12-3&quot;
+   หน้า 1    regex [phone]                @ 312.5,156.8 70.1x11 pt        &quot;081-234-5678&quot;
+   หน้า 3    regex [thai-id]              @ 58,402.4 80.6x11 pt           &quot;1234567890123&quot;
+</code></pre>
+<ul>
+<li><strong>แต่ละบรรทัดบอก</strong>: หน้า, ชนิด (พื้นที่หรือ regex พร้อมชื่อกฎ), ตำแหน่ง (มุมบนซ้ายในหน่วยของ <code>--units</code>) และข้อความในจุดนั้น</li>
+<li><strong><code>⏎</code></strong> แทนการขึ้นบรรทัดใหม่ภายในพื้นที่</li>
+<li><strong><code>(ไม่มีข้อความ ...)</code></strong> หมายถึงจุดนั้นไม่มีตัวอักษร อาจเป็นรูปภาพ เส้น หรือพื้นที่ว่าง หรือพิกัดยังไม่ตรง</li>
+<li><strong>ตำแหน่งของจุดที่ regex พบ</strong>: เอาไปใส่ใน <code>--area</code> ได้ ถ้าต้องการปิดตำแหน่งเดิมในเอกสารชุดอื่นที่รูปแบบเหมือนกัน</li>
+<li><strong>จำนวนที่แสดง</strong>: หน้าจอแสดงไม่เกิน 500 จุด ถ้ามากกว่านั้น ให้ใช้ <code>--report</code></li>
+</ul>
+<p><code>--report &lt;ไฟล์.csv&gt;</code> เขียนรายการทั้งหมดลงไฟล์ CSV (UTF-8 BOM เปิดด้วย Excel ได้):</p>
+<pre><code class="language-csv">File,Page,Type,Rule,Left,Top,Width,Height,Unit,Text
+&quot;D:\in\statement.pdf&quot;,1,area,&quot;--area '1:40,90,250,60'&quot;,40,90,250,60,pt,&quot;นายสมชาย ใจดี / 99/1 ถ.สุขุมวิท กรุงเทพฯ&quot;
+&quot;D:\in\statement.pdf&quot;,1,regex,&quot;thai-id&quot;,312.5,140.2,96.3,11,pt,&quot;1-2345-67890-12-3&quot;
+</code></pre>
+<pre><code class="language-bat">:: ตรวจทั้งโฟลเดอร์ แล้วเปิดดูใน Excel
+itext-utils redact -i &quot;D:\in&quot; --preset thai-id,phone,email --list --report &quot;D:\check\redact-check.csv&quot;
+
+:: ลบจริง พร้อมเก็บรายงานไว้เป็น audit
+itext-utils redact -i &quot;D:\in&quot; -o &quot;D:\out&quot; --preset thai-id,phone,email --report &quot;D:\audit\redact-2026-09-30.csv&quot;
+</code></pre>
+<blockquote>
+<p><strong>ข้อควรระวัง:</strong> หน้าจอและไฟล์ report แสดงข้อความที่ถูกปิดตามจริง ซึ่งเป็นข้อมูลลับ ควรเก็บไฟล์ report ในที่ปลอดภัย หรือลบเมื่อตรวจเสร็จ โปรแกรม<strong>ไม่เขียน</strong>ข้อความเหล่านี้ลงไฟล์ log บันทึกเฉพาะจำนวนจุด</p>
+</blockquote>
+<p><strong>ข้อความที่แสดงเทียบกับสิ่งที่ถูกลบจริง</strong></p>
+<ul>
+<li><strong>ข้อความที่แสดง</strong>: คือตัวอักษรที่จุดกึ่งกลางอยู่ในกรอบ</li>
+<li><strong>สิ่งที่ pdfSweep ลบ</strong>: ตัวอักษรที่ทับกรอบ รวมทั้งรูปภาพและเส้น</li>
+<li>ผลจึงอาจต่างกันเล็กน้อยตรงขอบกรอบ ถ้าต้องการให้แน่ใจ ให้ใช้ <code>--preview</code> ดูตำแหน่งบนหน้าเอกสารควบคู่กันไป</li>
+</ul>
+<hr />
+<h2 id="12-คำสั่ง-watermark">12. คำสั่ง <code>watermark</code><a class="anchor" href="#12-คำสั่ง-watermark" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<p>ใส่ลายน้ำข้อความลงใน PDF รองรับภาษาไทย เลือกฟอนต์ได้ทั้งจากฟอนต์ที่ติดตั้งในเครื่อง และจากไฟล์ฟอนต์ ใช้ได้กับไฟล์เดียวหรือทั้งโฟลเดอร์ (ทำหลายไฟล์พร้อมกัน)</p>
+<h3 id="121-options">12.1 Options<a class="anchor" href="#121-options" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>ย่อ</th>
+<th>ค่าเริ่มต้น</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--input-file</code></td>
+<td><code>-i</code></td>
+<td>– (จำเป็น)</td>
+<td>ไฟล์ PDF หรือโฟลเดอร์</td>
+</tr>
+<tr>
+<td><code>--output-path</code></td>
+<td><code>-o</code></td>
+<td><code>&lt;ชื่อเดิม&gt;_watermark.pdf</code></td>
+<td>ไฟล์หรือโฟลเดอร์ปลายทาง</td>
+</tr>
+<tr>
+<td><code>--text</code></td>
+<td><code>-x</code></td>
+<td>– (จำเป็น)</td>
+<td>ข้อความลายน้ำ ใช้ <code>\n</code> เพื่อขึ้นบรรทัดใหม่ และใส่ตัวแปรได้ (ดู 12.3)</td>
+</tr>
+<tr>
+<td><code>--font</code></td>
+<td><code>-f</code></td>
+<td>Helvetica</td>
+<td>ชื่อฟอนต์ที่ติดตั้งในเครื่อง เช่น <code>Tahoma</code>, <code>&quot;TH Sarabun New&quot;</code>, <code>&quot;Leelawadee UI&quot;</code> (ดูรายชื่อด้วยคำสั่ง <a href="#17-คำสั่ง-fonts"><code>fonts</code></a>)</td>
+</tr>
+<tr>
+<td><code>--font-file</code></td>
+<td></td>
+<td>–</td>
+<td>ไฟล์ฟอนต์ <code>.ttf</code> / <code>.otf</code> หรือ <code>.ttc,ลำดับ</code> เช่น <code>C:\Windows\Fonts\msgothic.ttc,0</code> (ถ้าใส่ทั้งสองแบบ จะใช้ไฟล์นี้)</td>
+</tr>
+<tr>
+<td><code>--font-size</code></td>
+<td><code>-s</code></td>
+<td><code>60</code></td>
+<td>ขนาดตัวอักษร (pt)</td>
+</tr>
+<tr>
+<td><code>--color</code></td>
+<td><code>-c</code></td>
+<td><code>#999999</code></td>
+<td>สี: <code>#RRGGBB</code>, <code>black</code>, <code>white</code></td>
+</tr>
+<tr>
+<td><code>--opacity</code></td>
+<td></td>
+<td><code>0.3</code></td>
+<td>ความทึบ 0–1 (<code>1</code> = ทึบ)</td>
+</tr>
+<tr>
+<td><code>--rotation</code></td>
+<td><code>-r</code></td>
+<td><code>45</code></td>
+<td>มุมหมุน (องศา ทวนเข็มนาฬิกา) ใส่ <code>0</code> เพื่อไม่หมุน</td>
+</tr>
+<tr>
+<td><code>--position</code></td>
+<td><code>-p</code></td>
+<td><code>center</code></td>
+<td>ตำแหน่ง ดู 12.2</td>
+</tr>
+<tr>
+<td><code>--margin</code></td>
+<td></td>
+<td><code>36</code></td>
+<td>ระยะจากขอบ (pt) สำหรับตำแหน่งชิดขอบ</td>
+</tr>
+<tr>
+<td><code>--tile-gap</code></td>
+<td></td>
+<td><code>80</code></td>
+<td>ระยะห่างระหว่างข้อความ เมื่อใช้ <code>tile</code></td>
+</tr>
+<tr>
+<td><code>--behind</code></td>
+<td></td>
+<td>ปิด</td>
+<td>วางลายน้ำ<strong>ใต้</strong>เนื้อหา ถ้าหน้ามีพื้นหลังทึบหรือรูปเต็มหน้า ลายน้ำอาจถูกบัง</td>
+</tr>
+<tr>
+<td><code>--pages</code></td>
+<td></td>
+<td><code>all</code></td>
+<td>หน้าที่ใส่ เช่น <code>1</code>, <code>1-3,5</code>, <code>2-</code></td>
+</tr>
+<tr>
+<td><code>--threads</code></td>
+<td><code>-t</code></td>
+<td>จำนวน CPU</td>
+<td>จำนวนไฟล์ที่ทำพร้อมกัน</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="122-ตำแหน่ง---position">12.2 ตำแหน่ง (<code>--position</code>)<a class="anchor" href="#122-ตำแหน่ง---position" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code>top-left        top-center        top-right
+middle-left       center          middle-right
+bottom-left    bottom-center     bottom-right
+</code></pre>
+<ul>
+<li><strong><code>tile</code></strong>: ใส่ข้อความซ้ำเต็มหน้าแบบสลับแถว ปรับระยะห่างด้วย <code>--tile-gap</code></li>
+<li><strong>หน้าที่ถูกหมุน</strong>: โปรแกรมหมุนลายน้ำชดเชยให้ ลายน้ำจึงตั้งตรงตามที่ผู้อ่านเห็น</li>
+</ul>
+<h3 id="123-ตัวแปรในข้อความ">12.3 ตัวแปรในข้อความ<a class="anchor" href="#123-ตัวแปรในข้อความ" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ตัวแปร</th>
+<th>แทนด้วย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{page}</code></td>
+<td>หน้าปัจจุบัน</td>
+</tr>
+<tr>
+<td><code>{pages}</code></td>
+<td>จำนวนหน้าทั้งหมด</td>
+</tr>
+<tr>
+<td><code>{date}</code></td>
+<td>วันเวลาที่ใส่ลายน้ำ (dd/MM/yyyy HH:mm)</td>
+</tr>
+<tr>
+<td><code>{file}</code></td>
+<td>ชื่อไฟล์ต้นฉบับ (ไม่มีนามสกุล)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="124-ฟอนต์และภาษาไทย">12.4 ฟอนต์และภาษาไทย<a class="anchor" href="#124-ฟอนต์และภาษาไทย" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ul>
+<li><strong>ฟอนต์เริ่มต้นไม่มีอักษรไทย</strong>: ถ้าไม่ระบุฟอนต์ โปรแกรมใช้ Helvetica ซึ่งมีเฉพาะอักษรอังกฤษ ถ้าข้อความมีภาษาไทย <strong>ต้องระบุ <code>--font</code> หรือ <code>--font-file</code></strong></li>
+<li><strong>รายชื่อฟอนต์ในเครื่อง</strong>: เก็บไว้ใน <code>font-cache.json</code> ติดตั้งฟอนต์ใหม่แล้วให้รัน <code>itext-utils fonts --refresh</code> ดู <a href="#17-คำสั่ง-fonts">17</a></li>
+<li><strong>ตรวจตัวอักษรก่อนเริ่มงาน</strong>: โปรแกรมเช็กก่อนว่าฟอนต์ที่เลือกมีตัวอักษรครบทุกตัวในข้อความ ถ้าไม่ครบจะหยุดและบอกว่าตัวไหนที่ขาด</li>
+<li><strong>ฟอนต์ในเครื่องที่มีภาษาไทย</strong>: เช่น <code>Tahoma</code>, <code>Leelawadee UI</code>, <code>Cordia New</code>, <code>Angsana New</code>, <code>TH Sarabun New</code> (ถ้าติดตั้งไว้)</li>
+<li><strong>ดูรายชื่อฟอนต์</strong>: ใช้คำสั่ง <a href="#17-คำสั่ง-fonts"><code>fonts</code></a><pre><code class="language-bat">itext-utils fonts --filter sarabun
+</code></pre>
+</li>
+<li><strong>การวางสระและวรรณยุกต์</strong>: จะถูกตำแหน่งเมื่อมี pdfCalligraph (มีใน project แล้ว) และติดตั้ง license แล้ว</li>
+<li><strong>การฝังฟอนต์</strong>: ฟอนต์จะถูกฝังแบบ subset ลงใน PDF ฝังเฉพาะตัวอักษรที่ใช้ เปิดบนเครื่องอื่นจึงแสดงได้เหมือนกัน</li>
+<li><strong>ลิขสิทธิ์ฟอนต์</strong>: ฟอนต์บางตัวไม่อนุญาตให้ฝังในเอกสาร ควรตรวจสอบเงื่อนไขการใช้งานก่อน</li>
+</ul>
+<h3 id="125-ตัวอย่าง">12.5 ตัวอย่าง<a class="anchor" href="#125-ตัวอย่าง" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code class="language-bat">:: ลายน้ำภาษาไทยกลางหน้า เอียง 45°
+itext-utils watermark -i &quot;D:\in\doc.pdf&quot; --text &quot;เอกสารลับ&quot; --font Tahoma
+
+:: 2 บรรทัด ใช้ไฟล์ฟอนต์ ตัวใหญ่ จางลง
+itext-utils watermark -i &quot;D:\in\doc.pdf&quot; --text &quot;สำเนา\nห้ามเผยแพร่&quot; --font-file &quot;D:\fonts\THSarabunNew.ttf&quot; -s 80 --opacity 0.2
+
+:: เต็มหน้าแบบ tile ทั้งโฟลเดอร์
+itext-utils watermark -i &quot;D:\in&quot; -o &quot;D:\out&quot; --text &quot;CONFIDENTIAL - {date}&quot; --position tile -s 28 -r 30 -t 8
+
+:: เลขหน้ามุมขวาล่าง ไม่หมุน ทึบ
+itext-utils watermark -i &quot;D:\in\doc.pdf&quot; --text &quot;หน้า {page}/{pages}&quot; --font Tahoma -p bottom-right -r 0 -s 10 --opacity 1 -c #333333
+
+:: ใส่ใต้เนื้อหาเฉพาะหน้า 1
+itext-utils watermark -i &quot;D:\in\doc.pdf&quot; --text &quot;DRAFT&quot; --behind --pages 1 -c #FF0000 --opacity 0.15
+</code></pre>
+<blockquote>
+<p><strong>หมายเหตุ:</strong> ลายน้ำเป็นข้อความที่เพิ่มลงในหน้า ผู้ที่มีโปรแกรมแก้ไข PDF ลบออกได้ ถ้าต้องการกันไม่ให้แก้ไข ให้ใช้ <code>encrypt</code> ต่อ โดยไม่ให้สิทธิ์ <code>modify</code></p>
+</blockquote>
+<hr />
+<h2 id="13-คำสั่ง-encrypt">13. คำสั่ง <code>encrypt</code><a class="anchor" href="#13-คำสั่ง-encrypt" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<p>ใส่รหัสผ่านให้ PDF และกำหนดว่าผู้ใช้ทำอะไรกับไฟล์ได้บ้าง ใช้ได้กับไฟล์เดียวหรือทั้งโฟลเดอร์ (ทำหลายไฟล์พร้อมกัน)</p>
+<p>รหัสผ่านของ PDF มี 2 ชนิด:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>รหัส</th>
+<th>ใช้ทำอะไร</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>รหัส owner / admin</strong> (<code>--owner-password</code>)</td>
+<td>เปิดไฟล์ได้สิทธิ์เต็ม เปลี่ยนสิทธิ์ หรือถอดรหัสทิ้ง ควรเก็บไว้กับผู้ดูแลเท่านั้น</td>
+</tr>
+<tr>
+<td><strong>รหัสผู้ใช้</strong> (<code>--user-password</code>)</td>
+<td>ใช้เปิดอ่าน แล้วทำได้เฉพาะสิ่งที่อนุญาตใน <code>--permissions</code> ถ้าไม่ใส่ ทุกคนเปิดอ่านได้โดยไม่ต้องใส่รหัส แต่ยังถูกจำกัดสิทธิ์</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="131-options">13.1 Options<a class="anchor" href="#131-options" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>ย่อ</th>
+<th>ชื่ออื่น</th>
+<th>ค่าเริ่มต้น</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--input-file</code></td>
+<td><code>-i</code></td>
+<td><code>--input</code></td>
+<td>– (จำเป็น)</td>
+<td>ไฟล์ PDF หรือโฟลเดอร์</td>
+</tr>
+<tr>
+<td><code>--output-path</code></td>
+<td><code>-o</code></td>
+<td><code>--output</code></td>
+<td><code>&lt;ชื่อเดิม&gt;_encrypted.pdf</code></td>
+<td>ไฟล์หรือโฟลเดอร์ปลายทาง (ถ้า input เป็นโฟลเดอร์ต้องระบุ)</td>
+</tr>
+<tr>
+<td><code>--password</code></td>
+<td><code>-w</code></td>
+<td></td>
+<td>–</td>
+<td><strong>รหัสเดียว ใช้ทั้งเปิดอ่านและ admin</strong> (วิธีที่ง่ายที่สุด) ดูวิธีใส่รหัสใน 13.3</td>
+</tr>
+<tr>
+<td><code>--owner-password</code></td>
+<td><code>-a</code></td>
+<td><code>--admin-password</code></td>
+<td>–</td>
+<td>รหัส owner/admin แยก</td>
+</tr>
+<tr>
+<td><code>--user-password</code></td>
+<td><code>-u</code></td>
+<td><code>--open-password</code></td>
+<td>–</td>
+<td>รหัสเปิดอ่านแยก</td>
+</tr>
+<tr>
+<td><code>--no-user-password</code></td>
+<td></td>
+<td></td>
+<td>ปิด</td>
+<td>ไม่ต้องใส่รหัสตอนเปิดอ่าน ทุกคนเปิดได้ แต่ถูกจำกัดสิทธิ์ตาม <code>--permissions</code></td>
+</tr>
+<tr>
+<td><code>--permissions</code></td>
+<td><code>-p</code></td>
+<td></td>
+<td><code>none</code></td>
+<td>สิทธิ์ที่อนุญาต คั่นด้วย <code>,</code> ดู 13.2</td>
+</tr>
+<tr>
+<td><code>--algorithm</code></td>
+<td></td>
+<td></td>
+<td><code>aes256</code></td>
+<td>วิธีเข้ารหัส: <code>aes256</code> (แนะนำ), <code>aes128</code> (RC4 ถูกถอดออกแล้วเพราะไม่ปลอดภัย)</td>
+</tr>
+<tr>
+<td><code>--no-encrypt-metadata</code></td>
+<td></td>
+<td></td>
+<td>ปิด</td>
+<td>ไม่เข้ารหัส metadata เพื่อให้ระบบค้นหาเอกสารอ่าน Title/Author ได้</td>
+</tr>
+<tr>
+<td><code>--input-password</code></td>
+<td></td>
+<td></td>
+<td>–</td>
+<td>รหัส owner ของไฟล์ต้นฉบับ (ถ้าต้นฉบับเข้ารหัสอยู่แล้ว)</td>
+</tr>
+<tr>
+<td><code>--threads</code></td>
+<td><code>-t</code></td>
+<td></td>
+<td>จำนวน CPU</td>
+<td>จำนวนไฟล์ที่ทำพร้อมกัน</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>การใช้รหัสผ่าน</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ใส่</th>
+<th>รหัสเปิดอ่าน</th>
+<th>รหัส admin</th>
+<th>ผล</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--password X</code></td>
+<td>X</td>
+<td>X</td>
+<td>ใส่ X แล้วเปิดได้พร้อมสิทธิ์เต็ม (<strong>ค่าเริ่มต้นเมื่อใส่รหัสเดียว</strong>)</td>
+</tr>
+<tr>
+<td><code>--owner-password X</code> อย่างเดียว</td>
+<td>X</td>
+<td>X</td>
+<td>เหมือนข้างบน</td>
+</tr>
+<tr>
+<td><code>--user-password Y</code> อย่างเดียว</td>
+<td>Y</td>
+<td>Y</td>
+<td>เหมือนข้างบน</td>
+</tr>
+<tr>
+<td><code>--owner-password X --user-password Y</code></td>
+<td>Y</td>
+<td>X</td>
+<td>ใส่ Y เปิดอ่านได้ตาม <code>--permissions</code> ส่วน X ได้สิทธิ์เต็ม</td>
+</tr>
+<tr>
+<td><code>--owner-password X --no-user-password</code></td>
+<td>ไม่ต้องใส่</td>
+<td>X</td>
+<td>ทุกคนเปิดอ่านได้ตาม <code>--permissions</code> ส่วน X ใช้ปลดล็อก</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>ถ้ารหัสเปิดอ่านกับรหัส admin เป็นรหัสเดียวกัน ทุกคนที่มีรหัสจะได้สิทธิ์เต็ม <code>--permissions</code> จึงไม่มีผล โปรแกรมจะเตือนไว้ ถ้าต้องการจำกัดสิทธิ์ผู้อ่าน ให้แยกรหัส หรือใช้ <code>--no-user-password</code></p>
+</blockquote>
+<h3 id="132-สิทธิ์---permissions">13.2 สิทธิ์ (<code>--permissions</code>)<a class="anchor" href="#132-สิทธิ์---permissions" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ชื่อ</th>
+<th>อนุญาตให้</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>print</code></td>
+<td>พิมพ์ (คุณภาพสูง)</td>
+</tr>
+<tr>
+<td><code>print-low</code></td>
+<td>พิมพ์ได้เฉพาะคุณภาพต่ำ</td>
+</tr>
+<tr>
+<td><code>copy</code></td>
+<td>คัดลอกข้อความและรูป</td>
+</tr>
+<tr>
+<td><code>modify</code></td>
+<td>แก้ไขเนื้อหา</td>
+</tr>
+<tr>
+<td><code>annotate</code></td>
+<td>เพิ่มหรือแก้ comment และ annotation</td>
+</tr>
+<tr>
+<td><code>fill-form</code></td>
+<td>กรอกฟอร์ม / ลงนาม</td>
+</tr>
+<tr>
+<td><code>screen-reader</code></td>
+<td>ให้โปรแกรมอ่านหน้าจอดึงข้อความ (สำหรับผู้พิการทางสายตา)</td>
+</tr>
+<tr>
+<td><code>assemble</code></td>
+<td>แทรก ลบ หมุนหน้า และแก้ bookmark</td>
+</tr>
+<tr>
+<td><code>all</code></td>
+<td>ทุกข้อข้างบน</td>
+</tr>
+<tr>
+<td><code>none</code></td>
+<td>ไม่อนุญาตอะไรเลย เปิดอ่านได้อย่างเดียว (ค่าเริ่มต้น)</td>
+</tr>
+</tbody>
+</table></div>
+<p>ตัวอย่าง: <code>--permissions print,screen-reader</code> หมายถึงพิมพ์ได้ แต่คัดลอกหรือแก้ไขไม่ได้</p>
+<blockquote>
+<p><strong>ข้อจำกัด:</strong> สิทธิ์เหล่านี้เป็นข้อตกลงที่โปรแกรมอ่าน PDF เคารพ เช่น Acrobat และเบราว์เซอร์ส่วนใหญ่ แต่โปรแกรมบางตัวอาจไม่สนใจ ถ้าต้องการป้องกันไม่ให้คนที่ไม่มีรหัสเห็นเนื้อหาจริงๆ ต้องตั้ง<strong>รหัสผู้ใช้</strong>ด้วย</p>
+</blockquote>
+<h3 id="133-วิธีใส่รหัสผ่านอย่างปลอดภัย">13.3 วิธีใส่รหัสผ่านอย่างปลอดภัย<a class="anchor" href="#133-วิธีใส่รหัสผ่านอย่างปลอดภัย" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p>รหัสที่พิมพ์ลงในคำสั่งตรงๆ จะค้างอยู่ใน command history และใน script ใช้วิธีอื่นแทนได้ดังนี้ (ใช้ได้กับทุก option ที่เป็นรหัสผ่าน):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ค่าที่ใส่</th>
+<th>ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-</code></td>
+<td>โปรแกรมถามรหัสบนหน้าจอ พิมพ์แล้วแสดงเป็น <code>*</code> สำหรับ encrypt จะให้พิมพ์ยืนยันอีกครั้ง</td>
+</tr>
+<tr>
+<td><code>env:NAME</code></td>
+<td>อ่านรหัสจาก environment variable ชื่อ <code>NAME</code></td>
+</tr>
+<tr>
+<td><code>file:PATH</code></td>
+<td>อ่านรหัสจากบรรทัดแรกของไฟล์ (ควรตั้งสิทธิ์ไฟล์ให้อ่านได้เฉพาะผู้ดูแล)</td>
+</tr>
+<tr>
+<td>อื่นๆ</td>
+<td>ใช้ค่าที่พิมพ์ตรงๆ</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>ใน<strong>โหมดเมนู</strong> ช่องรหัสผ่านจะแสดงตัวอักษรที่พิมพ์ ให้พิมพ์ <code>-</code> แล้วกด Enter เพื่อให้ถามรหัสแบบซ่อนตัวอักษร</p>
+<p><strong>ภาษาไทยในรหัส:</strong> ใช้ได้กับ <code>aes256</code> แต่ถ้าใช้ <code>aes128</code> โปรแกรมอ่าน PDF บางตัวอาจเปิดไม่ได้ โปรแกรมจะเตือนไว้</p>
+</blockquote>
+<h3 id="134-ตัวอย่าง">13.4 ตัวอย่าง<a class="anchor" href="#134-ตัวอย่าง" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code class="language-bat">:: ง่ายที่สุด: รหัสเดียว (ถามบนหน้าจอ)
+itext-utils encrypt -i &quot;D:\in\doc.pdf&quot; --password -
+
+:: แยกรหัส: ผู้อ่านพิมพ์ได้อย่างเดียว
+itext-utils encrypt -i &quot;D:\in\doc.pdf&quot; --owner-password - --user-password - --permissions print,screen-reader
+
+:: รหัส admin จาก environment variable, รหัสผู้ใช้ 1234, พิมพ์และคัดลอกได้
+set PDF_ADMIN=S3cret!Admin
+itext-utils encrypt -i &quot;D:\in\doc.pdf&quot; -o &quot;D:\out\doc.pdf&quot; -a env:PDF_ADMIN -u 1234 -p print,copy
+
+:: ทั้งโฟลเดอร์: ไม่มีรหัสผู้ใช้ (ทุกคนเปิดอ่านได้) แต่แก้ไข/คัดลอกไม่ได้
+itext-utils encrypt -i &quot;D:\in&quot; -o &quot;D:\out&quot; -a file:D:\secret\admin.txt --no-user-password -p print -t 8
+</code></pre>
+<hr />
+<h2 id="14-คำสั่ง-decrypt">14. คำสั่ง <code>decrypt</code><a class="anchor" href="#14-คำสั่ง-decrypt" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<p>ถอดรหัสผ่านออกจาก PDF แล้วได้ไฟล์ที่ไม่มีรหัสและไม่มีข้อจำกัดสิทธิ์ หรือใช้ดูสถานะการเข้ารหัสของไฟล์</p>
+<p><strong>การถอดรหัสต้องใช้รหัส owner / admin</strong> ถ้าใส่รหัสผู้ใช้ โปรแกรมจะไม่ยอมถอดรหัส เพื่อไม่ให้ข้ามสิทธิ์ที่เจ้าของเอกสารกำหนดไว้</p>
+<h3 id="141-options">14.1 Options<a class="anchor" href="#141-options" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>ย่อ</th>
+<th>ชื่ออื่น</th>
+<th>ค่าเริ่มต้น</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--input-file</code></td>
+<td><code>-i</code></td>
+<td><code>--input</code></td>
+<td>– (จำเป็น)</td>
+<td>ไฟล์ PDF หรือโฟลเดอร์</td>
+</tr>
+<tr>
+<td><code>--output-path</code></td>
+<td><code>-o</code></td>
+<td><code>--output</code></td>
+<td><code>&lt;ชื่อเดิม&gt;_decrypted.pdf</code></td>
+<td>ไฟล์หรือโฟลเดอร์ปลายทาง</td>
+</tr>
+<tr>
+<td><code>--password</code></td>
+<td><code>-a</code></td>
+<td><code>--owner-password</code>, <code>--admin-password</code></td>
+<td>–</td>
+<td>รหัส owner (รองรับ <code>-</code>, <code>env:NAME</code>, <code>file:PATH</code> เหมือน 13.3)</td>
+</tr>
+<tr>
+<td><code>--info</code></td>
+<td></td>
+<td></td>
+<td>ปิด</td>
+<td>แสดงสถานะการเข้ารหัสและสิทธิ์ของไฟล์ ไม่สร้างไฟล์</td>
+</tr>
+<tr>
+<td><code>--threads</code></td>
+<td><code>-t</code></td>
+<td></td>
+<td>จำนวน CPU</td>
+<td>จำนวนไฟล์ที่ทำพร้อมกัน</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="142-ตัวอย่าง">14.2 ตัวอย่าง<a class="anchor" href="#142-ตัวอย่าง" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code class="language-bat">:: ดูสถานะ (ถ้าไฟล์มีรหัสผู้ใช้ ต้องใส่ --password)
+itext-utils decrypt -i &quot;D:\in\doc_encrypted.pdf&quot; --info
+</code></pre>
+<pre><code>ไฟล์        : D:\in\doc_encrypted.pdf
+จำนวนหน้า   : 12
+การเข้ารหัส  : AES-256
+เปิดด้วย     : รหัสผู้ใช้ / ไม่มีรหัส (สิทธิ์จำกัด)
+สิทธิ์ที่อนุญาต: print, screen-reader
+</code></pre>
+<pre><code class="language-bat">:: ถอดรหัส (ถามรหัสบนหน้าจอ)
+itext-utils decrypt -i &quot;D:\in\doc_encrypted.pdf&quot; -o &quot;D:\out\doc.pdf&quot; --password -
+
+:: ทั้งโฟลเดอร์
+itext-utils decrypt -i &quot;D:\in&quot; -o &quot;D:\out&quot; -a env:PDF_ADMIN -t 8
+</code></pre>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>ข้อความ error</th>
+<th>ความหมาย</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>รหัสผ่านไม่ถูกต้อง หรือเป็นรหัสผู้ใช้</code></td>
+<td>ใส่รหัสผิด หรือใส่รหัสผู้ใช้แทนรหัส owner</td>
+</tr>
+<tr>
+<td><code>ไฟล์ต้นฉบับเข้ารหัสอยู่ — ต้องระบุ --input-password</code></td>
+<td>ใช้ <code>encrypt</code> กับไฟล์ที่มีรหัสอยู่แล้ว ให้ใส่รหัส owner เดิม แล้วโปรแกรมจะเข้ารหัสใหม่ตามค่าที่กำหนด</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="15-คำสั่ง-install-license">15. คำสั่ง <code>install-license</code><a class="anchor" href="#15-คำสั่ง-install-license" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<p>ติดตั้งไฟล์ license ของ iText (.json) โดยเก็บแบบเข้ารหัส โปรแกรมอื่นเปิดอ่านไม่ได้ และคัดลอกไปใช้บนเครื่องอื่นไม่ได้</p>
+<p><strong>ชื่ออื่นของคำสั่ง:</strong> <code>license</code></p>
+<h3 id="151-options">15.1 Options<a class="anchor" href="#151-options" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>ย่อ</th>
+<th>ค่าเริ่มต้น</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--file</code></td>
+<td><code>-f</code></td>
+<td>–</td>
+<td>ไฟล์ license <code>.json</code> ที่จะติดตั้ง</td>
+</tr>
+<tr>
+<td><code>--skip-verify</code></td>
+<td></td>
+<td>ปิด</td>
+<td>ไม่ทดสอบโหลด license กับ iText ก่อนติดตั้ง</td>
+</tr>
+<tr>
+<td><code>--status</code></td>
+<td></td>
+<td>ปิด</td>
+<td>แสดงสถานะ license ที่ติดตั้งอยู่</td>
+</tr>
+<tr>
+<td><code>--remove</code></td>
+<td></td>
+<td>ปิด</td>
+<td>ลบ license ที่ติดตั้งอยู่</td>
+</tr>
+</tbody>
+</table></div>
+<p>ถ้าใส่หลาย option โปรแกรมจะทำตามลำดับความสำคัญนี้: <code>--status</code> → <code>--remove</code> → <code>--file</code></p>
+<h3 id="152-ขั้นตอนการติดตั้ง">15.2 ขั้นตอนการติดตั้ง<a class="anchor" href="#152-ขั้นตอนการติดตั้ง" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ol>
+<li>ตรวจว่าไฟล์เป็น JSON ที่ถูกต้อง</li>
+<li>ทดสอบโหลด license เข้า iText ถ้าไม่ได้ใส่ <code>--skip-verify</code></li>
+<li>เข้ารหัส license ด้วย Windows DPAPI ระดับเครื่อง (<a href="#156-secretkey">15.6</a>) แล้วบันทึกเป็น <code>license.dat</code></li>
+<li>เตือนให้ย้ายไฟล์ .json ต้นฉบับไปเก็บในที่ปลอดภัย</li>
+</ol>
+<h3 id="153-ตอนใช้งาน">15.3 ตอนใช้งาน<a class="anchor" href="#153-ตอนใช้งาน" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ul>
+<li>คำสั่ง <code>split</code> และ <code>pdf2html</code> ถอดรหัส license ในหน่วยความจำ แล้วโหลดเข้า iText โดยไม่เขียนไฟล์ชั่วคราว</li>
+<li>ก่อนโหลด license โปรแกรมตั้งค่า usage report ให้เก็บในเครื่อง ด้วย <code>LicenseKeyReportingConfigurer.UseLocalReporting(...)</code> จึงไม่ต้องต่อ internet ทุกครั้ง</li>
+<li>ถ้ายังไม่ได้ติดตั้ง license โปรแกรมจะเตือน แล้วทำงานต่อในโหมด AGPL</li>
+</ul>
+<h3 id="154-ตัวอย่าง">15.4 ตัวอย่าง<a class="anchor" href="#154-ตัวอย่าง" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code class="language-bat">itext-utils install-license --file &quot;D:\keys\itext-csp-license.json&quot;
+itext-utils install-license --status
+itext-utils install-license --remove
+</code></pre>
+<p>ตัวอย่างผลของ <code>--status</code>:</p>
+<pre><code>Data folder : C:\ProgramData\ITextUtils
+protection  : Windows DPAPI (LocalMachine)
+license     : ติดตั้งเมื่อ 29.09.2026 14:05:12
+ถอดรหัส     : ได้
+</code></pre>
+<h3 id="155-ข้อควรรู้ด้านความปลอดภัย">15.5 ข้อควรรู้ด้านความปลอดภัย<a class="anchor" href="#155-ข้อควรรู้ด้านความปลอดภัย" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ul>
+<li><code>license.dat</code> ใช้ได้เฉพาะบนเครื่องที่ติดตั้งเท่านั้น ถ้าคัดลอกไปเครื่องอื่นจะถอดรหัสไม่ได้</li>
+<li>ถ้าย้ายเครื่องหรือลง Windows ใหม่ ต้องติดตั้ง license ใหม่จากไฟล์ .json ต้นฉบับ</li>
+<li>ผู้ที่มีสิทธิ์ Administrator บนเครื่องนั้นยังถอดรหัสได้ในทางทฤษฎี วิธีนี้ป้องกันการคัดลอกไฟล์ไปใช้ที่อื่นและการเปิดไฟล์ด้วยโปรแกรมอื่น</li>
+<li>อย่า commit ไฟล์ license ลง git (มี <code>.gitignore</code> กันไว้แล้ว)</li>
+</ul>
+<h3 id="156-secretkey">15.6 การเข้ารหัส license (DPAPI) และ secret.key เดิม<a class="anchor" href="#156-secretkey" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ul>
+<li><strong>เข้ารหัสอย่างไร</strong>: <code>license.dat</code> เข้ารหัสด้วย Windows DPAPI ระดับเครื่อง (LocalMachine) พร้อม entropy เฉพาะโปรแกรมนี้ ทุก user และ Task Scheduler บนเครื่องเดียวกันใช้ license เดียวกันได้ และไม่มีไฟล์ key แยกให้หลุดหรือหาย</li>
+<li><strong>ตรวจการแก้ไขไฟล์</strong>: DPAPI ตรวจความถูกต้องของข้อมูลในตัว ถ้า <code>license.dat</code> ถูกแก้ไขหรือเสีย จะถอดรหัสไม่ได้และต้องติดตั้งใหม่</li>
+<li><strong>เครื่องที่เคยใช้เวอร์ชัน 1.0.0</strong>: เวอร์ชันเดิมใช้ <code>secret.key</code> แยกไว้ ครั้งแรกที่โหลด license โปรแกรมจะแปลง <code>license.dat</code> เป็นรูปแบบใหม่ให้อัตโนมัติ แล้วลบ <code>secret.key</code> ทิ้ง ไม่ต้องติดตั้ง license ใหม่<pre><code>25.11.2026 09:00:01 แปลง license.dat ไปใช้ Windows DPAPI แล้ว และลบ secret.key เดิมออกแล้ว
+</code></pre>
+</li>
+<li><strong>แปลงไม่สำเร็จ</strong> เช่น user ทั่วไปไม่มีสิทธิ์เขียน <code>%ProgramData%</code>: โปรแกรมจะเตือนแล้วใช้ license เดิมต่อได้ตามปกติ ให้รันคำสั่งใดก็ได้ที่ใช้ license (เช่น <code>install-license --status</code>) ด้วยสิทธิ์ Administrator หนึ่งครั้งเพื่อแปลงให้เสร็จ</li>
+<li><strong><code>install-license --remove</code></strong> ลบทั้ง <code>license.dat</code> และ <code>secret.key</code> เดิมที่อาจค้างอยู่</li>
+</ul>
+<hr />
+<h2 id="16-คำสั่ง-set-log-path">16. คำสั่ง <code>set-log-path</code><a class="anchor" href="#16-คำสั่ง-set-log-path" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<p>กำหนดโฟลเดอร์ 2 โฟลเดอร์ ซึ่งใช้คนละจุดประสงค์กัน:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>โฟลเดอร์</th>
+<th>ใช้เก็บ</th>
+<th>ค่าเริ่มต้น</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Log path</td>
+<td>log ของโปรแกรมและ log ภายในของ iText ใช้ตรวจสอบปัญหา</td>
+<td><code>%ProgramData%\ITextUtils\logs</code></td>
+</tr>
+<tr>
+<td>License report path</td>
+<td>usage report ของ iText licensing</td>
+<td><code>%ProgramData%\ITextUtils\license-report</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>ชื่ออื่นของคำสั่ง:</strong> <code>logpath</code></p>
+<h3 id="161-options">16.1 Options<a class="anchor" href="#161-options" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>ย่อ</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--path</code></td>
+<td><code>-p</code></td>
+<td>โฟลเดอร์ log ของโปรแกรมและ iText</td>
+</tr>
+<tr>
+<td><code>--report-path</code></td>
+<td><code>-r</code></td>
+<td>โฟลเดอร์ usage report ของ iText license</td>
+</tr>
+<tr>
+<td><code>--show</code></td>
+<td></td>
+<td>แสดง path ปัจจุบัน</td>
+</tr>
+<tr>
+<td><code>--reset</code></td>
+<td></td>
+<td>กลับไปใช้ค่าเริ่มต้นทั้งสองโฟลเดอร์</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>ต้องใส่อย่างน้อยหนึ่งอย่างจาก <code>--path</code>, <code>--report-path</code>, <code>--show</code> หรือ <code>--reset</code></li>
+<li><code>--path</code> กับ <code>--report-path</code> ต้องเป็นคนละโฟลเดอร์</li>
+<li>โปรแกรมจะสร้างโฟลเดอร์และทดสอบเขียนไฟล์ก่อนบันทึก ถ้าเขียนไม่ได้ จะแจ้ง error และไม่บันทึก</li>
+<li>ค่าที่ตั้งจะบันทึกลง <code>config.json</code> และใช้กับการรันครั้งถัดไปทุกครั้ง</li>
+</ul>
+<h3 id="162-ตัวอย่าง">16.2 ตัวอย่าง<a class="anchor" href="#162-ตัวอย่าง" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code class="language-bat">itext-utils set-log-path --path &quot;D:\logs\itext-utils&quot;
+itext-utils set-log-path --report-path &quot;D:\reports\itext-license&quot;
+itext-utils set-log-path -p &quot;D:\logs\itext-utils&quot; -r &quot;D:\reports\itext-license&quot;
+itext-utils set-log-path --show
+itext-utils set-log-path --reset
+</code></pre>
+<h3 id="163-รูปแบบไฟล์-log">16.3 รูปแบบไฟล์ log<a class="anchor" href="#163-รูปแบบไฟล์-log" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ul>
+<li>ชื่อไฟล์ <code>itext-utils-yyyyMMdd.log</code> ขึ้นไฟล์ใหม่ทุกวัน</li>
+<li>เปิดอ่านได้ระหว่างที่โปรแกรมกำลังเขียน</li>
+</ul>
+<pre><code>2026-09-29 15:20:05.123 [INF] App: เริ่มอ่านไฟล์: D:\in\bill.pdf
+2026-09-29 15:20:41.877 [WRN] App: หาเลขหน้าของ bookmark 'INV-9999' ไม่ได้ — ข้าม
+2026-09-29 15:21:02.004 [ERR] App: สร้างไฟล์ 'INV-0100.pdf' (หน้า 300-302) ไม่สำเร็จ
+</code></pre>
+<p>ระดับ: <code>INF</code> ข้อมูลทั่วไป, <code>WRN</code> คำเตือน, <code>ERR</code> ข้อผิดพลาด</p>
+<hr />
+<h2 id="17-คำสั่ง-fonts">17. คำสั่ง <code>fonts</code><a class="anchor" href="#17-คำสั่ง-fonts" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<p>แสดงรายชื่อฟอนต์ที่ติดตั้งในเครื่อง และอัปเดตรายชื่อหลังติดตั้งหรือลบฟอนต์ ชื่อฟอนต์ในรายชื่อนี้คือชื่อที่ใช้กับ <code>--font</code> ของคำสั่ง <code>watermark</code></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>ย่อ</th>
+<th>รายละเอียด</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--filter</code></td>
+<td><code>-f</code></td>
+<td>กรองตามชื่อฟอนต์ เช่น <code>sarabun</code>, <code>tahoma</code></td>
+</tr>
+<tr>
+<td><code>--refresh</code></td>
+<td><code>-r</code></td>
+<td>อ่านฟอนต์ในเครื่องใหม่ แล้วบันทึกทับรายชื่อเดิม</td>
+</tr>
+<tr>
+<td><code>--path</code></td>
+<td></td>
+<td>แสดง path เต็มของไฟล์ฟอนต์</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-bat">itext-utils fonts                    :: รายชื่อทั้งหมด
+itext-utils fonts --filter sarabun   :: เฉพาะชื่อที่มีคำว่า sarabun
+itext-utils fonts --refresh          :: อัปเดตรายชื่อหลังติดตั้งฟอนต์ใหม่
+</code></pre>
+<pre><code>Family                           Font name                            File
+----------------------------------------------------------------------------------------------------
+th sarabun new                   THSarabunNew                         THSarabunNew.ttf
+th sarabun new                   THSarabunNew-Bold                    THSarabunNew Bold.ttf
+tahoma                           Tahoma                               tahoma.ttf
+
+พบ 3 ฟอนต์ที่ตรงกับ 'sarabun' — ใช้ชื่อในคอลัมน์ Family หรือ Font name กับ --font ได้
+รายชื่อเก็บไว้เมื่อ 30/09/2026 09:15 (C:\ProgramData\ITextUtils\font-cache.json)
+</code></pre>
+<p><strong>การทำงานของรายชื่อฟอนต์</strong></p>
+<ul>
+<li><strong>ครั้งแรก</strong>: โปรแกรมอ่านชื่อฟอนต์ทุกไฟล์ใน <code>C:\Windows\Fonts</code> และในโฟลเดอร์ฟอนต์ของผู้ใช้ (ฟอนต์ที่ติดตั้งแบบ &quot;Install for me&quot;) อาจใช้เวลาหลายวินาที แล้วเก็บไว้ใน <code>font-cache.json</code></li>
+<li><strong>ครั้งต่อไป</strong>: อ่านรายชื่อจากไฟล์นี้ได้ทันที</li>
+<li><strong>ติดตั้งหรือลบฟอนต์</strong>: รัน <code>fonts --refresh</code></li>
+<li><strong>อัปเดตให้เอง</strong>: ถ้าใช้ <code>watermark --font</code> แล้วหาชื่อไม่เจอ หรือไฟล์ฟอนต์ในรายชื่อหายไป โปรแกรมจะอ่านรายชื่อใหม่ให้ 1 ครั้ง</li>
+<li><strong>ชนิดไฟล์ที่อ่าน</strong>: เฉพาะ <code>.ttf</code> / <code>.otf</code> ถ้าเป็นฟอนต์ <code>.ttc</code> ให้ใช้ <code>--font-file &quot;ไฟล์.ttc,ลำดับ&quot;</code> แทน</li>
+<li><strong>คอลัมน์ Family</strong>: แสดงเป็นตัวพิมพ์เล็ก ส่วนตอนใช้งาน พิมพ์ตัวพิมพ์เล็กหรือใหญ่ก็ได้</li>
+</ul>
+<hr />
+<h2 id="18-คำสั่ง-help">18. คำสั่ง <code>help</code><a class="anchor" href="#18-คำสั่ง-help" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<pre><code class="language-bat">itext-utils help            :: รายการคำสั่งทั้งหมด, data folder, exit code
+itext-utils help &lt;command&gt;  :: รายละเอียดของคำสั่ง
+</code></pre>
+<hr />
+<h2 id="19-exit-code">19. Exit code<a class="anchor" href="#19-exit-code" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Code</th>
+<th>ความหมาย</th>
+<th>ตัวอย่างสาเหตุ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0</code></td>
+<td>สำเร็จ</td>
+<td>–</td>
+</tr>
+<tr>
+<td><code>1</code></td>
+<td>ข้อผิดพลาดทั่วไป</td>
+<td>ไม่พบไฟล์ input, split แล้วมีบางไฟล์ล้มเหลว, ไม่พบ bookmark target, <code>--split-by text</code> ไม่พบค่าในกรอบเลย</td>
+</tr>
+<tr>
+<td><code>2</code></td>
+<td>argument ไม่ถูกต้อง</td>
+<td>option ไม่ครบ, ค่าไม่ถูกต้อง, index file ไม่ถูกต้อง</td>
+</tr>
+<tr>
+<td><code>3</code></td>
+<td>license error</td>
+<td>ถอดรหัส license ไม่ได้, iText ไม่ยอมรับ license</td>
+</tr>
+<tr>
+<td><code>4</code></td>
+<td>ถูกยกเลิก</td>
+<td>ผู้ใช้กด Ctrl+C</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="20-ไฟล์และโฟลเดอร์ของโปรแกรม">20. ไฟล์และโฟลเดอร์ของโปรแกรม<a class="anchor" href="#20-ไฟล์และโฟลเดอร์ของโปรแกรม" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<p>ค่าเริ่มต้นอยู่ที่ <code>%ProgramData%\ITextUtils</code> (ปกติคือ <code>C:\ProgramData\ITextUtils</code>) ถ้าต้องการย้าย ให้ตั้ง environment variable <code>ITEXT_UTILS_HOME</code></p>
+<pre><code>C:\ProgramData\ITextUtils\
+├─ config.json          ค่าที่ตั้งด้วย set-log-path
+├─ license.dat          license ที่เข้ารหัสด้วย DPAPI (ใช้ได้เฉพาะเครื่องนี้)
+├─ font-cache.json      รายชื่อฟอนต์ในเครื่อง (fonts --refresh เพื่ออัปเดต)
+├─ logs\                log ของโปรแกรม + iText, split-failed-*.csv, split-skipped-*.csv, watermark-failed-*.csv
+└─ license-report\      usage report ของ iText license
+</code></pre>
+<p>ตัวอย่าง <code>config.json</code>:</p>
+<pre><code class="language-json">{
+  &quot;LogPath&quot;: &quot;D:\\logs\\itext-utils&quot;,
+  &quot;LicenseReportPath&quot;: &quot;D:\\reports\\itext-license&quot;
+}
+</code></pre>
+<blockquote>
+<p>ถ้าย้าย data folder ด้วย <code>ITEXT_UTILS_HOME</code> ต้องติดตั้ง license ใหม่ในตำแหน่งใหม่</p>
+</blockquote>
+<hr />
+<h2 id="21-การปรับประสิทธิภาพสำหรับงานขนาดใหญ่">21. การปรับประสิทธิภาพสำหรับงานขนาดใหญ่<a class="anchor" href="#21-การปรับประสิทธิภาพสำหรับงานขนาดใหญ่" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<h3 id="211-โปรแกรมทำงานอย่างไร">21.1 โปรแกรมทำงานอย่างไร<a class="anchor" href="#211-โปรแกรมทำงานอย่างไร" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ol>
+<li><strong>วางแผน</strong> (ทำครั้งเดียว): อ่าน bookmark หรือ index file (thread เดียว) หรืออ่านข้อความในกรอบทุกหน้าแบบ parallel (<code>--split-by text</code>) แล้วสร้างรายการ (ชื่อไฟล์, หน้าเริ่ม, หน้าจบ)</li>
+<li><strong>เขียนไฟล์</strong> (หลาย thread): แบ่งรายการเป็นงานย่อยเล็ก ๆ อัตโนมัติ (อย่างน้อย 4 ก้อนต่อ thread) thread ไหนว่างก็หยิบก้อนถัดไปไปทำ แต่ละ thread เปิดไฟล์ต้นฉบับของตัวเองครั้งเดียวแล้วใช้ต่อ และเปิดใหม่ทุก <code>--chunk-size</code> ไฟล์ เพื่อคืนหน่วยความจำ</li>
+</ol>
+<p>แบบ bookmark ขั้นที่ใช้เวลาส่วนใหญ่คือการเขียนไฟล์ แบบ <code>--split-by text</code> ขั้นอ่านข้อความมักใช้เวลามากกว่า (ต้องอ่าน content ทุกหน้า) index file ช่วยลดเวลาได้เฉพาะขั้นวางแผน วัดเวลาขั้นวางแผนได้ด้วย <code>--dry-run</code></p>
+<h3 id="212-การเลือกค่า">21.2 การเลือกค่า<a class="anchor" href="#212-การเลือกค่า" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>แนวทาง</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--threads</code></td>
+<td>ค่าเริ่มต้น = จำนวน CPU ÷ 2 (ไม่เกิน 8) ซึ่งเร็วที่สุดจากโหลดเทสต์ ถ้าต้องการปรับ ลองเทียบ 4 / 8 / 16 กับไฟล์ชุดเล็ก เช่น 1–2 หมื่นไฟล์ แล้วดูจำนวนไฟล์ต่อวินาที ถ้าเพิ่ม thread แล้วไม่เร็วขึ้น แปลว่า disk เต็มแล้ว</td>
+</tr>
+<tr>
+<td><code>--chunk-size</code></td>
+<td>จำนวนไฟล์ที่แต่ละ thread เขียนก่อนเปิดต้นฉบับใหม่ ค่ามากขึ้นทำให้เปิดไฟล์ต้นฉบับน้อยครั้งลงแต่ใช้ RAM มากขึ้น ค่าเริ่มต้น 1000 เหมาะกับไฟล์ย่อยละไม่กี่หน้า ถ้า PDF ต้นฉบับใหญ่มากและ RAM ไม่พอ ให้ลดค่าลง (ไม่ต้องปรับเพื่อกระจายงาน โปรแกรมแบ่งงานย่อยให้ทุก thread เองแล้ว)</td>
+</tr>
+<tr>
+<td><code>--smart-mode</code></td>
+<td>ปกติไม่ต้องเปิด</td>
+</tr>
+<tr>
+<td><code>--compress</code></td>
+<td>เปิดเมื่อพื้นที่เก็บไฟล์สำคัญกว่าเวลา: ไฟล์ที่แยกมีภาพพื้นหลังและฟอนต์ของต้นฉบับครบทุกไฟล์ ผลรวมจึงใหญ่กว่าต้นฉบับหลายสิบเท่า option นี้บีบอัดแบบไม่เสียคุณภาพ ลดได้ราว 6% โดยเฉลี่ย (จดหมาย/ใบเสร็จที่ภาพพื้นหลังไม่ใช่ JPEG ลด 11–15%) ใช้เวลาเพิ่มราว 1–3 เท่าของขั้นเขียนไฟล์ ไม่ต้องใช้ qpdf หรือโปรแกรมอื่นร่วม</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="213-การตั้งค่าเครื่องที่ช่วยได้มาก">21.3 การตั้งค่าเครื่องที่ช่วยได้มาก<a class="anchor" href="#213-การตั้งค่าเครื่องที่ช่วยได้มาก" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ul>
+<li><strong>ยกเว้นโฟลเดอร์ output จาก antivirus</strong>: การสแกนทุกไฟล์ที่สร้างมักเป็นคอขวดใหญ่ที่สุด</li>
+<li><strong>เขียน output ลง SSD</strong> และถ้าทำได้ ให้อยู่คนละ disk กับไฟล์ต้นฉบับ</li>
+<li><strong>ปิดการสร้างชื่อไฟล์แบบ 8.3</strong> บนไดรฟ์ output (ต้องใช้สิทธิ์ Administrator):<pre><code class="language-bat">fsutil 8dot3name set E: 1
+</code></pre>
+</li>
+<li><strong>หลีกเลี่ยงการเปิดโฟลเดอร์ output ใน Explorer</strong> ระหว่างทำงาน เพราะโฟลเดอร์ที่มีไฟล์หลายแสนไฟล์จะโหลดช้ามาก</li>
+<li><strong>ถ้าไฟล์ต้นฉบับมี xref เสีย</strong> (โปรแกรมจะเตือน) ควรซ่อมไฟล์ก่อน เพราะทุกงานย่อยต้องสร้าง xref ใหม่ทุกครั้งที่เปิดไฟล์</li>
+</ul>
+<h3 id="214-license">21.4 License<a class="anchor" href="#214-license" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p>iText นับการใช้งานทุกเอกสารที่สร้าง ถ้าแยกเป็น 7 แสนไฟล์ จะมีบันทึกการใช้งาน 7 แสนรายการใน license report ควรตรวจว่าตรงกับเงื่อนไข license ของคุณ</p>
+<h3 id="215-งานระดับหลายล้านไฟล์">21.5 งานระดับหลายล้านไฟล์<a class="anchor" href="#215-งานระดับหลายล้านไฟล์" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<p><strong>ประมาณเวลาจากไฟล์ตัวอย่างของงานจริงก่อนเสมอ</strong>: รัน 1 ไฟล์ตัวแทน จดเวลาขั้นอ่านข้อความ (<code>Plan ready ... (xx s)</code>) และขั้นเขียนไฟล์ (<code>Elapsed</code>) แล้วหารด้วยจำนวนไฟล์ที่ได้ = เวลาต่อไฟล์ คูณจำนวนไฟล์ทั้งหมด</p>
+<p>ตัวอย่างจริง (เครื่อง 8 core / 16 thread): ไฟล์ statement 17,498 หน้า ได้ 8,206 ไฟล์ (3 GB)</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>ขั้น</th><th>v1.2.2</th><th>v1.3.0</th></tr>
+</thead>
+<tbody>
+<tr><td>อ่านข้อความในกรอบ</td><td>178 วินาที</td><td>26 วินาที</td></tr>
+<tr><td>เขียนไฟล์ลง SSD ต่อ USB</td><td>100 วินาที</td><td>100 วินาที (ติดที่ disk)</td></tr>
+<tr><td>เขียนไฟล์ลง NVMe ในเครื่อง</td><td>—</td><td>14 วินาที</td></tr>
+</tbody>
+</table></div>
+<p>ผลวัดขั้นเขียนไฟล์ซ้ำ (1.12.2026, v1.3.0, ใช้ <code>--index-file</code> จึงไม่มีขั้นอ่านข้อความ) รวมเวลาที่ Windows เขียน cache ค้างลง disk จริง (<code>Write-VolumeCache</code>) แล้ว:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr><th>ปลายทาง</th><th>Elapsed ที่โปรแกรมรายงาน</th><th>flush cache</th><th>เวลาจริง</th></tr>
+</thead>
+<tbody>
+<tr><td>NVMe ในเครื่อง (ใช้ไป 84%)</td><td>17–19 วินาที</td><td>0.1 วินาที</td><td><strong>≈ 19 วินาที</strong></td></tr>
+<tr><td>SSD ต่อ USB ตอนใช้ไป 87%</td><td>85–100 วินาที</td><td>—</td><td>≈ 100 วินาที</td></tr>
+<tr><td>SSD ต่อ USB หลังเคลียร์เหลือใช้ 60%</td><td>33 วินาที</td><td>21 วินาที</td><td>≈ 54 วินาที</td></tr>
+<tr><td>SSD ต่อ USB + PrimoCache Defer-Write</td><td>23 วินาที</td><td>25 วินาที</td><td>≈ 49 วินาที</td></tr>
+</tbody>
+</table></div>
+<p>รวมขั้นอ่านข้อความ (26 วินาที) ≈ 5.5 ms ต่อไฟล์เมื่อเขียนลง NVMe ในเครื่อง งาน 19 ล้านไฟล์ ≈ 29 ชั่วโมงบนเครื่องเดียว (ลง SSD ต่อ USB ≈ 2 วัน) — <strong>disk ปลายทางสำคัญที่สุด</strong></p>
+<ul>
+<li><strong>เทียบด้วยเวลาจริง ไม่ใช่ Elapsed อย่างเดียว</strong>: <code>Elapsed</code> จบเมื่อ Windows (หรือ cache อย่าง PrimoCache) รับข้อมูลแล้ว แต่ข้อมูลอาจยังไม่ลง disk ให้วัดแบบนี้ (PowerShell, Administrator):<pre><code class="language-powershell">$t1 = Measure-Command { itext-utils split -i in.pdf -o D:\out\in --index-file in.csv | Out-Host }
+$t2 = Measure-Command { Write-VolumeCache -DriveLetter D }
+&quot;total = {0:N1} s&quot; -f ($t1.TotalSeconds + $t2.TotalSeconds)
+</code></pre>
+</li>
+<li><strong>เหลือพื้นที่ว่างบน disk ปลายทาง ≥ 30%</strong>: SSD ที่ใกล้เต็มเขียนช้าลงมาก (จากผลวัดข้างบน ใช้ไป 87% ช้ากว่าตอน 60% ราว 2 เท่า) ทยอยย้าย output ออกทีละโฟลเดอร์ระหว่างงาน</li>
+<li><strong>โหลดเทสต์และ spec เครื่อง</strong> (1.12.2026, laptop Ryzen 7 7730U 8 core / 16 thread, เขียนลง NVMe ในเครื่อง, ไฟล์ 17,498 หน้า → 8,206 ไฟล์):
+<div class="table-wrap"><table>
+<thead><tr><th><code>--threads</code></th><th>อ่านข้อความ</th><th>เขียนไฟล์</th><th>ทั้งงาน (เฉลี่ย)</th><th>CPU เฉลี่ย</th><th>RAM สูงสุด</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>35 วินาที</td><td>22 วินาที</td><td>—</td><td>10%</td><td>0.4 GB</td></tr>
+<tr><td><strong>4</strong></td><td><strong>16 วินาที</strong></td><td>12 วินาที</td><td><strong>28–34 วินาที</strong></td><td>27–33%</td><td>0.55 GB</td></tr>
+<tr><td>8</td><td>18 วินาที</td><td><strong>10 วินาที</strong></td><td>31–34 วินาที</td><td>46–50%</td><td>0.65 GB</td></tr>
+<tr><td>16</td><td>21–24 วินาที</td><td>20 วินาที</td><td>32–51 วินาที</td><td>72–82%</td><td>1.1 GB</td></tr>
+</tbody>
+</table></div>
+<ul>
+<li>ไฟล์เดียวใช้ thread เกิน 4–8 ไม่ช่วย (ยิ่งแบ่งช่วงหน้ามาก ยิ่งต้องอ่านพื้นหลังที่ใช้ซ้ำหลายรอบ) ตั้งแต่ v1.3.2 ค่าเริ่มต้นของ <code>--threads</code> = จำนวน thread ของเครื่อง ÷ 2 แต่ไม่เกิน 8 (วัดซ้ำบนเครื่องเดียวกัน เฉลี่ย 4 รอบ: 8 thread 30.7 วินาที, 16 thread 42.3 วินาที) ใช้ core ที่เหลือรันไฟล์ต้นฉบับอื่นพร้อมกันเป็นอีก process</li>
+<li><strong>v1.3.2 (ค่าเริ่มต้น 8 thread) ทั้งงานในคำสั่งเดียว</strong> (<code>--split-by text</code> ไม่ใช้ index): ลง NVMe ในเครื่อง 25–35 วินาที (อ่านข้อความ 16.5–19 วินาที + เขียนไฟล์ 9–16 วินาที, ≈ 235–330 ไฟล์/วินาที), ลง SSD ต่อ USB (ใช้ไป 60%) 69 วินาที (เขียนไฟล์ 51 วินาที, ≈ 120 ไฟล์/วินาที)</li>
+<li>1 process ≈ 250–300 ไฟล์/วินาที → 19 ล้านไฟล์ ≈ 18–21 ชั่วโมง เป้าหมาย 24 ชั่วโมงต้องการ ≈ 290 ไฟล์/วินาที (เผื่อ 30%) และ disk เขียนต่อเนื่อง ≈ 100 MB/s, พื้นที่รวม ≈ 6.4 TB</li>
+<li><strong>Spec แนะนำ</strong>: CPU desktop/server 12–16 core (ขั้นต่ำ 8 core, ไม่ใช่ CPU laptop ที่ลดความเร็วเมื่อร้อน), RAM 32 GB (ขั้นต่ำ 16 GB; ≈ 0.6–1.2 GB ต่อ process), NVMe TLC ที่มี DRAM สำหรับ output ≥ 4 TB และเหลือที่ว่าง ≥ 30%, แยก disk ต้นฉบับกับ output, ยกเว้นโฟลเดอร์ output จาก antivirus</li>
+<li>ผลวัดทั้งหมดอยู่ใน <code>docs/loadtest/split-loadtest-2026-12-01.xlsx</code>; วัดซ้ำบนเครื่องจริงด้วย <code>docs/loadtest/Measure-SplitLoad.ps1</code> (PowerShell 7, Administrator)</li>
+</ul>
+</li>
+<li><strong>ไม่แนะนำเปิด Defer-Write</strong> (เช่น PrimoCache) บน disk ปลายทาง: เวลาจริงแทบไม่ต่าง แต่ถ้าถอด USB หรือไฟดับ ไฟล์ที่โปรแกรมรายงานว่าสำเร็จแล้วอาจหายหรือเสีย</li>
+</ul>
+<ul>
+<li><strong>รันจริงรอบเดียว</strong>: <code>--dry-run --export-index</code> + <code>--index-file</code> อ่านข้อความครั้งเดียวเหมือนกัน ใช้ตรวจกับไฟล์ตัวอย่างพอ งานจริงให้รัน <code>--split-by text</code> ตรง ๆ</li>
+<li><strong>โฟลเดอร์ output แยกตามไฟล์ต้นฉบับ</strong> (เช่น <code>-o G:\out\STM_KPC_HY_U1-4948</code>) ห้ามรวมหลายล้านไฟล์ไว้ในโฟลเดอร์เดียว — NTFS และ Explorer ช้าลงมาก และตรวจ/ลบทีหลังยาก</li>
+<li><strong>แบ่งไฟล์ต้นฉบับให้หลายเครื่อง</strong> หรือหลาย Task Scheduler job (แต่ละเครื่องต้อง <code>install-license</code> และตรวจเงื่อนไข license ของ iText) ในเครื่องเดียวรันทีละไฟล์ด้วย <code>--threads</code> เท่าจำนวน core ก็พอ — รันหลายคำสั่งพร้อมกันไม่ช่วยถ้า CPU หรือ disk เต็มแล้ว</li>
+<li><strong>เขียน output ลง disk ภายในเครื่อง (NVMe/SSD)</strong> ไม่ใช่ disk ต่อ USB หรือ network share — จากผลวัด SSD ต่อ USB ช้ากว่าราว 3–5 เท่า (ขึ้นกับพื้นที่ว่าง) ถ้าต้องส่งไฟล์ไปที่อื่น ให้แยกลง disk ในเครื่องก่อนแล้วค่อยคัดลอก</li>
+<li><strong>ตั้งค่า disk ฝั่ง output</strong> (Administrator): ยกเว้นโฟลเดอร์ output และ <code>itext-utils.exe</code> จาก Windows Defender, ปิดชื่อ 8.3 และการบันทึกเวลาเข้าถึงล่าสุด:<pre><code class="language-bat">fsutil 8dot3name set G: 1
+fsutil behavior set disablelastaccess 1
+</code></pre>
+</li>
+<li><strong>ดูว่าคอขวดอยู่ไหน</strong>: เปิด Task Manager ระหว่างรัน ถ้า CPU ไม่เต็มแต่ disk 100% แปลว่าติดที่ disk/antivirus เพิ่ม thread ไม่ช่วย ถ้า CPU เต็ม การแบ่งเครื่องช่วยได้ตรง ๆ</li>
+</ul>
+<hr />
+<h2 id="22-การแก้ปัญหา">22. การแก้ปัญหา<a class="anchor" href="#22-การแก้ปัญหา" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>อาการ</th>
+<th>สาเหตุที่เป็นไปได้ / วิธีแก้</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>This app can't run on your PC</code> / <code>Access is denied</code> ตอนเรียก exe</td>
+<td><code>itext-utils.exe</code> ถูกเขียนทับเป็น 0 byte จากการคัดลอกคำสั่งที่มี prompt <code>&gt;</code> ติดมา ให้แตก zip ทับโฟลเดอร์ติดตั้ง ดู <a href="#55-ข้อควรระวังเวลาคัดลอกคำสั่งใน-cmd">5.5</a></td>
+</tr>
+<tr>
+<td>ภาษาไทยบนหน้าจอ (PowerShell / Windows Terminal) ดูเว้นวรรคแปลก หรือสระ/วรรณยุกต์ลอยห่าง</td>
+<td>ส่วนใหญ่เป็นการ<strong>แสดงผล</strong>ของ console ไม่ใช่ข้อความผิด (console วาดสระบน/ล่างของไทยไม่ดี) ให้ตั้ง <code>[Console]::OutputEncoding = [Text.Encoding]::UTF8</code> แล้วตรวจค่าจริงในไฟล์ผลลัพธ์ (Excel / Notepad) หรือส่งผลเข้าไฟล์ <code>... --probe 1 &gt; probe.txt</code> ตั้งแต่ v1.7.1 โปรแกรมเรียงสระ/วรรณยุกต์ ตัดตัวหนาที่วาดซ้ำ และแยกตราประทับออกจากบรรทัดแล้ว</td>
+</tr>
+<tr>
+<td><code>Input file or folder not found</code> ตอนใช้ <code>-i</code> เป็นโฟลเดอร์</td>
+<td>path ของโฟลเดอร์ผิด (เช่น มีโฟลเดอร์ย่อยเกินมา) ตรวจด้วย <code>Test-Path "D:\...\โฟลเดอร์"</code> หรือ <code>dir</code> ก่อน; โหมดโฟลเดอร์ใช้ <code>-i &lt;โฟลเดอร์&gt;</code> คู่กับ <code>--file-pattern</code> ดู 7.8</td>
+</tr>
+<tr>
+<td><code>ไม่มีหน้าไหนที่ข้อความใน --region ตรงกับ --match</code></td>
+<td>กรอบหรือ regex ไม่ตรง ตรวจด้วย <code>--probe 1-3 --region ... --match ...</code> (PDF ที่สแกนเป็นรูปภาพไม่มีข้อความให้อ่าน)</td>
+</tr>
+<tr>
+<td>build เตือน <code>NU1701</code> ของ <code>itext7.pdfsweep</code></td>
+<td>pdfSweep 3.0.x (รุ่นที่คู่กับ iText 7.2) มีเฉพาะ build ของ .NET Framework ใช้บน .NET 10 ได้ จึงปิดคำเตือนไว้ใน csproj (<code>NoWarn=&quot;NU1701&quot;</code>) ถ้าคำสั่ง <code>redact</code> error ตอนรัน ให้แจ้ง</td>
+</tr>
+<tr>
+<td><code>ไม่รู้จักคำสั่ง</code> / <code>ไม่รู้จัก option</code></td>
+<td>ตรวจการสะกด ดูรายการด้วย <code>itext-utils help &lt;command&gt;</code></td>
+</tr>
+<tr>
+<td><code>ต้องระบุ --input-file</code></td>
+<td>ใส่ option ที่จำเป็นไม่ครบ หรือ path มี <code>\&quot;</code> ท้าย ดู <a href="#53-ข้อควรระวังเรื่อง--ท้าย-path">5.3</a></td>
+</tr>
+<tr>
+<td><code>ไม่พบ bookmark '...'</code></td>
+<td>ชื่อไม่ตรง (ต้องตรงตัวพิมพ์) ลองใช้ path แบบ <code>a.b.c</code> หรือใช้ <code>--export-index --dry-run</code> ตรวจ</td>
+</tr>
+<tr>
+<td><code>หาเลขหน้าของ bookmark ... ไม่ได้ — ข้าม</code></td>
+<td>bookmark นั้นไม่ได้ชี้ไปหน้าในไฟล์ เช่น ชี้ไปไฟล์อื่นหรือ URL ดูรายชื่อใน log</td>
+</tr>
+<tr>
+<td><code>index file มีข้อมูลไม่ถูกต้อง</code></td>
+<td>แก้แถวตามเลขบรรทัดที่แสดง แล้วรันใหม่</td>
+</tr>
+<tr>
+<td><code>ถอดรหัส secret.key เดิมไม่ได้</code></td>
+<td>คัดลอก data folder มาจากเครื่องอื่น หรือไฟล์เสีย ให้รัน <code>install-license --file ...</code> ใหม่</td>
+</tr>
+<tr>
+<td><code>ถอดรหัส license ไม่ได้ (ไฟล์ถูกแก้ไข...)</code></td>
+<td><code>license.dat</code> ถูกแก้ไขหรือเสีย ให้ติดตั้ง license ใหม่</td>
+</tr>
+<tr>
+<td><code>แปลง license.dat เป็นรูปแบบใหม่ไม่สำเร็จ</code></td>
+<td>ไม่มีสิทธิ์เขียน data folder (license ยังใช้ได้) ให้รันด้วยสิทธิ์ Administrator หนึ่งครั้ง</td>
+</tr>
+<tr>
+<td><code>license.dat รูปแบบเดิมต้องใช้ secret.key แต่ไม่พบ</code></td>
+<td><code>secret.key</code> ของรูปแบบเดิมหายไป ให้รัน <code>install-license --file ...</code> ใหม่</td>
+</tr>
+<tr>
+<td><code>iText โหลด license ไม่สำเร็จ</code></td>
+<td>license หมดอายุ ไม่ตรงกับเวอร์ชัน iText หรือไฟล์ผิด ติดต่อผู้ดูแล license</td>
+</tr>
+<tr>
+<td><code>ยังไม่ได้ติดตั้ง iText license ... โหมด AGPL</code></td>
+<td>รัน <code>install-license</code></td>
+</tr>
+<tr>
+<td><code>เขียนไฟล์ลงโฟลเดอร์ ... ไม่ได้</code></td>
+<td>ไม่มีสิทธิ์เขียน ให้เลือกโฟลเดอร์อื่นหรือรันด้วยสิทธิ์ที่เหมาะสม</td>
+</tr>
+<tr>
+<td>split ช้ากว่าที่ควร</td>
+<td>ดู <a href="#213-การตั้งค่าเครื่องที่ช่วยได้มาก">21.3</a> โดยเฉพาะเรื่อง antivirus</td>
+</tr>
+<tr>
+<td>RAM สูงมาก</td>
+<td>ลด <code>--chunk-size</code> หรือ <code>--threads</code></td>
+</tr>
+<tr>
+<td>ข้อความใน HTML เป็นอักขระแปลก</td>
+<td>PDF ต้นฉบับไม่มี ToUnicode ที่ถูกต้อง ดู <a href="#82-สิ่งที่ได้และข้อจำกัด">8.2</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>ข้อมูลที่ควรแนบเมื่อแจ้งปัญหา:</p>
+<ol>
+<li>คำสั่งที่รัน</li>
+<li>exit code</li>
+<li>ไฟล์ log ของวันนั้น</li>
+<li><code>split-failed-*.csv</code> ถ้ามี</li>
+</ol>
+<hr />
+<h2 id="23-สำหรับนักพัฒนา-การเพิ่มคำสั่งใหม่">23. สำหรับนักพัฒนา: การเพิ่มคำสั่งใหม่<a class="anchor" href="#23-สำหรับนักพัฒนา-การเพิ่มคำสั่งใหม่" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<h3 id="231-โครงสร้างโปรเจ็ค">23.1 โครงสร้างโปรเจ็ค<a class="anchor" href="#231-โครงสร้างโปรเจ็ค" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code>.
+├─ .github/workflows/
+│  ├─ ci.yml                  build + test + ตรวจ CVE ทุก push/PR เข้า master
+│  └─ release.yml             push tag vX.Y.Z → test → publish win-x64 → zip + SHA256 → GitHub Release
+├─ Directory.Packages.props   เวอร์ชัน NuGet ทั้งหมด (Central Package Management)
+├─ global.json                pin .NET SDK 10.0.404 + test runner Microsoft Testing Platform
+├─ README.md                  ภาพรวม วิธีติดตั้ง และวิธีใช้ (หน้าแรกบน GitHub)
+├─ itext.pdfbookmark.filesplit.sln
+│
+├─ itext.pdfbookmark.filesplit/          โปรแกรมหลัก (itext-utils.exe)
+│  ├─ Program.cs              จุดเริ่มต้น: --lang, log, ไม่มี argument = เมนู, มี = รันคำสั่ง
+│  ├─ Cli/                    parser ของ argument, เมนูโต้ตอบ, help, ExitCodes, Ctrl+C
+│  ├─ Commands/               ★ CommandCatalog (นิยามคำสั่ง/option ที่เดียว) + handler ของแต่ละคำสั่ง
+│  ├─ Pdf/                    งาน PDF
+│  │  ├─ SplitPlanner.cs         วางแผนจาก bookmark (อ่าน /Outlines ตรง รองรับหลักล้านรายการ)
+│  │  ├─ SplitTextPlanner.cs     วางแผนจากข้อความในกรอบ (--split-by text)
+│  │  ├─ SplitTextProbe.cs       --probe แสดงข้อความพร้อมพิกัด
+│  │  ├─ SplitIndexFile.cs       อ่าน/เขียน index file
+│  │  ├─ PdfSplitter.cs          เขียนไฟล์ผลลัพธ์แบบ parallel เป็นงานย่อย
+│  │  ├─ SplitBatch.cs           โหมดโฟลเดอร์ + ลบ/ย้ายต้นฉบับ
+│  │  ├─ Extraction/             pdf2data
+│  │  ├─ Protection/             encrypt / decrypt
+│  │  ├─ Redaction/              redact (pdfSweep)
+│  │  ├─ Templating/             html2pdf โหมด template + data source
+│  │  └─ Watermark/              ลายน้ำ + รายชื่อฟอนต์ในเครื่อง
+│  ├─ Security/               ติดตั้ง/โหลด license (LicenseVault = DPAPI LocalMachine)
+│  ├─ Config/                 AppPaths (โฟลเดอร์ข้อมูล), AppConfig (config.json)
+│  ├─ Logging/                AppLog: log ลงจอ + ไฟล์
+│  ├─ IO/                     FileUtil (เขียนไฟล์แบบ atomic ฯลฯ)
+│  ├─ Localization/           Messages.resx (อังกฤษ) + Messages.th.resx (ไทย)
+│  ├─ Samples/                ตัวอย่าง template, data, กฎ redact
+│  ├─ scripts/                sonar-scan.ps1, Get-SonarReport.ps1, SonarEnv.ps1
+│  ├─ docs/                   COMMANDS.md (อ้างอิงคำสั่ง + Changelog), CODE_REVIEW_SONARQUBE.md
+│  └─ USER_GUIDE.html         คู่มือนี้ (คัดลอกไปข้าง exe ตอน build/publish)
+│
+└─ itext.pdfbookmark.filesplit.Tests/    unit/integration test (xunit.v3 บน Microsoft Testing Platform)
+</code></pre>
+<p>ไฟล์ที่ไม่อยู่ใน git: <code>.env</code> (token ของ SonarQube), <code>License/</code> (ไฟล์ license ของ iText), <code>ExampleFiles/</code> (PDF ตัวอย่างที่มีข้อมูลจริง), <code>artifacts/</code>, <code>publish/</code></p>
+<h3 id="232-ขั้นตอนเพิ่มคำสั่ง">23.2 ขั้นตอนเพิ่มคำสั่ง<a class="anchor" href="#232-ขั้นตอนเพิ่มคำสั่ง" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<ol>
+<li>
+<p>สร้าง <code>Commands/XxxCommand.cs</code> ที่มีเมธอด <code>public static int Run(ParsedArgs args)</code> และคืน exit code จาก <code>ExitCodes</code></p>
+</li>
+<li>
+<p>ถ้าคำสั่งใช้ iText ให้เรียก <code>LicenseGuard.LoadBeforeProcessing()</code> ก่อนเริ่มงาน</p>
+</li>
+<li>
+<p>เพิ่ม <code>CommandDefinition</code> ใน <code>CommandCatalog.cs</code> ตัวอย่าง:</p>
+<pre><code class="language-csharp">public static readonly CommandDefinition Merge = new()
+{
+    Name = &quot;merge&quot;,
+    Aliases = [&quot;mergepdf&quot;],
+    MenuTitle = &quot;MergePDF&quot;,
+    Description = &quot;รวมหลายไฟล์ PDF เป็นไฟล์เดียว&quot;,
+    Options =
+    [
+        new(&quot;input-path&quot;, &quot;i&quot;, &quot;โฟลเดอร์ที่มีไฟล์ PDF&quot;, Required: true, Aliases: [&quot;input&quot;]),
+        new(&quot;output-file&quot;, &quot;o&quot;, &quot;ไฟล์ปลายทาง&quot;, Required: true, Aliases: [&quot;output&quot;]),
+        new(&quot;sort&quot;, null, &quot;เรียงตามชื่อไฟล์&quot;, IsFlag: true),
+    ],
+    Examples = [&quot;merge -i D:\\in -o D:\\out\\all.pdf --sort&quot;],
+    Handler = MergeCommand.Run,
+};
+</code></pre>
+</li>
+<li>
+<p>เพิ่มคำสั่งใหม่ลงใน <code>MenuItems</code> ตามลำดับที่ต้องการให้แสดงในเมนู</p>
+</li>
+<li>
+<p>อัปเดตคู่มือนี้:</p>
+<ul>
+<li>เพิ่มบรรทัดในตาราง <a href="#1-ภาพรวม">1</a></li>
+<li>เพิ่มหัวข้อของคำสั่งใหม่ โดยใช้แม่แบบใน 23.3</li>
+<li>คำสั่งใหม่เป็น<strong>หัวข้อหลัก</strong> (<code>## N.</code>) วางตามลำดับเมนู แล้วเลื่อนเลขหัวข้อที่ตามมา รวมถึงสารบัญและลิงก์ <code>(#...)</code> ที่อ้างถึง ไม่ใช้เลขแบบ 9A / 9B</li>
+<li>เพิ่มรายการใน <a href="#24-ประวัติการเปลี่ยนแปลง">24</a></li>
+</ul>
+</li>
+</ol>
+<h3 id="233-แม่แบบหัวข้อคำสั่งในคู่มือ">23.3 แม่แบบหัวข้อคำสั่งในคู่มือ<a class="anchor" href="#233-แม่แบบหัวข้อคำสั่งในคู่มือ" aria-label="ลิงก์หัวข้อนี้">#</a></h3>
+<pre><code class="language-markdown">## N. คำสั่ง `xxx`
+
+คำอธิบายสั้นๆ ว่าคำสั่งทำอะไร
+
+**ชื่ออื่นของคำสั่ง:** `...`
+
+### N.1 Options
+
+| Option | ย่อ | ชื่ออื่น | จำเป็น | ค่าเริ่มต้น | รายละเอียด |
+|---|---|---|---|---|---|
+| `--xxx` | `-x` | | ✔ | – | ... |
+
+### N.2 การทำงาน / กติกา
+
+### N.3 ตัวอย่าง
+
+```bat
+itext-utils xxx ...
+```
+</code></pre>
+<hr />
+<h2 id="24-ประวัติการเปลี่ยนแปลง">24. ประวัติการเปลี่ยนแปลง<a class="anchor" href="#24-ประวัติการเปลี่ยนแปลง" aria-label="ลิงก์หัวข้อนี้">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>เวอร์ชัน</th>
+<th>วันที่</th>
+<th>รายการ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1.31</td>
+<td>9.12.2026</td>
+<td><code>split --compress</code> บีบอัดไฟล์ที่แยกแบบไม่เสียคุณภาพด้วย iText (ไม่ต้องมี license เพิ่ม ไม่ต้องใช้ qpdf) ลดขนาดราว 6% โดยเฉลี่ย สูงสุด 15%</td>
+</tr>
+<tr>
+<td>1.30</td>
+<td>9.12.2026</td>
+<td>ภาษาไทยถูกต้องในทุกคำสั่ง (<code>--probe</code>, <code>split --region</code>, <code>extract</code>, ตาราง, <code>redact</code>): สระบน/ล่างและวรรณยุกต์ไม่สลับที่ (<code>โทรศัพท์</code> ไม่เป็น <code>โทรศพทั์</code>), ไม่มีช่องว่างเกิน (<code>ฝ่าย</code>), ตัดตัวหนาแบบวาดซ้ำ (<code>กรุงศรี</code> ไม่เป็น <code>กกรรงงุุ</code>), ตราประทับ "สำเนา" ไม่ปนกลางบรรทัด, ปีไม่ถูกแยก (<code>2566</code>), <code>ต่ำ</code> ไม่เป็น <code>ตำ่า</code>; <code>split</code> แจ้ง "ไม่พบไฟล์หรือโฟลเดอร์" เมื่อ path ของโฟลเดอร์ผิด; เพิ่มตัวอย่างโหมดโฟลเดอร์ใน 7.8 และหัวข้อแก้ปัญหาภาษาไทยบน console (22)</td>
+</tr>
+<tr>
+<td>1.29</td>
+<td>8.12.2026</td>
+<td><code>extract</code> อ่านหลายหน้า (<code>1-3</code>, <code>last</code>, <code>2-last</code>, <code>*</code> ใช้ค่าแรกที่เจอ), ตำแหน่งสำรอง (ชื่อ field ซ้ำ), ตาราง (<code>table</code> กำหนดคอลัมน์ด้วย x, หลายกรอบ, ต่อหลายหน้า, <code>wrap</code>) เขียนเป็นตารางลูก (Excel sheet / CSV ไฟล์แยก / JSON array) และ <code>--probe-region</code> หาค่า x ของคอลัมน์ (10.6)</td>
+</tr>
+<tr>
+<td>1.28</td>
+<td>8.12.2026</td>
+<td>คำสั่งใหม่ <code>extract</code>: ดึงค่าตามตำแหน่งจากไฟล์ field (<code>page:left,top,width,height | ชื่อ | regex</code>) เป็น JSON / CSV / Excel / TXT ไม่ต้องใช้ license pdf2Data, <code>--record-by</code> สำหรับไฟล์ที่รวมหลายฉบับ, <code>--probe</code> แสดงบรรทัดพร้อมใช้ในไฟล์ field (10.6)</td>
+</tr>
+<tr>
+<td>1.27</td>
+<td>2.12.2026</td>
+<td><code>--probe all</code> (และ <code>*</code>) ใช้ได้กับ <code>split</code> / <code>redact</code> / <code>pdf2data</code>; เพิ่มคำแนะนำ template pdf2Data: anchor หน้าแรก และ <code>split</code> แยกฉบับก่อนใช้ <code>page: 1</code> (10.5)</td>
+</tr>
+<tr>
+<td>1.26</td>
+<td>2.12.2026</td>
+<td><code>pdf2data</code> เปลี่ยนเป็น pdf2Data 3.0.0 ให้ตรงกับ license (3.1.1 ใช้ไม่ได้), JSON สร้างจากผลของ pdf2Data เอง (โครงสร้างใหม่ มีสถิติ field, <code>both</code> อ่านรอบเดียว), เพิ่ม <code>pdf2data --probe</code> และ <code>--template</code> ไม่บังคับเมื่อใช้ <code>--probe</code> (10.2–10.5)</td>
+</tr>
+<tr>
+<td>1.25</td>
+<td>2.12.2026</td>
+<td><code>redact</code> ค้นคำไทยได้ถูกต้อง (แก้อักษรไทยที่เพี้ยนก่อนค้น regex) และเพิ่ม <code>redact --probe</code> (11.1, 11.2, 11.3)</td>
+</tr>
+<tr>
+<td>1.24</td>
+<td>1.12.2026</td>
+<td>7.9 เพิ่มตัวอย่างเลขบัญชีที่มีทั้งแบบมีขีดและไม่มีขีดในไฟล์เดียวกัน (<code>-?</code> + <code>--strip "-"</code>) พร้อมผลทดสอบและวิธีตรวจ index</td>
+</tr>
+<tr>
+<td>1.23</td>
+<td>1.12.2026</td>
+<td><code>split</code> โหมดโฟลเดอร์รองรับ <code>--export-index &lt;โฟลเดอร์&gt;</code>: index แยกต่อต้นฉบับ <code>&lt;ชื่อต้นฉบับ&gt;.csv</code> (7.1, 7.5)</td>
+</tr>
+<tr>
+<td>1.22</td>
+<td>1.12.2026</td>
+<td><code>split --threads</code> ค่าเริ่มต้นเปลี่ยนเป็นจำนวน CPU ÷ 2 (ไม่เกิน 8) จากผลโหลดเทสต์ (เร็วกว่าเดิม ~27%, RAM น้อยลง); <code>Measure-SplitLoad.ps1</code> รับ <code>-Threads 4,8,16</code> ผ่าน <code>pwsh -File</code> ได้; 21.5 เพิ่มผลวัด v1.3.2 ทั้งงาน (NVMe 25–35 วินาที, SSD ต่อ USB 69 วินาที)</td>
+</tr>
+<tr>
+<td>1.21</td>
+<td>1.12.2026</td>
+<td>21.5 เพิ่มผลวัดขั้นเขียนไฟล์แยกตาม disk (รวมเวลา flush cache), วิธีวัดเวลาจริงด้วย <code>Write-VolumeCache</code>, คำแนะนำเรื่องพื้นที่ว่างและ Defer-Write; ผลโหลดเทสต์ (thread / CPU / RAM / disk) และ spec เครื่องแนะนำสำหรับงาน 19 ล้านไฟล์ใน 24 ชั่วโมง</td>
+</tr>
+<tr>
+<td>1.20</td>
+<td>30.11.2026</td>
+<td><code>split --split-by text</code> อ่านข้อความเร็วขึ้นราว 7 เท่า (จำข้อความของ Form ที่ทุกหน้าเรียกซ้ำ, ตั้งค่า GC ใหม่); 21.5 เพิ่มผลวัดจริงและคำแนะนำให้เขียน output ลง disk ในเครื่อง</td>
+</tr>
+<tr>
+<td>1.19</td>
+<td>30.11.2026</td>
+<td><code>split</code> เร็วขึ้น: <code>--split-by text</code> เก็บ cache ฟอนต์ข้ามหน้า (เร็วขึ้นราว 20%), แบ่งงานย่อยให้ทุก thread อัตโนมัติ และ <code>--chunk-size</code> = จำนวนไฟล์ก่อนเปิดต้นฉบับใหม่ต่อ thread; เพิ่ม 21.5 งานระดับหลายล้านไฟล์</td>
+</tr>
+<tr>
+<td>1.18</td>
+<td>30.11.2026</td>
+<td><code>split --probe</code> และข้อความในกรอบ: แก้อักษรไทยที่เพี้ยนจาก PDF (สระอำซ้ำ, วรรณยุกต์ PUA, U+0E00, อักขระควบคุม, ช่องว่างก่อนสระ) และเว้นวรรคระหว่างข้อความที่อยู่ห่างกัน (7.9)</td>
+</tr>
+<tr>
+<td>1.17</td>
+<td>26.11.2026</td>
+<td>ปรับให้ตรงกับ README: ติดตั้งจาก GitHub Release + ตรวจ SHA256 (3.1), build/publish จาก solution (3.2–3.3), ข้อควรระวังคัดลอกคำสั่งใน cmd (5.5), ตัวอย่าง <code>--split-by text</code> ในเริ่มต้นใช้งาน, โครงสร้างโปรเจกต์ (23.1), การแก้ปัญหา exe 0 byte</td>
+</tr>
+<tr>
+<td>1.16</td>
+<td>26.11.2026</td>
+<td><code>split --split-by text</code>: แยกตามข้อความในกรอบ (<code>--region</code>, <code>--match</code>, <code>--strip</code>, <code>--group-on</code>), ข้ามหน้าปก, ชื่อไฟล์จากค่าที่จับได้, <code>--probe</code> หาพิกัด</td>
+</tr>
+<tr>
+<td>1.15</td>
+<td>25.11.2026</td>
+<td>license เข้ารหัสด้วย Windows DPAPI โดยตรง ไม่มี <code>secret.key</code> อีกต่อไป, แปลง <code>license.dat</code> รูปแบบเดิมให้อัตโนมัติ, <code>--status</code> แสดงวิธีป้องกันแทนบรรทัด <code>secret.key</code></td>
+</tr><tr>
+<td>1.14</td>
+<td>30.09.2026</td>
+<td><code>pdf2data</code> ใช้ pdf2Data 3.1.1 ตาม license 3.* (template เป็น PDF, JSON ไม่มีสถิติ field, <code>both</code> อ่าน 2 รอบ)</td>
+</tr>
+<tr>
+<td>1.13</td>
+<td>30.09.2026</td>
+<td>คำสั่ง <code>pdf2data</code> (template .p2d → JSON/XML, ทั้งโฟลเดอร์แบบ parallel, <code>--summary</code> CSV) เป็นหัวข้อ 10 และเลื่อนหัวข้อที่ตามมา</td>
+</tr>
+<tr>
+<td>1.12</td>
+<td>30.09.2026</td>
+<td>จัดเลขหัวข้อใหม่: ทุกคำสั่งเป็นหัวข้อหลักของตัวเอง (7–17) เรียงตามลำดับเมนู, สารบัญใหม่, แก้ลิงก์ภายในเอกสาร; เอา <code>OutputLimit</code> ออก (Scriban 7.4 ไม่มี)</td>
+</tr>
+<tr>
+<td>1.11</td>
+<td>30.09.2026</td>
+<td>แก้ build error (watermark <code>ShowTextAligned</code>, decrypt <code>--info</code>), อัปเดต Scriban เป็น 7.4.0 (แก้ช่องโหว่ของ 6.x), ปิดคำเตือน NU1701 ของ pdfSweep</td>
+</tr>
+<tr>
+<td>1.10</td>
+<td>30.09.2026</td>
+<td>แยกเมนู/คำสั่ง <code>fonts</code> (รายชื่อฟอนต์, <code>--filter</code>, <code>--refresh</code>, <code>--path</code>) ออกจาก <code>watermark</code> (ลบ <code>--list-fonts</code> / <code>--refresh-fonts</code>)</td>
+</tr>
+<tr>
+<td>1.9</td>
+<td>30.09.2026</td>
+<td>watermark: เก็บรายชื่อฟอนต์ไว้ใน <code>font-cache.json</code> + <code>--refresh-fonts</code>; encrypt: <code>--password</code> รหัสเดียวใช้ทั้งเปิดอ่านและ admin (ค่าเริ่มต้นเมื่อใส่รหัสเดียว), <code>--no-user-password</code>; redact: <code>--preview-pages</code> (ค่าเริ่มต้นตรวจหน้าแรก)</td>
+</tr>
+<tr>
+<td>1.8</td>
+<td>30.09.2026</td>
+<td>คำสั่ง <code>watermark</code>: ข้อความหลายบรรทัด + ตัวแปร, ฟอนต์ในเครื่อง (<code>--font</code>, <code>--list-fonts</code>) หรือไฟล์ฟอนต์ (.ttf/.otf/.ttc), ตรวจตัวอักษรที่ฟอนต์ไม่มี, สี/ความโปร่งใส/มุม/ตำแหน่ง/tile, วางใต้หรือทับเนื้อหา, เลือกหน้า</td>
+</tr>
+<tr>
+<td>1.7</td>
+<td>30.09.2026</td>
+<td>คำสั่ง <code>encrypt</code> (รหัส owner/admin + ผู้ใช้, สิทธิ์ 8 แบบ, AES-256/128, RC4) และ <code>decrypt</code> (ต้องใช้รหัส owner, <code>--info</code> ดูสถานะ), ใส่รหัสแบบซ่อน / <code>env:</code> / <code>file:</code></td>
+</tr>
+<tr>
+<td>1.6</td>
+<td>30.09.2026</td>
+<td><code>redact --list</code> แสดงข้อความที่จะถูกปิดบนหน้าจอโดยไม่สร้างไฟล์, <code>--report</code> เขียน CSV รายการจุดที่ปิดพร้อมข้อความ (ใช้ตรวจหรือเก็บเป็น audit), ชื่อกฎของแต่ละจุด</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>30.09.2026</td>
+<td>คำสั่ง <code>redact</code>: ระบุพื้นที่ (inline/CSV, pt/mm/cm/in, พิกัดมุมบนซ้าย), regex / regex-file / preset (thai-id, phone, email, bank-account, credit-card), <code>--preview</code>, ทั้งโฟลเดอร์แบบ parallel, ตัวอย่างใน <code>Samples\redact\</code></td>
+</tr>
+<tr>
+<td>1.4</td>
+<td>29.09.2026</td>
+<td><code>html2pdf</code> โหมด template + data: template แยก section (วิธี B), แบ่งหน้าพร้อมยอดยกมา/ยอดยกไป, เลขหน้ารวม, ข้อมูล CSV/Excel/JSON/JSON Lines, master-detail แบบ in-memory และแบบ stream, <code>--limit</code>, <code>--save-html</code>, <code>--dry-run</code>, ตัวอย่างใน <code>Samples\</code></td>
+</tr>
+<tr>
+<td>1.3</td>
+<td>29.09.2026</td>
+<td>เพิ่มคำสั่ง <code>html2pdf</code> (pdfHTML: ไฟล์เดียว/ทั้งโฟลเดอร์แบบ parallel, ฟอนต์เพิ่มเติม, bookmark จากหัวข้อ)</td>
+</tr>
+<tr>
+<td>1.2</td>
+<td>29.09.2026</td>
+<td>เปลี่ยนเป็น .NET 10, เพิ่มเมนู/คำสั่ง <code>redact</code> (โครงไว้ก่อน ยังไม่ทำงาน)</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>29.09.2026</td>
+<td>สร้าง <code>secret.key</code> อัตโนมัติตอนรันครั้งแรก (กันลืม), ป้องกันการเขียนทับ key เมื่อรันหลาย process พร้อมกัน, เตือนเมื่อ key ใหม่ไม่ตรงกับ <code>license.dat</code> เดิม</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>29.09.2026</td>
+<td>เวอร์ชันแรก: <code>split</code> (bookmark, index file, parallel, dry-run/export-index, รายงานไฟล์ที่ล้มเหลว), <code>pdf2html</code> (ข้อความพร้อมตำแหน่ง), <code>install-license</code> (เข้ารหัส AES-256-GCM + DPAPI), <code>set-log-path</code> (แยก log กับ license report), โหมดเมนู</td>
+</tr>
+</tbody>
+</table></div>
+
+    </div>
+  </main>
+</div>
+<button class="totop" id="toTop" type="button" aria-label="กลับด้านบน">↑</button>
+<script>
+(function () {
+  var root = document.documentElement, KEY = 'itext-utils-guide-theme';
+  try { var saved = localStorage.getItem(KEY); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  document.getElementById('themeBtn').onclick = function () {
+    var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark'
+             : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  };
+
+  // ปุ่ม copy ในกล่องโค้ด
+  document.querySelectorAll('pre').forEach(function (pre) {
+    var b = document.createElement('button'); b.className = 'copy'; b.type = 'button'; b.textContent = 'คัดลอก';
+    b.onclick = function () {
+      var text = pre.querySelector('code').innerText;
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () {
+        b.textContent = 'คัดลอกแล้ว'; setTimeout(function () { b.textContent = 'คัดลอก'; }, 1500);
+      }, function () {
+        var r = document.createRange(); r.selectNodeContents(pre.querySelector('code'));
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      });
+    };
+    pre.appendChild(b);
+  });
+
+  // สารบัญ: เปิด/ปิดหัวข้อย่อย, ไฮไลต์หัวข้อที่กำลังอ่าน, ค้นหา
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('#toc a'));
+  var l2 = Array.prototype.slice.call(document.querySelectorAll('#toc li.l2'));
+  var expanded = false;
+  document.getElementById('expandAll').onclick = function () {
+    expanded = !expanded;
+    l2.forEach(function (li) { li.classList.toggle('open', expanded); });
+    this.textContent = expanded ? 'ย่อสารบัญ' : 'ขยายสารบัญทั้งหมด';
+  };
+  var heads = tocLinks.map(function (a) { return document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1))); });
+  function onScroll() {
+    var y = window.scrollY + 80, current = 0;
+    heads.forEach(function (h, i) { if (h && h.offsetTop <= y) current = i; });
+    tocLinks.forEach(function (a, i) { a.classList.toggle('active', i === current); });
+    if (!expanded && !filter.value) {
+      var li = tocLinks[current] && tocLinks[current].closest('li.l2');
+      l2.forEach(function (x) { x.classList.toggle('open', x === li); });
+    }
+    document.getElementById('toTop').style.display = window.scrollY > 600 ? 'block' : 'none';
+  }
+  var filter = document.getElementById('filter');
+  filter.oninput = function () {
+    var q = filter.value.trim().toLowerCase();
+    l2.forEach(function (li) {
+      var any = false;
+      li.querySelectorAll('li.l3').forEach(function (s) {
+        var hit = !q || s.textContent.toLowerCase().indexOf(q) >= 0;
+        s.classList.toggle('hidden', !hit); any = any || hit;
+      });
+      var self = !q || li.querySelector('a').textContent.toLowerCase().indexOf(q) >= 0;
+      li.classList.toggle('hidden', !(self || any));
+      li.classList.toggle('open', !!q && (self || any));
+      if (q && self && !any) li.querySelectorAll('li.l3').forEach(function (s) { s.classList.remove('hidden'); });
+    });
+    if (!q) onScroll();
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // มือถือ: เมนูสารบัญ
+  document.getElementById('menuBtn').onclick = function () { document.body.classList.toggle('nav-open'); };
+  tocLinks.forEach(function (a) { a.addEventListener('click', function () { document.body.classList.remove('nav-open'); }); });
+  document.getElementById('toTop').onclick = function () { window.scrollTo({ top: 0, behavior: 'smooth' }); };
+})();
+</script>
+</body>
+</html>

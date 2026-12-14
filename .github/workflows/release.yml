@@ -1,0 +1,72 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: write
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  SOLUTION: itext.pdfbookmark.filesplit.sln
+  PROJECT: itext.pdfbookmark.filesplit/itext.pdfbookmark.filesplit.csproj
+  PACKAGE_NAME: itext-utils-win-x64
+
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup .NET (version pinned in global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Read version from tag
+        id: version
+        shell: pwsh
+        run: |
+          $tag = '${{ github.ref_name }}'
+          if ($tag -notmatch '^v(\d+\.\d+\.\d+)(-[0-9A-Za-z.-]+)?$') { throw "Tag '$tag' is not SemVer (vMAJOR.MINOR.PATCH)" }
+          "version=$($Matches[1])$($Matches[2])" >> $env:GITHUB_OUTPUT
+          "prerelease=$([bool]$Matches[2])".ToLowerInvariant() >> $env:GITHUB_OUTPUT
+
+      - name: Restore
+        run: dotnet restore ${{ env.SOLUTION }}
+
+      - name: Test
+        run: dotnet test --solution ${{ env.SOLUTION }} -c Release --no-restore
+
+      # Not single-file / trimmed: pdfium.dll is native and pdf2data/pdfSweep are .NET Framework assemblies
+      - name: Publish (self-contained win-x64)
+        run: >
+          dotnet publish ${{ env.PROJECT }} -c Release -r win-x64 --self-contained true
+          -p:Version=${{ steps.version.outputs.version }}
+          -o publish/${{ env.PACKAGE_NAME }}
+
+      - name: Package and checksum
+        shell: pwsh
+        run: |
+          $zip = "publish/${{ env.PACKAGE_NAME }}-v${{ steps.version.outputs.version }}.zip"
+          Compress-Archive -Path "publish/${{ env.PACKAGE_NAME }}/*" -DestinationPath $zip -Force
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $(Split-Path $zip -Leaf)" | Set-Content "$zip.sha256" -Encoding ascii
+          Get-Content "$zip.sha256"
+
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = Get-ChildItem publish -File -Filter '${{ env.PACKAGE_NAME }}-v*' | ForEach-Object FullName
+          $releaseArgs = @('${{ github.ref_name }}') + $files + @('--title', '${{ github.ref_name }}', '--generate-notes', '--verify-tag')
+          if ('${{ steps.version.outputs.prerelease }}' -eq 'true') { $releaseArgs += '--prerelease' }
+          gh release create @releaseArgs

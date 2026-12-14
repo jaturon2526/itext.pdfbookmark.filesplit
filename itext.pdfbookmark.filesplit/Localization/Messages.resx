@@ -1,0 +1,537 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="Arg_NumberRange" xml:space="preserve"><value>--{0} must be a number {1}-{2}</value></data>
+  <data name="Arg_OptionNeedsValue" xml:space="preserve"><value>Option --{0} requires a value</value></data>
+  <data name="Arg_PathHasQuote" xml:space="preserve"><value>--{0} contains a quote character: {1}
+This usually comes from a trailing \ right before the closing quote, e.g. "D:\out\" — remove the trailing \ or use / instead</value></data>
+  <data name="Arg_Required" xml:space="preserve"><value>--{0} is required</value></data>
+  <data name="Arg_UnknownOption" xml:space="preserve"><value>Unknown option '{0}'</value></data>
+  <data name="Batch_FileResult" xml:space="preserve"><value>Result: created {0:N0}/{1:N0} files, failed {2:N0} → {3}</value></data>
+  <data name="Batch_FolderNeedsOutput" xml:space="preserve"><value>When the input is a folder, set --output-path to an output folder</value></data>
+  <data name="Batch_InputMissing" xml:space="preserve"><value>Input file or folder not found: {0}</value></data>
+  <data name="Batch_JobFailed" xml:space="preserve"><value>{0} '{1}' failed</value></data>
+  <data name="Batch_NoPdf" xml:space="preserve"><value>No .pdf files in {0}</value></data>
+  <data name="Batch_SourceFailed" xml:space="preserve"><value>Splitting '{0}' failed ({1}): {2}</value></data>
+  <data name="Cli_CommandFailed" xml:space="preserve"><value>Command '{0}' failed: {1}</value></data>
+  <data name="Cli_UnknownCommand" xml:space="preserve"><value>Unknown command '{0}'</value></data>
+  <data name="Cmd_Decrypt_Desc" xml:space="preserve"><value>Remove a PDF password (needs the owner/admin password) or show encryption status</value></data>
+  <data name="Cmd_Encrypt_Desc" xml:space="preserve"><value>Password-protect PDF (one password, or separate admin / open passwords) and set permissions</value></data>
+  <data name="Cmd_Extract_Desc" xml:space="preserve"><value>Extract field values from fixed areas of PDF pages to JSON / CSV / Excel / TXT (own text reader, Thai fixed, no pdf2Data license)</value></data>
+  <data name="Cmd_Fonts_Desc" xml:space="preserve"><value>List installed fonts and refresh the list after installing new fonts</value></data>
+  <data name="Cmd_Fonts_Menu" xml:space="preserve"><value>Fonts (list / refresh fonts)</value></data>
+  <data name="Cmd_Help_Desc" xml:space="preserve"><value>Show usage</value></data>
+  <data name="Cmd_Html2Pdf_Desc" xml:space="preserve"><value>Convert HTML to PDF with pdfHTML (HTML files, or template + data)</value></data>
+  <data name="Cmd_InstallLicense_Desc" xml:space="preserve"><value>Install a license file (.json), encrypted</value></data>
+  <data name="Cmd_Pdf2Data_Desc" xml:space="preserve"><value>Extract data from PDF with an iText pdf2Data 3.x template to JSON / XML</value></data>
+  <data name="Cmd_Pdf2Html_Desc" xml:space="preserve"><value>Convert PDF to HTML (text with positions)</value></data>
+  <data name="Cmd_Redact_Desc" xml:space="preserve"><value>Redact data in PDF with pdfSweep: by area and/or regex</value></data>
+  <data name="Cmd_SetLogPath_Desc" xml:space="preserve"><value>Set the log folder (program + iText) and the license usage report folder</value></data>
+  <data name="Cmd_Split_Desc" xml:space="preserve"><value>Split PDF files by bookmark or by text found in an area of the page</value></data>
+  <data name="Cmd_Watermark_Desc" xml:space="preserve"><value>Add a text watermark (Thai supported; installed font or font file)</value></data>
+  <data name="Common_FolderNeedsFolderOutput" xml:space="preserve"><value>When the input is a folder, --output-path must be a folder</value></data>
+  <data name="Common_MoreFilesInLog" xml:space="preserve"><value>... and {0:N0} more files (see the log)</value></data>
+  <data name="Common_No" xml:space="preserve"><value>no</value></data>
+  <data name="Common_Yes" xml:space="preserve"><value>yes</value></data>
+  <data name="Config_ReadFailed" xml:space="preserve"><value>Cannot read the config ({0}): {1} — using defaults</value></data>
+  <data name="Data_DetailFormat" xml:space="preserve"><value>--detail must be name=path (got '{0}')</value></data>
+  <data name="Data_DetailLoaded" xml:space="preserve"><value>Loaded detail '{0}': {1:N0} rows, {2:N0} keys</value></data>
+  <data name="Data_DetailNeedsKey" xml:space="preserve"><value>--detail requires a key (--key or data.key in template.json)</value></data>
+  <data name="Data_DetailNotSorted" xml:space="preserve"><value>--data-sorted: detail '{0}' is not sorted by {1} ('{2}' comes before '{3}')</value></data>
+  <data name="Data_DetailOrphans" xml:space="preserve"><value>detail '{0}' has {1:N0} rows whose key is not in the master (unused)</value></data>
+  <data name="Data_DetailUnusedKeys" xml:space="preserve"><value>detail '{0}' has {1:N0} keys not in the master (unused)</value></data>
+  <data name="Data_DuplicateColumn" xml:space="preserve"><value>{0}: duplicate column name '{1}'</value></data>
+  <data name="Data_FileMissing" xml:space="preserve"><value>Data file not found: {0}</value></data>
+  <data name="Data_JsonLineError" xml:space="preserve"><value>{0} line {1}: {2}</value></data>
+  <data name="Data_JsonNoDetail" xml:space="preserve"><value>JSON data can nest lists itself — --detail is not needed</value></data>
+  <data name="Data_JsonObjectRequired" xml:space="preserve"><value>Must be a JSON object</value></data>
+  <data name="Data_KeyColumnMissing" xml:space="preserve"><value>Key column '{0}' not found in {1}</value></data>
+  <data name="Data_MasterNotSorted" xml:space="preserve"><value>--data-sorted: the master is not sorted by {0} ('{1}' comes before '{2}')</value></data>
+  <data name="Decrypt_NeedPassword" xml:space="preserve"><value>Set --password (owner password) or use --info to show the encryption status</value></data>
+  <data name="Decrypt_NeedsPassword" xml:space="preserve"><value>This file needs a password to open — set --password</value></data>
+  <data name="Disposal_Keep" xml:space="preserve"><value>kept in place</value></data>
+  <data name="Disposal_MoveFailed" xml:space="preserve"><value>Moving source '{0}' failed (still in place): {1}</value></data>
+  <data name="Disposal_MoveTo" xml:space="preserve"><value>moved to {0}</value></data>
+  <data name="Disposal_Moved" xml:space="preserve"><value>Source moved to: {0}</value></data>
+  <data name="Disposal_NoFreeName" xml:space="preserve"><value>No free file name in {0} (tried {1:N0} names)</value></data>
+  <data name="Disposal_NoRecycleBin" xml:space="preserve"><value>this drive has no Recycle Bin (network/UNC/removable), so the file is not deleted — use --move-source-to instead</value></data>
+  <data name="Disposal_NotDeleted" xml:space="preserve"><value>Source '{0}' not deleted: {1}</value></data>
+  <data name="Disposal_Recycle" xml:space="preserve"><value>sent to the Recycle Bin</value></data>
+  <data name="Disposal_RecycleFailed" xml:space="preserve"><value>Sending to the Recycle Bin failed (the file may be open)</value></data>
+  <data name="Disposal_RecycleFailedLog" xml:space="preserve"><value>Sending source '{0}' to the Recycle Bin failed (still in place — it may be open in another program)</value></data>
+  <data name="Disposal_Recycled" xml:space="preserve"><value>Source sent to the Recycle Bin: {0}</value></data>
+  <data name="Encrypt_BadAlgorithm" xml:space="preserve"><value>--algorithm does not support '{0}' (use aes256, aes128)</value></data>
+  <data name="Encrypt_NeedPassword" xml:space="preserve"><value>Set --password or --owner-password / --user-password</value></data>
+  <data name="Encrypt_NoUserPassword" xml:space="preserve"><value>--no-user-password: anyone can open the file without a password, restricted by --permissions</value></data>
+  <data name="Encrypt_NonAsciiPassword" xml:space="preserve"><value>The password has non-English characters — some PDF readers may not open it; use aes256 or an English password</value></data>
+  <data name="Encrypt_Permissions" xml:space="preserve"><value>Permissions: {0} | {1}</value></data>
+  <data name="Encrypt_Rc4Removed" xml:space="preserve"><value>--algorithm rc4 has been removed because RC4 is no longer secure; use aes256 (default) or aes128 for older readers</value></data>
+  <data name="Encrypt_SamePasswords" xml:space="preserve"><value>The open and admin passwords are the same — anyone with it gets full permission (--permissions does not apply to them). To restrict readers, use a separate --user-password or --no-user-password</value></data>
+  <data name="Extract_BadFormat" xml:space="preserve"><value>Invalid --format &apos;{0}&apos; (use json, csv, xlsx or txt)</value></data>
+  <data name="Extract_BadRegex" xml:space="preserve"><value>invalid regex &apos;{0}&apos;: {1}</value></data>
+  <data name="Extract_Cancelled" xml:space="preserve"><value>Cancelled — no result file was written</value></data>
+  <data name="Extract_CtrlC" xml:space="preserve"><value>Stopping after the pages being read (no result file will be written)...</value></data>
+  <data name="Extract_Done" xml:space="preserve"><value>extract done: {0:N0} files → {1:N0} rows, failed {2:N0} ({3:N1}s)</value></data>
+  <data name="Extract_FieldDuplicate" xml:space="preserve"><value>field name &apos;{0}&apos; is used twice</value></data>
+  <data name="Extract_FieldFileEmpty" xml:space="preserve"><value>{0} has no fields (one line per field: page:left,top,width,height | Name | regex)</value></data>
+  <data name="Extract_FieldFileMissing" xml:space="preserve"><value>Field file not found: {0}</value></data>
+  <data name="Extract_FieldFormat" xml:space="preserve"><value>expected pages:left,top,width,height | Name | regex (regex optional), e.g. 1:63,86,190,14 | FullName</value></data>
+  <data name="Extract_FieldLine" xml:space="preserve"><value>{0} line {1}: {2}</value></data>
+  <data name="Extract_FieldNoName" xml:space="preserve"><value>the field name (2nd column) is empty</value></data>
+  <data name="Extract_FieldPage" xml:space="preserve"><value>page &apos;{0}&apos; is invalid (use N, last, last-K, a range like 1-3 or 2-last, N- or *)</value></data>
+  <data name="Extract_FieldReserved" xml:space="preserve"><value>name &apos;{0}&apos; is reserved (the result already has the columns {1})</value></data>
+  <data name="Extract_FieldStat" xml:space="preserve"><value>  {0}: value found in {1:N0}/{2:N0} rows</value></data>
+  <data name="Extract_LeadingSkipped" xml:space="preserve"><value>Skipped {0:N0} pages before the first --record-by value (cover pages)</value></data>
+  <data name="Extract_NameClash" xml:space="preserve"><value>name &apos;{0}&apos; is used for both a field and a table</value></data>
+  <data name="Extract_NeedFormat" xml:space="preserve"><value>Cannot tell the format from &apos;{0}&apos; — use a .json, .csv, .xlsx or .txt file name, or --format</value></data>
+  <data name="Extract_OneRecordPerFile" xml:space="preserve"><value>1 file = 1 row</value></data>
+  <data name="Extract_ProbeEmptyRegion" xml:space="preserve"><value>(no text in the area)</value></data>
+  <data name="Extract_ProbeField" xml:space="preserve"><value>  {0} [page {1}] {2} {3} | {4}</value></data>
+  <data name="Extract_ProbeMoreRows" xml:space="preserve"><value>      ... {0:N0} more rows</value></data>
+  <data name="Extract_ProbeNeedsFile" xml:space="preserve"><value>--probe needs --input-file to be a single PDF file: {0}</value></data>
+  <data name="Extract_ProbeNoRecords" xml:space="preserve"><value>(no record starts on these pages — check --record-by and the page numbers)</value></data>
+  <data name="Extract_ProbeRecord" xml:space="preserve"><value>--- record {0} (pages {1}-{2})</value></data>
+  <data name="Extract_ProbeRegion" xml:space="preserve"><value>      text in area: {0}</value></data>
+  <data name="Extract_ProbeRegionNeedsProbe" xml:space="preserve"><value>--{0} works only with --{1}</value></data>
+  <data name="Extract_ProbeTable" xml:space="preserve"><value>  table {0}: {1:N0} rows — {2}</value></data>
+  <data name="Extract_ProbeWordsPage" xml:space="preserve"><value>--- page {0} — top | x:word ({1}, x from the left of the page)</value></data>
+  <data name="Extract_RecordByNoMatch" xml:space="preserve"><value>{0}: no page has a value in field {1} (--record-by) — no rows from this file</value></data>
+  <data name="Extract_RecordByPage" xml:space="preserve"><value>--record-by field &apos;{0}&apos; must be one line on page 1 only (pages: {1})</value></data>
+  <data name="Extract_RecordByUnknown" xml:space="preserve"><value>--record-by &apos;{0}&apos; is not in the field file (fields: {1})</value></data>
+  <data name="Extract_Start" xml:space="preserve"><value>extract: {0}, {1} fields, {2} tables, rows: {3}</value></data>
+  <data name="Extract_TableBlockColumns" xml:space="preserve"><value>table &apos;{0}&apos; is defined again with different columns (must be: {1})</value></data>
+  <data name="Extract_TableColumnOrder" xml:space="preserve"><value>column x values must increase from left to right and lie inside the box</value></data>
+  <data name="Extract_TableColumns" xml:space="preserve"><value>invalid column &apos;{0}&apos; (use Name=x, e.g. Month=46)</value></data>
+  <data name="Extract_TableFormat" xml:space="preserve"><value>expected table Name | pages:left,top,width,height | Col=x, Col=x, ... | keyColumn | key regex (last two optional)</value></data>
+  <data name="Extract_TableKeyUnknown" xml:space="preserve"><value>key column &apos;{0}&apos; is not a column of the table ({1})</value></data>
+  <data name="Extract_TableName" xml:space="preserve"><value>table name &apos;{0}&apos; is invalid (1-{1} characters, none of [ ] : * ? / \ and not {2})</value></data>
+  <data name="Extract_TableReserved" xml:space="preserve"><value>column name &apos;{0}&apos; is reserved (child tables already have {1})</value></data>
+  <data name="Extract_TableStat" xml:space="preserve"><value>  table {0}: {1:N0} rows ({2:N0} records without rows)</value></data>
+  <data name="Extract_Written" xml:space="preserve"><value>Wrote {0}</value></data>
+  <data name="File_DeleteFailed" xml:space="preserve"><value>Cannot delete the incomplete file: {0} ({1})</value></data>
+  <data name="File_OutputIsInput" xml:space="preserve"><value>The output file must not be the source file: {0}</value></data>
+  <data name="Fonts_CacheReadFailed" xml:space="preserve"><value>Cannot read {0} ({1}) — re-reading fonts</value></data>
+  <data name="Fonts_CacheTime" xml:space="preserve"><value>List saved {0:dd/MM/yyyy HH:mm} ({1})</value></data>
+  <data name="Fonts_FileGone" xml:space="preserve"><value>File {0} not found — re-reading installed fonts...</value></data>
+  <data name="Fonts_Folders" xml:space="preserve"><value>Folders read: {0}</value></data>
+  <data name="Fonts_Found" xml:space="preserve"><value>Found {0:N0} fonts{1} — use a name from the Family or Font name column with --font</value></data>
+  <data name="Fonts_Matching" xml:space="preserve"><value> matching '{0}'</value></data>
+  <data name="Fonts_NotFound" xml:space="preserve"><value>Font '{0}' is not installed</value></data>
+  <data name="Fonts_NotFoundHint" xml:space="preserve"><value> — list fonts with the fonts command, refresh with fonts --refresh, or use --font-file</value></data>
+  <data name="Fonts_NotInCache" xml:space="preserve"><value>Font '{0}' is not in the saved list — re-reading installed fonts...</value></data>
+  <data name="Fonts_ReadFailed" xml:space="preserve"><value>Cannot read font: {0} ({1})</value></data>
+  <data name="Fonts_RefreshHint" xml:space="preserve"><value>Installed a new font but it is not listed? Run: fonts --refresh</value></data>
+  <data name="Fonts_Refreshed" xml:space="preserve"><value>Font list refreshed: {0:N0} fonts</value></data>
+  <data name="Fonts_SaveFailed" xml:space="preserve"><value>Cannot save the font list: {0}</value></data>
+  <data name="Fonts_Saved" xml:space="preserve"><value>Saved {0:N0} fonts: {1}</value></data>
+  <data name="Fonts_Scanning" xml:space="preserve"><value>Reading installed fonts (first time only)...</value></data>
+  <data name="Fonts_Similar" xml:space="preserve"><value> (similar: {0})</value></data>
+  <data name="Help_CommandDetails" xml:space="preserve"><value>Command details: {0} help &lt;command&gt;  or  {0} &lt;command&gt; --help</value></data>
+  <data name="Help_ExitCodes" xml:space="preserve"><value>Exit codes  : 0 = success, 1 = error, 2 = invalid arguments, 3 = license error, 4 = cancelled (Ctrl+C)</value></data>
+  <data name="Help_Language" xml:space="preserve"><value>Language    : --lang en|th (default en, works with every command and the menu)</value></data>
+  <data name="Help_NoArgsMenu" xml:space="preserve"><value>(no arguments = open the menu)</value></data>
+  <data name="Help_OptionAliases" xml:space="preserve"><value>Option aliases:</value></data>
+  <data name="Html2Pdf_ChooseMode" xml:space="preserve"><value>Use one of: --input-file (convert HTML files) or --template + --data (generate from a template)</value></data>
+  <data name="Html2Pdf_CtrlC" xml:space="preserve"><value>Ctrl+C received — stopping after the documents being created finish</value></data>
+  <data name="Html2Pdf_Done" xml:space="preserve"><value>Converted {0:N0}/{1:N0} files ({2:N1}s)</value></data>
+  <data name="Html2Pdf_DryRun" xml:space="preserve"><value>dry-run: {0:N0} documents in the data ({1:N1}s) — no PDF created</value></data>
+  <data name="Html2Pdf_FontDirMissing" xml:space="preserve"><value>Font folder not found: {0}</value></data>
+  <data name="Html2Pdf_FontsLoaded" xml:space="preserve"><value>Loaded fonts from {0}: {1} files</value></data>
+  <data name="Html2Pdf_NeedData" xml:space="preserve"><value>Template mode requires --data</value></data>
+  <data name="Html2Pdf_NeedOutput" xml:space="preserve"><value>Template mode requires --output-path (a folder)</value></data>
+  <data name="Html2Pdf_NoFonts" xml:space="preserve"><value>Neither --font-dir nor --system-fonts was set — Thai text in the HTML may not display</value></data>
+  <data name="Html2Pdf_NoHtml" xml:space="preserve"><value>No .html / .htm files in {0}</value></data>
+  <data name="Html2Pdf_Start" xml:space="preserve"><value>HTML → PDF: {0:N0} files</value></data>
+  <data name="Html2Pdf_SumElapsed" xml:space="preserve"><value>Elapsed     : {0:hh\:mm\:ss} ({1:N1} files/s)</value></data>
+  <data name="Html2Pdf_SumFailed" xml:space="preserve"><value>Failed      : {0:N0}</value></data>
+  <data name="Html2Pdf_SumSucceeded" xml:space="preserve"><value>Succeeded   : {0:N0}</value></data>
+  <data name="Html2Pdf_SumTotal" xml:space="preserve"><value>Documents   : {0:N0}</value></data>
+  <data name="Html_Done" xml:space="preserve"><value>Converted {0}/{1} pages: {2}</value></data>
+  <data name="Html_FontNameFailed" xml:space="preserve"><value>Cannot read the font name: {0}</value></data>
+  <data name="Html_Rotated" xml:space="preserve"><value>Page {0} is rotated {1}° — text positions may be off</value></data>
+  <data name="Html_Start" xml:space="preserve"><value>Converting PDF to HTML: {0}</value></data>
+  <data name="Index_BadRange" xml:space="preserve"><value>Page range {0}-{1} is invalid (the file has {2:N0} pages)</value></data>
+  <data name="Index_Invalid" xml:space="preserve"><value>The index file has {0:N0} invalid lines — no files were created</value></data>
+  <data name="Index_LineError" xml:space="preserve"><value>Line {0}: {1}</value></data>
+  <data name="Index_MoreLines" xml:space="preserve"><value>  ... and {0:N0} more lines</value></data>
+  <data name="Index_NoFileName" xml:space="preserve"><value>No file name</value></data>
+  <data name="Index_NotFound" xml:space="preserve"><value>Index file not found: {0}</value></data>
+  <data name="Index_PageNotNumber" xml:space="preserve"><value>Page numbers are not numbers ('{0}', '{1}')</value></data>
+  <data name="Index_TooFewFields" xml:space="preserve"><value>At least {0} fields are needed (filename, start page, end page)</value></data>
+  <data name="Info_Encryption" xml:space="preserve"><value>Encryption  : {0}</value></data>
+  <data name="Info_File" xml:space="preserve"><value>File        : {0}</value></data>
+  <data name="Info_FullPermission" xml:space="preserve"><value>owner password / full permission</value></data>
+  <data name="Info_LimitedPermission" xml:space="preserve"><value>user password / no password (restricted)</value></data>
+  <data name="Info_NotEncrypted" xml:space="preserve"><value>Encryption  : not encrypted</value></data>
+  <data name="Info_OpenedWith" xml:space="preserve"><value>Opened with : {0}</value></data>
+  <data name="Info_OtherAlgorithm" xml:space="preserve"><value>other ({0})</value></data>
+  <data name="Info_Pages" xml:space="preserve"><value>Pages       : {0:N0}</value></data>
+  <data name="Info_Permissions" xml:space="preserve"><value>Permissions : {0}</value></data>
+  <data name="Inputs_FolderMissing" xml:space="preserve"><value>Input folder not found: {0}</value></data>
+  <data name="Inputs_PatternEmpty" xml:space="preserve"><value>--file-pattern is empty</value></data>
+  <data name="Inputs_PatternHasPath" xml:space="preserve"><value>--file-pattern matches file names only (no / or \): {0}</value></data>
+  <data name="InstallLicense_NeedFile" xml:space="preserve"><value>Set --file &lt;license.json&gt; (or use --status / --remove)</value></data>
+  <data name="Key_DecryptFailed" xml:space="preserve"><value>Cannot decrypt the old secret.key (corrupted or copied from another machine) — install the license again</value></data>
+  <data name="Key_Missing" xml:space="preserve"><value>The old-format license.dat needs secret.key, which was not found ({0}) — install the license again</value></data>
+  <data name="Lang_MissingValue" xml:space="preserve"><value>--{0} requires a value ({1})</value></data>
+  <data name="Lang_Unsupported" xml:space="preserve"><value>--lang does not support '{0}' (supported: {1})</value></data>
+  <data name="License_DpapiWindowsOnly" xml:space="preserve"><value>The license system uses Windows DPAPI, so it supports Windows only</value></data>
+  <data name="License_FileMissing" xml:space="preserve"><value>License file not found: {0}</value></data>
+  <data name="License_Installed" xml:space="preserve"><value>License installed: {0}</value></data>
+  <data name="License_LoadFailed" xml:space="preserve"><value>iText could not load the license: {0}</value></data>
+  <data name="License_Loaded" xml:space="preserve"><value>iText license loaded</value></data>
+  <data name="License_NotInstalled" xml:space="preserve"><value>No iText license installed (use install-license) — continuing in AGPL mode</value></data>
+  <data name="License_NotJson" xml:space="preserve"><value>The license file is not valid JSON: {0}</value></data>
+  <data name="License_Removed" xml:space="preserve"><value>License removed</value></data>
+  <data name="License_ReportingFailed" xml:space="preserve"><value>Setting up local reporting at '{0}' failed: {1}</value></data>
+  <data name="License_SourceStillThere" xml:space="preserve"><value>The original file is still at {0} — move it somewhere safe or delete it</value></data>
+  <data name="License_StatusDecrypt" xml:space="preserve"><value>decrypt     : ok</value></data>
+  <data name="License_StatusInstalled" xml:space="preserve"><value>license     : installed {0:dd.MM.yyyy HH:mm:ss}</value></data>
+  <data name="License_StatusLegacyKey" xml:space="preserve"><value>secret.key  : still present (old format) — removed automatically after the license is migrated</value></data>
+  <data name="License_StatusNone" xml:space="preserve"><value>license     : not installed</value></data>
+  <data name="License_StatusProtection" xml:space="preserve"><value>protection  : Windows DPAPI (LocalMachine)</value></data>
+  <data name="License_Testing" xml:space="preserve"><value>Test-loading the license ...</value></data>
+  <data name="License_Valid" xml:space="preserve"><value>The license works</value></data>
+  <data name="License_WindowsOnly" xml:space="preserve"><value>The license system supports Windows only — continuing without loading a license</value></data>
+  <data name="LogPath_Default" xml:space="preserve"><value> (default)</value></data>
+  <data name="LogPath_NeedPath" xml:space="preserve"><value>Set --path and/or --report-path (or use --show / --reset)</value></data>
+  <data name="LogPath_NotWritable" xml:space="preserve"><value>Cannot write to folder '{0}': {1}</value></data>
+  <data name="LogPath_SameFolder" xml:space="preserve"><value>--path and --report-path should be different folders</value></data>
+  <data name="Log_CreateFailed" xml:space="preserve"><value>Cannot create the log at '{0}': {1} (continuing without a log file)</value></data>
+  <data name="Log_WriteFailed" xml:space="preserve"><value>Cannot write the log ({0}): {1} — continuing; some entries are not saved</value></data>
+  <data name="Manifest_DuplicateSection" xml:space="preserve"><value>Duplicate section name: {0}</value></data>
+  <data name="Manifest_Empty" xml:space="preserve"><value>template.json is empty</value></data>
+  <data name="Manifest_FirstPageRows" xml:space="preserve"><value>Section '{0}': paging.firstPageRows must be greater than 0</value></data>
+  <data name="Manifest_Invalid" xml:space="preserve"><value>template.json is invalid: {0}</value></data>
+  <data name="Manifest_Missing" xml:space="preserve"><value>{0} not found: {1}</value></data>
+  <data name="Manifest_NoSections" xml:space="preserve"><value>template.json needs at least 1 section</value></data>
+  <data name="Manifest_PageFontMissing" xml:space="preserve"><value>Page-number font not found: {0}</value></data>
+  <data name="Manifest_PagingItems" xml:space="preserve"><value>Section '{0}': paging.items must name a list, e.g. "transactions"</value></data>
+  <data name="Manifest_RowsPerPage" xml:space="preserve"><value>Section '{0}': paging.rowsPerPage must be greater than 0</value></data>
+  <data name="Manifest_SectionFileMissing" xml:space="preserve"><value>File of section '{0}' not found: {1}</value></data>
+  <data name="Manifest_SectionNoFile" xml:space="preserve"><value>Section '{0}' has no file</value></data>
+  <data name="Menu_Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="Menu_Choose" xml:space="preserve"><value>Choose: </value></data>
+  <data name="Menu_Done" xml:space="preserve"><value>Done</value></data>
+  <data name="Menu_ExitCode" xml:space="preserve"><value>Finished with exit code {0}</value></data>
+  <data name="Menu_Invalid" xml:space="preserve"><value>Invalid choice</value></data>
+  <data name="Menu_RequiredHint" xml:space="preserve"><value>(leave a required field empty = cancel)</value></data>
+  <data name="Menu_SkipHint" xml:space="preserve"><value> (Enter = skip)</value></data>
+  <data name="Opt_Decrypt_Info" xml:space="preserve"><value>Show encryption status and permissions (creates no file)</value></data>
+  <data name="Opt_Decrypt_Output" xml:space="preserve"><value>Output file or folder (default = &lt;name&gt;_decrypted.pdf)</value></data>
+  <data name="Opt_Decrypt_Password" xml:space="preserve"><value>Owner/admin password — use - to type it hidden, env:NAME, file:PATH</value></data>
+  <data name="Opt_Encrypt_Algorithm" xml:space="preserve"><value>Encryption: aes256, aes128</value></data>
+  <data name="Opt_Encrypt_InputPassword" xml:space="preserve"><value>Owner password of the source file (if it is already encrypted)</value></data>
+  <data name="Opt_Encrypt_NoEncryptMetadata" xml:space="preserve"><value>Do not encrypt metadata (lets search systems read Title/Author)</value></data>
+  <data name="Opt_Encrypt_NoUserPassword" xml:space="preserve"><value>No password to open (anyone can open, but permissions are restricted)</value></data>
+  <data name="Opt_Encrypt_Output" xml:space="preserve"><value>Output file or folder (default = &lt;name&gt;_encrypted.pdf)</value></data>
+  <data name="Opt_Encrypt_OwnerPassword" xml:space="preserve"><value>Separate owner/admin password (unlock / change permissions)</value></data>
+  <data name="Opt_Encrypt_Password" xml:space="preserve"><value>One password for both opening and admin — use - to type it hidden, env:NAME, file:PATH</value></data>
+  <data name="Opt_Encrypt_Permissions" xml:space="preserve"><value>Allowed permissions: print, print-low, copy, modify, annotate, fill-form, screen-reader, assemble, all, none</value></data>
+  <data name="Opt_Encrypt_UserPassword" xml:space="preserve"><value>Separate open password (omitted = same as admin)</value></data>
+  <data name="Opt_Extract_Fields" xml:space="preserve"><value>Field file: one line per field &quot;pages:left,top,width,height | Name | regex&quot; or table &quot;table Name | pages:box | Col=x, Col=x | keyColumn | key regex&quot; (pages: 1, 1-3, last, last-1, 2-, *). Find positions with --probe</value></data>
+  <data name="Opt_Extract_Format" xml:space="preserve"><value>Formats to write, comma-separated: json | csv | xlsx | txt (e.g. csv,xlsx = one file per format, same name). Default = extension of --output-path</value></data>
+  <data name="Opt_Extract_Output" xml:space="preserve"><value>Result file, e.g. D:\out\result.xlsx (the extension picks the format) or a folder (file name extract)</value></data>
+  <data name="Opt_Extract_Probe" xml:space="preserve"><value>Show these pages (e.g. 1, 1-3, all) without writing files: without --fields = text lines as &quot;page:left,top,width,height | text&quot; ready for the field file; with --fields = the value of each field</value></data>
+  <data name="Opt_Extract_ProbeRegion" xml:space="preserve"><value>[--probe] Box left,top,width,height: list every word in it with its x position (to find table column x values)</value></data>
+  <data name="Opt_Extract_RecordBy" xml:space="preserve"><value>Field that marks the first page of a record (e.g. FullName): every page where it has a value starts a new row — for a file with many letters. Default = 1 file = 1 row</value></data>
+  <data name="Opt_Extract_Units" xml:space="preserve"><value>Unit of the field file and --probe: pt (default) | mm | cm | in</value></data>
+  <data name="Opt_Fonts_Filter" xml:space="preserve"><value>Filter by font name, e.g. sarabun, tahoma</value></data>
+  <data name="Opt_Fonts_Path" xml:space="preserve"><value>Show the full path of each font file</value></data>
+  <data name="Opt_Fonts_Refresh" xml:space="preserve"><value>Re-read installed fonts (after installing/removing fonts)</value></data>
+  <data name="Opt_Html2Pdf_BaseUri" xml:space="preserve"><value>Base location for relative images/CSS (default = folder of the html file)</value></data>
+  <data name="Opt_Html2Pdf_Bookmarks" xml:space="preserve"><value>Create bookmarks from h1–h6 headings</value></data>
+  <data name="Opt_Html2Pdf_Data" xml:space="preserve"><value>[template mode] Data file .csv / .xlsx(#Sheet) / .json / .jsonl</value></data>
+  <data name="Opt_Html2Pdf_DataSorted" xml:space="preserve"><value>[template mode] Data is already sorted by key → stream it to save memory</value></data>
+  <data name="Opt_Html2Pdf_Detail" xml:space="preserve"><value>[template mode] Detail data name=path;name2=path2 (CSV/Excel)</value></data>
+  <data name="Opt_Html2Pdf_DryRun" xml:space="preserve"><value>[template mode] Read data / build file names only, do not create PDFs</value></data>
+  <data name="Opt_Html2Pdf_FontDir" xml:space="preserve"><value>Extra font folder, e.g. Thai fonts (.ttf/.otf)</value></data>
+  <data name="Opt_Html2Pdf_Input" xml:space="preserve"><value>[file mode] .html file or a folder of .html files</value></data>
+  <data name="Opt_Html2Pdf_Key" xml:space="preserve"><value>[template mode] Master-detail key column (default from template.json)</value></data>
+  <data name="Opt_Html2Pdf_Limit" xml:space="preserve"><value>[template mode] Only the first N documents (testing)</value></data>
+  <data name="Opt_Html2Pdf_Output" xml:space="preserve"><value>Output .pdf file or folder (required in template mode)</value></data>
+  <data name="Opt_Html2Pdf_SaveHtml" xml:space="preserve"><value>[template mode] Keep the rendered HTML in output\_html</value></data>
+  <data name="Opt_Html2Pdf_SystemFonts" xml:space="preserve"><value>Also use fonts installed in Windows (slower start)</value></data>
+  <data name="Opt_Html2Pdf_Template" xml:space="preserve"><value>[template mode] Template folder (contains template.json)</value></data>
+  <data name="Opt_Html2Pdf_Threads" xml:space="preserve"><value>Number of threads when the input is a folder (default = number of CPUs)</value></data>
+  <data name="Opt_License_File" xml:space="preserve"><value>License .json file to install</value></data>
+  <data name="Opt_License_Remove" xml:space="preserve"><value>Remove the installed license</value></data>
+  <data name="Opt_License_SkipVerify" xml:space="preserve"><value>Do not test-load the license before installing</value></data>
+  <data name="Opt_License_Status" xml:space="preserve"><value>Show the installed license status</value></data>
+  <data name="Opt_LogPath_Path" xml:space="preserve"><value>Log folder of the program and iText</value></data>
+  <data name="Opt_LogPath_ReportPath" xml:space="preserve"><value>iText license usage report folder</value></data>
+  <data name="Opt_LogPath_Reset" xml:space="preserve"><value>Reset both folders to the defaults</value></data>
+  <data name="Opt_LogPath_Show" xml:space="preserve"><value>Show the current paths</value></data>
+  <data name="Opt_Pdf2Data_Format" xml:space="preserve"><value>Output format: json, xml, both (all include field statistics; the file is read once)</value></data>
+  <data name="Opt_Pdf2Data_Output" xml:space="preserve"><value>Output file or folder (default = next to the source, same name)</value></data>
+  <data name="Opt_Pdf2Data_Summary" xml:space="preserve"><value>CSV summary of every file (valid / warning / error)</value></data>
+  <data name="Opt_Pdf2Data_Probe" xml:space="preserve"><value>[single file] Show these pages (e.g. 1-2) without writing JSON/XML: without --template = text lines with left,top,width,height (no license); with --template = what each field captures, Thai fixed and raw value shown when different (license needed, reads the whole file)</value></data>
+  <data name="Opt_Pdf2Data_Units" xml:space="preserve"><value>[--probe] Unit of the coordinates shown: pt, mm, cm, in</value></data>
+  <data name="Opt_Pdf2Data_Template" xml:space="preserve"><value>Template file (PDF) created with pdf2Data Editor (required, except with --probe)</value></data>
+  <data name="Opt_Pdf2Html_Output" xml:space="preserve"><value>Output HTML file or folder (default = same name as the input)</value></data>
+  <data name="Opt_Pdf2Html_Pages" xml:space="preserve"><value>Pages to convert, e.g. 1-3,5 (default = all pages)</value></data>
+  <data name="Opt_PdfFileOrFolder" xml:space="preserve"><value>PDF file or a folder of PDF files</value></data>
+  <data name="Opt_Redact_Area" xml:space="preserve"><value>Area page:left,top,width,height, separate boxes with ; (measured from the top-left corner)</value></data>
+  <data name="Opt_Redact_AreaFile" xml:space="preserve"><value>Area CSV file: pages,left,top,width,height[,color]</value></data>
+  <data name="Opt_Redact_Color" xml:space="preserve"><value>Box color: black, white, none, #RRGGBB</value></data>
+  <data name="Opt_Redact_IgnoreCase" xml:space="preserve"><value>Case-insensitive regex</value></data>
+  <data name="Opt_Redact_List" xml:space="preserve"><value>Create no file, list the text that would be redacted (check before redacting)</value></data>
+  <data name="Opt_Redact_Output" xml:space="preserve"><value>Output file or folder (default = &lt;name&gt;_redacted.pdf)</value></data>
+  <data name="Opt_Redact_Preset" xml:space="preserve"><value>Built-in patterns: thai-id, phone, email, bank-account, credit-card (comma separated)</value></data>
+  <data name="Opt_Redact_Preview" xml:space="preserve"><value>Do not remove data, only draw boxes where it would be redacted (creates _preview.pdf)</value></data>
+  <data name="Opt_Redact_PreviewPages" xml:space="preserve"><value>Pages checked with --list / --preview, e.g. 1-3,5 or all (real redaction covers every page)</value></data>
+  <data name="Opt_Redact_Probe" xml:space="preserve"><value>Show text lines with left,top,width,height on these pages (e.g. 1-3) to build --area; with --regex/--regex-file/--preset also shows each match as a ready-to-use --area value (Thai text is normalized before matching). Creates no files</value></data>
+  <data name="Opt_Redact_Regex" xml:space="preserve"><value>Regex of text to redact (.NET syntax)</value></data>
+  <data name="Opt_Redact_RegexFile" xml:space="preserve"><value>Regex file (1 line = 1 pattern)</value></data>
+  <data name="Opt_Redact_Report" xml:space="preserve"><value>Write redacted spots + text to a CSV file (with --list, or as an audit when redacting)</value></data>
+  <data name="Opt_Redact_Threads" xml:space="preserve"><value>Files processed at the same time when the input is a folder (default = number of CPUs)</value></data>
+  <data name="Opt_Redact_Units" xml:space="preserve"><value>Area units: pt, mm, cm, in</value></data>
+  <data name="Opt_SourcePdf" xml:space="preserve"><value>Source PDF file</value></data>
+  <data name="Opt_Split_Bookmark" xml:space="preserve"><value>Parent bookmark to split by (exact name, or a path separated by . e.g. a.b.c)</value></data>
+  <data name="Opt_Split_ChunkSize" xml:space="preserve"><value>Files each thread writes before it reopens the source to release memory</value></data>
+  <data name="Opt_Split_DeleteSource" xml:space="preserve"><value>Send fully split source files to the Recycle Bin (local drives only)</value></data>
+  <data name="Opt_Split_DryRun" xml:space="preserve"><value>Plan only, do not create PDF files (use with --export-index)</value></data>
+  <data name="Opt_Split_ExportIndex" xml:space="preserve"><value>Write the split plan to an index file (CSV). Folder input: a folder; each source gets [folder]\[subfolder]\[source name].csv</value></data>
+  <data name="Opt_Split_FilePattern" xml:space="preserve"><value>[folder input] Filter file names with wildcards * ?, separate several with ; e.g. "Archive_*.pdf;Bill_??.pdf" (default *.pdf)</value></data>
+  <data name="Opt_Split_Flat" xml:space="preserve"><value>[folder input] No sub folders: every source writes into one output folder; duplicate names across sources get _2, _3</value></data>
+  <data name="Opt_Split_GroupOn" xml:space="preserve"><value>[--split-by text] change (default) = new file when the value changes (works whether the value is on the first page only or on every page) | match = new file on every page with a value</value></data>
+  <data name="Opt_Split_IndexFile" xml:space="preserve"><value>Use an index file (filename, start page, end page) instead of reading bookmarks</value></data>
+  <data name="Opt_Split_Input" xml:space="preserve"><value>Source PDF file or a folder of PDF files (folder → every file is split into output\[sub folder]\&lt;source name&gt;\)</value></data>
+  <data name="Opt_Split_Match" xml:space="preserve"><value>[--split-by text] Regex of the value in --region, e.g. &quot;\d{3}-\d-\d{5}-\d&quot;; a group named value picks part of the match</value></data>
+  <data name="Opt_Split_MoveSource" xml:space="preserve"><value>Move fully split source files to this folder (keeps sub folders; duplicate names get _2, _3)</value></data>
+  <data name="Opt_Split_Output" xml:space="preserve"><value>Output folder (omitted = next to the source file; folder mode then needs --move-source-to or --delete-source)</value></data>
+  <data name="Opt_Split_PdfVersion" xml:space="preserve"><value>PDF version of the split files ({0}) — sets only the header/feature level, not a PDF/A conversion</value></data>
+  <data name="Opt_Split_Probe" xml:space="preserve"><value>Show text lines with their left,top,width,height on these pages (e.g. 1-3) to find --region; with --region/--match also shows the value found. Creates no files</value></data>
+  <data name="Opt_Split_Recursive" xml:space="preserve"><value>[folder input] Also search all sub folders (default = top level only)</value></data>
+  <data name="Opt_Split_Region" xml:space="preserve"><value>[--split-by text] Area to read: left,top,width,height measured from the top-left of the page (use --probe to find it)</value></data>
+  <data name="Opt_Split_SmartMode" xml:space="preserve"><value>Enable PdfWriter smart mode (files may be slightly smaller, but slower)</value></data>
+  <data name="Opt_Split_Compress" xml:space="preserve"><value>Lossless compression of the split files (object streams + Flate level 9) — smaller files, a little slower</value></data>
+  <data name="Opt_Split_SplitBy" xml:space="preserve"><value>How to find where each file starts: bookmark (default) | text (text found in --region on a page = first page of a new file)</value></data>
+  <data name="Opt_Split_Strip" xml:space="preserve"><value>[--split-by text] Characters removed from the value before it becomes the file name, e.g. &quot;-&quot; (111-2-12345-1 → 1112123451)</value></data>
+  <data name="Opt_Split_Threads" xml:space="preserve"><value>Number of threads working at the same time (default = logical CPUs / 2, at most 8)</value></data>
+  <data name="Opt_Split_Units" xml:space="preserve"><value>Unit of --region and --probe: pt (default) | mm | cm | in</value></data>
+  <data name="Opt_ThreadsPerFile" xml:space="preserve"><value>Files processed at the same time when the input is a folder</value></data>
+  <data name="Opt_Watermark_Behind" xml:space="preserve"><value>Place the watermark behind the content (default: on top, transparent)</value></data>
+  <data name="Opt_Watermark_Color" xml:space="preserve"><value>Color: #RRGGBB, black, white</value></data>
+  <data name="Opt_Watermark_FilePattern" xml:space="preserve"><value>[folder input] Filter file names with wildcards * ?, separate several with ; e.g. "Bill_*.pdf" (default *.pdf)</value></data>
+  <data name="Opt_Watermark_Font" xml:space="preserve"><value>Installed font name, e.g. Tahoma, "TH Sarabun New" (list them with the Fonts menu)</value></data>
+  <data name="Opt_Watermark_FontFile" xml:space="preserve"><value>Font file .ttf / .otf (or .ttc,index)</value></data>
+  <data name="Opt_Watermark_FontSize" xml:space="preserve"><value>Font size (pt)</value></data>
+  <data name="Opt_Watermark_Margin" xml:space="preserve"><value>Distance from the edge (pt) for edge positions</value></data>
+  <data name="Opt_Watermark_Opacity" xml:space="preserve"><value>Opacity 0–1 (0 = invisible, 1 = solid)</value></data>
+  <data name="Opt_Watermark_Output" xml:space="preserve"><value>Output file or folder (default = &lt;name&gt;_watermark.pdf)</value></data>
+  <data name="Opt_Watermark_Overwrite" xml:space="preserve"><value>Replace output files that already exist (default: skip them, so running again continues where it stopped)</value></data>
+  <data name="Opt_Watermark_Pages" xml:space="preserve"><value>Pages to stamp, e.g. 1-3,5 or all</value></data>
+  <data name="Opt_Watermark_Recursive" xml:space="preserve"><value>[folder input] Also process sub folders — the output keeps the same sub folders (default = top level only)</value></data>
+  <data name="Opt_Watermark_Rotation" xml:space="preserve"><value>Rotation (degrees, counter-clockwise)</value></data>
+  <data name="Opt_Watermark_Text" xml:space="preserve"><value>Watermark text (\n = new line; {page} {pages} {date} {file} are supported)</value></data>
+  <data name="Opt_Watermark_TileGap" xml:space="preserve"><value>Gap between texts with --position tile (pt)</value></data>
+  <data name="Pdf2Data_BadFormat" xml:space="preserve"><value>--format does not support '{0}' (use json, xml, both)</value></data>
+  <data name="Pdf2Data_Done" xml:space="preserve"><value>pdf2data done: {0:N0} files{1}, failed {2:N0} ({3:N1}s)</value></data>
+  <data name="Pdf2Data_FieldErrors" xml:space="preserve"><value> (files with field errors: {0:N0})</value></data>
+  <data name="Pdf2Data_File" xml:space="preserve"><value>pdf2data: {0} (valid {1}, warnings {2}, errors {3})</value></data>
+  <data name="Pdf2Data_FileLine" xml:space="preserve"><value>{0}: {1} (valid {2}, warnings {3}, errors {4}) → {5}</value></data>
+  <data name="Pdf2Data_MoreFiles" xml:space="preserve"><value>... and {0:N0} more files (use --summary to see all)</value></data>
+  <data name="Pdf2Data_ProbeField" xml:space="preserve"><value>  {0} [page {1}] {2} {3} | {4}</value></data>
+  <data name="Pdf2Data_ProbeNeedsFile" xml:space="preserve"><value>--probe needs --input-file to be a single PDF file: {0}</value></data>
+  <data name="Pdf2Data_ProbeNoFields" xml:space="preserve"><value>(the template has no data fields)</value></data>
+  <data name="Pdf2Data_ProbeNotFound" xml:space="preserve"><value>  {0} : (not found) {1}</value></data>
+  <data name="Pdf2Data_ProbeRaw" xml:space="preserve"><value>      raw (what the template matches): {0}</value></data>
+  <data name="Pdf2Data_ProbeReading" xml:space="preserve"><value>probe: recognizing all pages of {0} with {1} (pdf2Data reads the whole file)...</value></data>
+  <data name="Pdf2Data_Start" xml:space="preserve"><value>pdf2data: {0:N0} files, template {1}, output {2}</value></data>
+  <data name="Pdf2Data_StatusError" xml:space="preserve"><value>has errors</value></data>
+  <data name="Pdf2Data_StatusOk" xml:space="preserve"><value>complete</value></data>
+  <data name="Pdf2Data_StatusWarning" xml:space="preserve"><value>has warnings</value></data>
+  <data name="Pdf2Data_Summary" xml:space="preserve"><value>Summary: {0}</value></data>
+  <data name="Pdf2Data_TemplateIsPdf" xml:space="preserve"><value>pdf2Data 3.x uses a PDF template created with pdf2Data Editor</value></data>
+  <data name="Pdf2Data_TemplateMissing" xml:space="preserve"><value>Template file not found: {0}</value></data>
+  <data name="Pdf_CloseDocFailed" xml:space="preserve"><value>Closing the PDF document failed: {0}</value></data>
+  <data name="Pdf_CloseReaderFailed" xml:space="preserve"><value>Closing PdfReader failed: {0}</value></data>
+  <data name="Pdf_CloseWriterFailed" xml:space="preserve"><value>Closing PdfWriter failed: {0}</value></data>
+  <data name="Perm_Annotate" xml:space="preserve"><value>add/edit comments and annotations</value></data>
+  <data name="Perm_Assemble" xml:space="preserve"><value>insert/delete/rotate pages, bookmarks</value></data>
+  <data name="Perm_Copy" xml:space="preserve"><value>copy text/images</value></data>
+  <data name="Perm_FillForm" xml:space="preserve"><value>fill forms / sign</value></data>
+  <data name="Perm_Modify" xml:space="preserve"><value>modify content</value></data>
+  <data name="Perm_None" xml:space="preserve"><value>none (read only)</value></data>
+  <data name="Perm_Print" xml:space="preserve"><value>print (high quality)</value></data>
+  <data name="Perm_PrintLow" xml:space="preserve"><value>low-quality printing only</value></data>
+  <data name="Perm_ScreenReader" xml:space="preserve"><value>let screen readers extract text (accessibility)</value></data>
+  <data name="Perm_Unknown" xml:space="preserve"><value>Unknown permission '{0}' (available: {1}, all, none)</value></data>
+  <data name="Planner_BookmarkNotFound" xml:space="preserve"><value>Bookmark '{0}' not found</value></data>
+  <data name="Planner_BookmarkPath" xml:space="preserve"><value>Bookmark path: {0}</value></data>
+  <data name="Planner_IndexRenamed" xml:space="preserve"><value>{0:N0} duplicate file names in the index — _2, _3 ... appended</value></data>
+  <data name="Planner_Loop" xml:space="preserve"><value>Bookmark loop found in the file — stopped reading this level</value></data>
+  <data name="Planner_NamedDests" xml:space="preserve"><value>Named destinations: {0:N0}</value></data>
+  <data name="Planner_NoPage" xml:space="preserve"><value>Cannot resolve the page of bookmark '{0}' — skipped</value></data>
+  <data name="Planner_PageCountMismatch" xml:space="preserve"><value>Pages in the page tree ({0:N0}) do not match /Count ({1:N0})</value></data>
+  <data name="Planner_PageTree" xml:space="preserve"><value>Page tree: {0:N0} pages ({1:N1}s)</value></data>
+  <data name="Planner_Renamed" xml:space="preserve"><value>{0:N0} duplicate file names — _2, _3 ... appended</value></data>
+  <data name="Planner_SamePage" xml:space="preserve"><value>{0:N0} bookmarks are on the same page as the next one (details in the log)</value></data>
+  <data name="Planner_SamePageDetail" xml:space="preserve"><value>Bookmarks '{0}' and '{1}' are on the same page ({2})</value></data>
+  <data name="Planner_SkippedBookmarks" xml:space="preserve"><value>Skipped {0:N0} bookmarks without a resolvable page (details in the log)</value></data>
+  <data name="Planner_XrefRebuilt" xml:space="preserve"><value>The file's xref is broken and iText rebuilds it on every open — every thread will be much slower; repair the file first</value></data>
+  <data name="Protect_Done" xml:space="preserve"><value>{0} done: {1:N0} files, failed {2:N0} ({3:N1}s)</value></data>
+  <data name="Protect_FileCount" xml:space="preserve"><value>{0}: {1:N0} files</value></data>
+  <data name="Protect_NotEncrypted" xml:space="preserve"><value>{0} is not encrypted — copied as is</value></data>
+  <data name="Protect_SourceEncrypted" xml:space="preserve"><value>The source file is encrypted — set --input-password to the owner (admin) password of the source</value></data>
+  <data name="Protect_WrongPassword" xml:space="preserve"><value>Wrong password, or a user password — decrypting needs the owner (admin) password</value></data>
+  <data name="Pwd_Confirm" xml:space="preserve"><value>{0} (confirm): </value></data>
+  <data name="Pwd_EnvMissing" xml:space="preserve"><value>Environment variable '{0}' for {1} was not found</value></data>
+  <data name="Pwd_FileMissing" xml:space="preserve"><value>Password file '{0}' for {1} was not found</value></data>
+  <data name="Pwd_LabelBoth" xml:space="preserve"><value>Password (open + admin)</value></data>
+  <data name="Pwd_LabelInput" xml:space="preserve"><value>Source file password</value></data>
+  <data name="Pwd_LabelOwner" xml:space="preserve"><value>Owner (admin) password</value></data>
+  <data name="Pwd_LabelUser" xml:space="preserve"><value>User (open) password</value></data>
+  <data name="Pwd_Mismatch" xml:space="preserve"><value>{0} confirmation does not match</value></data>
+  <data name="Range_Invalid" xml:space="preserve"><value>Page range '{0}' is invalid</value></data>
+  <data name="Range_TooWide" xml:space="preserve"><value>Page range '{0}' is too wide (max {1:N0} pages) — use '{2}-' to mean up to the last page</value></data>
+  <data name="Redact_AllPages" xml:space="preserve"><value>all pages</value></data>
+  <data name="Redact_Done" xml:space="preserve"><value>{0} done: {1:N0} files, failed {2:N0} ({3:N1}s)</value></data>
+  <data name="Redact_FileResult" xml:space="preserve"><value>{0}: {1:N0} area boxes, {2:N0} regex matches ({3:N0} pages)</value></data>
+  <data name="Redact_LabelArea" xml:space="preserve"><value>area [{0}]</value></data>
+  <data name="Redact_ListFile" xml:space="preserve"><value>-- {0} ({1:N0} spots)</value></data>
+  <data name="Redact_ListItem" xml:space="preserve"><value>   page {0,-4} {1,-28} {2,-34} {3}</value></data>
+  <data name="Redact_ListNoChange" xml:space="preserve"><value>list: no PDF files were changed or created</value></data>
+  <data name="Redact_ListNone" xml:space="preserve"><value>   (nothing to redact)</value></data>
+  <data name="Redact_ListPreviewConflict" xml:space="preserve"><value>--list and --preview cannot be used together (--list creates no PDF)</value></data>
+  <data name="Redact_ListTitle" xml:space="preserve"><value>========== Text to be redacted ==========</value></data>
+  <data name="Redact_ListTruncated" xml:space="preserve"><value>   ... showing {0:N0} of {1:N0} spots — use --report &lt;file.csv&gt; to see all</value></data>
+  <data name="Redact_NoMatch" xml:space="preserve"><value>{0:N0} files had nothing redacted — check the coordinates/regex, or the PDF text may be an image (scan)</value></data>
+  <data name="Redact_NoRules" xml:space="preserve"><value>Specify at least one thing to redact: --area, --area-file, --regex, --regex-file or --preset</value></data>
+  <data name="Redact_NoText" xml:space="preserve"><value>(no text — may be an image/line or empty area)</value></data>
+  <data name="Redact_Pages" xml:space="preserve"><value>pages {0}</value></data>
+  <data name="Redact_PreviewLegend" xml:space="preserve"><value>preview: red box = specified area, blue box = text matching a regex (nothing removed yet)</value></data>
+  <data name="Redact_ProbeMatch" xml:space="preserve"><value>  match [{0}] &quot;{1}&quot; --area {2} ({3})</value></data>
+  <data name="Redact_ProbeNeedsFile" xml:space="preserve"><value>--probe needs --input-file to be a single PDF file: {0}</value></data>
+  <data name="Redact_ProbeNoMatch" xml:space="preserve"><value>  (no match on this page)</value></data>
+  <data name="Redact_ReportSensitive" xml:space="preserve"><value>The report contains the redacted (confidential) text — keep it safe or delete it after review</value></data>
+  <data name="Redact_ReportWritten" xml:space="preserve"><value>Redaction report: {0}</value></data>
+  <data name="Redact_Scope" xml:space="preserve"><value>Checked only {0} (change with --preview-pages, e.g. 1-3 or all) — real redaction covers every page</value></data>
+  <data name="Redactor_File" xml:space="preserve"><value>{0}: {1} (areas {2}, regex {3})</value></data>
+  <data name="Redactor_Rotated" xml:space="preserve"><value>{0} page {1} is rotated {2}° — area coordinates refer to the page before rotation</value></data>
+  <data name="Redactor_Start" xml:space="preserve"><value>{0}: {1:N0} files, {2} area boxes, {3} regex patterns</value></data>
+  <data name="Rules_AreaFileMissing" xml:space="preserve"><value>Area file not found: {0}</value></data>
+  <data name="Rules_AreaFormat" xml:space="preserve"><value>--area must be page:left,top,width,height (got '{0}')</value></data>
+  <data name="Rules_AreaRow" xml:space="preserve"><value>{0} row {1}</value></data>
+  <data name="Rules_AreaRowFields" xml:space="preserve"><value>{0} row {1}: pages,left,top,width,height are required</value></data>
+  <data name="Rules_BadColor" xml:space="preserve"><value>Invalid color '{0}' (use black, white, none or #RRGGBB)</value></data>
+  <data name="Rules_BadRegex" xml:space="preserve"><value>Invalid regex '{0}': {1}</value></data>
+  <data name="Rules_BadUnits" xml:space="preserve"><value>--units does not support '{0}' (use pt, mm, cm, in)</value></data>
+  <data name="Rules_FourValues" xml:space="preserve"><value>{0}: 4 values are required: left,top,width,height</value></data>
+  <data name="Rules_NotNumber" xml:space="preserve"><value>{0}: '{1}' is not a number</value></data>
+  <data name="Rules_PositiveSize" xml:space="preserve"><value>{0}: width and height must be greater than 0</value></data>
+  <data name="Rules_RegexFileMissing" xml:space="preserve"><value>Regex file not found: {0}</value></data>
+  <data name="Rules_UnknownPreset" xml:space="preserve"><value>Unknown preset '{0}' (available: {1})</value></data>
+  <data name="Skip_DisposalFailed" xml:space="preserve"><value>Fully split, but deleting/moving the source failed: {0}</value></data>
+  <data name="Skip_NoBookmark" xml:space="preserve"><value>Bookmark to split by not found</value></data>
+  <data name="Skip_Partial" xml:space="preserve"><value>Failed {0:N0} of {1:N0} files (details: {2})</value></data>
+  <data name="Skip_ReportFailed" xml:space="preserve"><value>Cannot write the problem-sources report: {0}</value></data>
+  <data name="Split_CtrlC" xml:space="preserve"><value>Ctrl+C received — stopping after the files being written finish (pressing again has no effect)</value></data>
+  <data name="Split_DisposalExclusive" xml:space="preserve"><value>Use only one of --{0} and --{1}</value></data>
+  <data name="Split_DryRunDisposal" xml:space="preserve"><value>dry-run: sources are not deleted/moved (in a real run, fully split sources would be {0})</value></data>
+  <data name="Split_DryRunPlan" xml:space="preserve"><value>dry-run: would create {0:N0} files from {1:N0} pages (planned in {2:N1}s)</value></data>
+  <data name="Split_FailureLine" xml:space="preserve"><value>#{0} {1} (pages {2}-{3}): {4}</value></data>
+  <data name="Split_FailureReportPath" xml:space="preserve"><value>All failed files: {0}</value></data>
+  <data name="Split_FlatNeedsOutput" xml:space="preserve"><value>--{0} requires --{1} (omitted = each source's own folder already)</value></data>
+  <data name="Split_FlatSameFolder" xml:space="preserve"><value>--flat needs an --output-path different from --input-file (e.g. a sub folder under the input)</value></data>
+  <data name="Split_FolderOnlyOptions" xml:space="preserve"><value>--{0}, --{1} and --{2} work only when --input-file is a folder — ignored</value></data>
+  <data name="Split_FoundFiles" xml:space="preserve"><value>Found {0:N0} PDF files in {1} (pattern: {2}, sub folders: {3}, output: {4}, PDF {5}, completed sources: {6})</value></data>
+  <data name="Split_ExportIndexNeedsFolder" xml:space="preserve"><value>When --input-file is a folder, --export-index must be a folder (one index per source file): {0}</value></data>
+  <data name="Split_IndexNeedsFile" xml:space="preserve"><value>--index-file works only when --input-file is a single file (not a folder)</value></data>
+  <data name="Split_LayoutFlat" xml:space="preserve"><value>one folder</value></data>
+  <data name="Split_LayoutNextToSource" xml:space="preserve"><value>next to each source</value></data>
+  <data name="Split_LayoutPerSource" xml:space="preserve"><value>a folder per source</value></data>
+  <data name="Split_MoreFiles" xml:space="preserve"><value>... and {0:N0} more files</value></data>
+  <data name="Split_MoreSources" xml:space="preserve"><value>... and {0:N0} more sources</value></data>
+  <data name="Split_MoveSameFolder" xml:space="preserve"><value>--{0} must be a different folder from where the source is ({1})</value></data>
+  <data name="Split_NoMatchingFiles" xml:space="preserve"><value>No PDF files match '{0}' in {1}</value></data>
+  <data name="Split_NoOutputNeedsDisposal" xml:space="preserve"><value>Without --{0} in folder mode, use --{1} or --{2} as well</value></data>
+  <data name="Split_SkipReportPath" xml:space="preserve"><value>All sources with problems: {0}</value></data>
+  <data name="Split_SubfoldersNo" xml:space="preserve"><value>not searched</value></data>
+  <data name="Split_SubfoldersYes" xml:space="preserve"><value>searched</value></data>
+  <data name="Split_SumBatchCancelled" xml:space="preserve"><value>Cancelled — the remaining sources were not processed</value></data>
+  <data name="Split_SumBookmarks" xml:space="preserve"><value>Bookmarks         : {0:N0} (skipped {1:N0})</value></data>
+  <data name="Split_SumCancelled" xml:space="preserve"><value>Cancelled — {0:N0} files not done (run the same command again; existing files are overwritten)</value></data>
+  <data name="Split_SumCreated" xml:space="preserve"><value>Files created     : {0:N0} of {1:N0}</value></data>
+  <data name="Split_SumDisposal" xml:space="preserve"><value>Delete/move source: succeeded {0:N0}, failed {1:N0}</value></data>
+  <data name="Split_SumElapsed" xml:space="preserve"><value>Elapsed           : {0:hh\:mm\:ss}</value></data>
+  <data name="Split_SumElapsedRate" xml:space="preserve"><value>Elapsed           : {0:hh\:mm\:ss} ({1:N0} files/s)</value></data>
+  <data name="Split_SumFailed" xml:space="preserve"><value>Failed            : {0:N0}</value></data>
+  <data name="Split_SumFailedOutputs" xml:space="preserve"><value>Failed outputs    : {0:N0}</value></data>
+  <data name="Split_SumFolderTitle" xml:space="preserve"><value>========== Folder summary ==========</value></data>
+  <data name="Split_SumJobs" xml:space="preserve"><value>Files to create   : {0:N0} (renamed as duplicates {1:N0})</value></data>
+  <data name="Split_SumPages" xml:space="preserve"><value>Total pages       : {0:N0}</value></data>
+  <data name="Split_SumRenamed" xml:space="preserve"><value>Renamed (dupes)   : {0:N0}</value></data>
+  <data name="Split_SumSources" xml:space="preserve"><value>Sources processed : {0:N0} (complete {1:N0}, with problems {2:N0})</value></data>
+  <data name="Split_SumSucceeded" xml:space="preserve"><value>Succeeded         : {0:N0}</value></data>
+  <data name="Split_SumTextPages" xml:space="preserve"><value>Pages with value  : {0:N0} (cover pages skipped {1:N0})</value></data>
+  <data name="Split_SumTitle" xml:space="preserve"><value>========== Summary ==========</value></data>
+  <data name="Split_SumToCreate" xml:space="preserve"><value>Files to create   : {0:N0} (dry-run, no PDF files created)</value></data>
+  <data name="Split_UseRecursiveHint" xml:space="preserve"><value> (use --recursive to search sub folders)</value></data>
+  <data name="Splitter_DryRun" xml:space="preserve"><value>dry-run: planning only, no PDF files created</value></data>
+  <data name="Splitter_IndexWritten" xml:space="preserve"><value>Index file written: {0}</value></data>
+  <data name="Splitter_InputMissing" xml:space="preserve"><value>Input file not found: {0}</value></data>
+  <data name="Splitter_JobFailed" xml:space="preserve"><value>Creating '{0}' (pages {1}-{2}) failed</value></data>
+  <data name="Splitter_Planned" xml:space="preserve"><value>Plan ready: {0:N0} pages, {1:N0} files ({2:N1}s)</value></data>
+  <data name="Splitter_Progress" xml:space="preserve"><value>Progress {0:N0}/{1:N0} ({2:N1}%) | ok {3:N0} | failed {4:N0} | {5:N0} files/s | ~{6} left</value></data>
+  <data name="Splitter_Reading" xml:space="preserve"><value>Reading: {0}</value></data>
+  <data name="Splitter_ReportFailed" xml:space="preserve"><value>Cannot write the failed-files report: {0}</value></data>
+  <data name="Splitter_SharedRenamed" xml:space="preserve"><value>{0:N0} names clash with existing files / earlier sources → _2, _3 ... appended</value></data>
+  <data name="Splitter_SourceNewer" xml:space="preserve"><value>The source is PDF {0} but {1} was selected — newer features (e.g. newer encryption, transparency, object streams) may not display fully in readers that support only that version</value></data>
+  <data name="Splitter_Start" xml:space="preserve"><value>Splitting into: {0} ({1} threads, {2:N0} work units x {3:N0} files)</value></data>
+  <data name="Splitter_UsingIndex" xml:space="preserve"><value>Using index file: {0} (bookmarks are not read)</value></data>
+  <data name="Template_DocFailed" xml:space="preserve"><value>Creating '{0}' (record {1}) failed</value></data>
+  <data name="Template_DryRun" xml:space="preserve"><value>dry-run: read {0:N0} documents</value></data>
+  <data name="Template_Invalid" xml:space="preserve"><value>Invalid template ({0}):{1}{2}</value></data>
+  <data name="Template_NoSections" xml:space="preserve"><value>No sections to render (every section was skipped by skipWhenEmpty)</value></data>
+  <data name="Template_Progress" xml:space="preserve"><value>Progress: read {0:N0} | created {1:N0} (ok {2:N0}, failed {3:N0}) | {4:N1} files/s</value></data>
+  <data name="Template_Renamed" xml:space="preserve"><value>{0:N0} duplicate file names — _2, _3 ... appended (check fileName in template.json)</value></data>
+  <data name="Template_RendererFailed" xml:space="preserve"><value>Preparing the renderer failed: {0}</value></data>
+  <data name="TextSplit_BadGroupMode" xml:space="preserve"><value>Invalid --group-on value &apos;{0}&apos; (use change or match)</value></data>
+  <data name="TextSplit_BadRegex" xml:space="preserve"><value>Invalid --match regex &apos;{0}&apos;: {1}</value></data>
+  <data name="TextSplit_BadSplitBy" xml:space="preserve"><value>Invalid --split-by value &apos;{0}&apos; (use bookmark or text)</value></data>
+  <data name="TextSplit_Cancelled" xml:space="preserve"><value>Cancelled while reading text — no files were created</value></data>
+  <data name="TextSplit_IndexWins" xml:space="preserve"><value>--index-file is set — using the index file instead of reading text</value></data>
+  <data name="TextSplit_LeadingSkipped" xml:space="preserve"><value>Skipped {0:N0} pages before the first value (cover pages)</value></data>
+  <data name="TextSplit_NeedsRegionAndMatch" xml:space="preserve"><value>--split-by text needs both --{0} and --{1}</value></data>
+  <data name="TextSplit_NeedsTextMode" xml:space="preserve"><value>--region, --match, --strip and --group-on work only with --{0} text</value></data>
+  <data name="TextSplit_NoMatch" xml:space="preserve"><value>No page has a value in --region that matches --match — check the values with --probe</value></data>
+  <data name="TextSplit_ProbeNeedsFile" xml:space="preserve"><value>--probe needs --input-file to be a single PDF file: {0}</value></data>
+  <data name="TextSplit_ProbeNoPages" xml:space="preserve"><value>No page to show (the file has {0:N0} pages)</value></data>
+  <data name="TextSplit_ProbeNoValue" xml:space="preserve"><value>(no value)</value></data>
+  <data name="TextSplit_ProbePage" xml:space="preserve"><value>--- page {0} ({1} x {2} {3}, rotate {4}) — left,top,width,height | text</value></data>
+  <data name="TextSplit_ProbeRegion" xml:space="preserve"><value>  region text : {0}</value></data>
+  <data name="TextSplit_ProbeValue" xml:space="preserve"><value>  value       : {0}</value></data>
+  <data name="TextSplit_Progress" xml:space="preserve"><value>Reading text: {0:N0}/{1:N0} pages ({2:hh\:mm\:ss})</value></data>
+  <data name="TextSplit_RegionFormat" xml:space="preserve"><value>Invalid --region &apos;{0}&apos; (use left,top,width,height e.g. 520,135,60,16; width/height must be greater than 0)</value></data>
+  <data name="TextSplit_Renamed" xml:space="preserve"><value>{0:N0} values repeat (not next to each other) — later files get _2, _3 (use --export-index to check)</value></data>
+  <data name="TextSplit_Rotated" xml:space="preserve"><value>{0:N0} pages are rotated — --region is measured on the unrotated page (check with --probe)</value></data>
+  <data name="TextSplit_Scanned" xml:space="preserve"><value>Read text from {0:N0} pages: {1:N0} pages have a value → {2:N0} files ({3:N1}s)</value></data>
+  <data name="Vault_DecryptFailed" xml:space="preserve"><value>Cannot decrypt the license (the file was changed or copied from another machine) — install the license again</value></data>
+  <data name="Vault_Invalid" xml:space="preserve"><value>license.dat is invalid</value></data>
+  <data name="Vault_MigrateFailed" xml:space="preserve"><value>Could not migrate license.dat to the new format: {0} — the license still works; run once as Administrator to finish the migration</value></data>
+  <data name="Vault_Migrated" xml:space="preserve"><value>license.dat migrated to Windows DPAPI; the old secret.key was removed</value></data>
+  <data name="Vault_NotInstalled" xml:space="preserve"><value>No license installed</value></data>
+  <data name="Vault_Version" xml:space="preserve"><value>license.dat version {0} is not supported</value></data>
+  <data name="Version_Unsupported" xml:space="preserve"><value>--pdf-version does not support '{0}' (supported: {1})</value></data>
+  <data name="Watermark_Cancelled" xml:space="preserve"><value>Stopped by Ctrl+C — {0:N0} files not started; run the same command again to continue (finished files are skipped)</value></data>
+  <data name="Watermark_ColorNone" xml:space="preserve"><value>The watermark --color cannot be none</value></data>
+  <data name="Watermark_CtrlC" xml:space="preserve"><value>Ctrl+C received — stopping after the files being stamped finish (pressing again has no effect)</value></data>
+  <data name="Watermark_Done" xml:space="preserve"><value>watermark done: {0:N0} files ({1:N0} pages), failed {2:N0} ({3:N1}s)</value></data>
+  <data name="Watermark_FolderOnlyOptions" xml:space="preserve"><value>--{0} / --{1} apply only when the input is a folder — ignored</value></data>
+  <data name="Watermark_NeedText" xml:space="preserve"><value>Set --text with the watermark text</value></data>
+  <data name="Watermark_SkippedExisting" xml:space="preserve"><value>{0:N0} files skipped — the output already exists (use --overwrite to replace)</value></data>
+  <data name="Watermark_UsingFont" xml:space="preserve"><value>Using font {0} ({1})</value></data>
+  <data name="Watermarker_BadPosition" xml:space="preserve"><value>--position does not support '{0}'</value></data>
+  <data name="Watermarker_ChooseOtherFont" xml:space="preserve"><value>choose another font that has these characters</value></data>
+  <data name="Watermarker_File" xml:space="preserve"><value>watermark: {0} → {1} ({2} pages)</value></data>
+  <data name="Watermarker_FontFileMissing" xml:space="preserve"><value>Font file not found: {0}</value></data>
+  <data name="Watermarker_MissingGlyphs" xml:space="preserve"><value>The font lacks characters: {0} — {1}</value></data>
+  <data name="Watermarker_NoThaiInDefault" xml:space="preserve"><value>The default font (Helvetica) has no Thai characters — set --font, e.g. "Tahoma", or --font-file</value></data>
+  <data name="Watermarker_OutputExists" xml:space="preserve"><value>Skipped (output exists): {0}</value></data>
+  <data name="Watermarker_Start" xml:space="preserve"><value>watermark: {0:N0} files, font {1}</value></data>
+</root>

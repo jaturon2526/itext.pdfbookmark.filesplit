@@ -1,0 +1,14 @@
+/* CSS ที่ใช้ร่วมกันทุก section (แต่ละ section อ้างด้วย <link rel="stylesheet" href="style.css">) */
+body  { font-family: 'TH Sarabun New', 'Tahoma', sans-serif; font-size: 14pt; color: #222; margin: 0; }
+h1    { font-size: 22pt; margin: 0 0 4mm 0; }
+h2    { font-size: 16pt; margin: 0 0 3mm 0; }
+.muted { color: #777; }
+.num  { text-align: right; white-space: nowrap; }
+.box  { border: 0.5pt solid #999; padding: 3mm 4mm; margin-bottom: 4mm; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 1.2mm 2mm; border-bottom: 0.3pt solid #ccc; vertical-align: top; }
+th    { background: #f0f0f0; text-align: left; }
+thead { display: table-header-group; }   /* หัวตารางซ้ำทุกหน้า (กรณีไม่ใช้ paging) */
+tr    { page-break-inside: avoid; }
+.carry td { background: #fafafa; font-style: italic; }
+.total td { font-weight: bold; border-top: 0.8pt solid #333; }

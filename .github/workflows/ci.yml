@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+  SOLUTION: itext.pdfbookmark.filesplit.sln
+
+jobs:
+  build-test:
+    # Windows only: license vault uses DPAPI, pdf2data ships native x64 pdfium.dll
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET (version pinned in global.json)
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore ${{ env.SOLUTION }}
+
+      - name: Build
+        run: dotnet build ${{ env.SOLUTION }} -c Release --no-restore
+
+      - name: Test with coverage
+        run: >
+          dotnet test --solution ${{ env.SOLUTION }} -c Release --no-build
+          --coverage --coverage-output-format cobertura --coverage-output coverage.cobertura.xml
+          --results-directory TestResults
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: TestResults/coverage.cobertura.xml
+          if-no-files-found: warn
+
+      - name: Check for vulnerable packages
+        shell: pwsh
+        run: |
+          $report = dotnet list ${{ env.SOLUTION }} package --vulnerable --include-transitive 2>&1 | Out-String
+          Write-Host $report
+          if ($LASTEXITCODE -ne 0) { throw "dotnet list package failed ($LASTEXITCODE)" }
+          if ($report -match 'has the following vulnerable packages') {
+            throw 'Vulnerable NuGet packages found (see the report above).'
+          }
+
+  # SonarQube runs from a local machine (internal server is not reachable from GitHub-hosted runners):
+  # itext.pdfbookmark.filesplit/scripts/sonar-scan.ps1

@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.10.35013.160
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "itext.pdfbookmark.filesplit", "itext.pdfbookmark.filesplit\itext.pdfbookmark.filesplit.csproj", "{A952AA17-832C-4806-9F6F-2CA2E81E60E0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "itext.pdfbookmark.filesplit.Tests", "itext.pdfbookmark.filesplit.Tests\itext.pdfbookmark.filesplit.Tests.csproj", "{6B1E2C4D-8F3A-4E5B-9C7D-2A1F0E3B4C5D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A952AA17-832C-4806-9F6F-2CA2E81E60E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A952AA17-832C-4806-9F6F-2CA2E81E60E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A952AA17-832C-4806-9F6F-2CA2E81E60E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A952AA17-832C-4806-9F6F-2CA2E81E60E0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6B1E2C4D-8F3A-4E5B-9C7D-2A1F0E3B4C5D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B1E2C4D-8F3A-4E5B-9C7D-2A1F0E3B4C5D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B1E2C4D-8F3A-4E5B-9C7D-2A1F0E3B4C5D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B1E2C4D-8F3A-4E5B-9C7D-2A1F0E3B4C5D}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {31F76B42-F15D-4FB2-BA24-1A7742AB31DA}
+	EndGlobalSection
+EndGlobal
