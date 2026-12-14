@@ -907,6 +907,12 @@ D:\tools\itext-utils\itext-utils.exe split -i D:\in\bill.pdf -o D:\out --dry-run
 - ไม่เขียนทับไฟล์ที่มีอยู่ในโฟลเดอร์ (รวมต้นฉบับเอง) — ชื่อซ้ำเติม `_2`, `_3` (`SplitNameRegistry.ForExistingFiles`, `SplitOutputLayout.NextToSource`)
 - เทสต์: `NoOutput_SingleFile_WritesNextToSourceWithoutOverwriting`, `NoOutput_BookmarkNamedLikeSourceDoesNotOverwriteSource`, `NoOutput_Folder_WritesNextToEachSourceAndMovesSources`, `NoOutput_Folder_RequiresMoveOrDeleteUnlessDryRun`
 
+### 14.12.2026 — repo เป็น public + สแกนความปลอดภัยบน GitHub
+- repo สร้างใหม่เป็น public (history ใหม่ commit เดียว), host ของ SonarQube ในเอกสาร/สคริปต์เป็น `<sonar-host>`
+- `.github/workflows/codeql.yml`: CodeQL (`csharp` build manual + `actions`, query `security-and-quality`) ทุก push/PR และทุกวันจันทร์ — ผลดูที่แท็บ **Security → Code scanning**
+- Dependabot alerts + security updates; `.github/dependabot.yml` อัปเดต NuGet/GitHub Actions รายสัปดาห์ โดย ignore `itext7*`/`itext.*` (ล็อกตาม license) และ `Portable.BouncyCastle` (Accepted risk) — alert ดูที่ **Security → Dependabot**
+- `ci.yml` รันทุกวันจันทร์ด้วย (จับ CVE ใหม่แม้ไม่มี push); `release.yml` ตรวจ `--vulnerable` ก่อน publish — พบ CVE = ไม่ปล่อย release
+
 ### 09.12.2026 — `split --compress` ลดขนาดไฟล์ที่แยกแบบไม่เสียคุณภาพ
 - `Pdf/SplitCompression.cs`: `WriterProperties` ระดับบีบอัดสูงสุด + full compression (PDF ≥ 1.5); หลัง `CopyPagesTo` บีบอัด stream แบบ Flate ธรรมดาใหม่ด้วย `ZLibStream` (`SmallestSize`) เมื่อเล็กกว่าเดิม — cache ตาม SHA-256 ของ byte เดิม (สูงสุด 512 รายการ) ภาพพื้นหลังที่ซ้ำทุกไฟล์จึงบีบอัดครั้งเดียว
 - พบระหว่างทำ: `PdfStream.SetData` ลบ `/Filter` เอง ต้องใส่ `/FlateDecode` คืนหลัง `SetData` (ไม่งั้นถูก deflate ซ้ำ ไฟล์เสีย); บีบอัดภาพที่ระดับ 6 ไม่เล็กลง ระดับ 1 ใหญ่ขึ้นเท่าตัว

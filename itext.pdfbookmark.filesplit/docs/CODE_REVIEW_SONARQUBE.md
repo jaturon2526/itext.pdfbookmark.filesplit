@@ -59,6 +59,7 @@
 1. **Portable.BouncyCastle 1.8.9** (transitive จาก itext7 7.2.6) — **ยอมรับความเสี่ยง ไม่อัปเกรด** เพราะ license ที่มีครอบคลุมเฉพาะ iText 7.2.6 (iText 8/9 ใช้ไม่ได้) และเปลี่ยนเป็น BouncyCastle.Cryptography 2.x เองไม่ได้ (คนละ assembly กับที่ iText 7.2.6 อ้างถึง)
    - CVE ที่เกี่ยวข้อง (เช่น CVE-2024-29857, CVE-2024-30171, CVE-2024-30172) อยู่ในส่วน certificate / EC / RSA / Ed25519 — โปรแกรมนี้ไม่ได้ใช้ลายเซ็นดิจิทัลหรือการเข้ารหัสด้วย certificate (ใช้เฉพาะรหัสผ่านแบบ AES) จึงมีโอกาสถูกใช้โจมตีต่ำ
    - ถ้า SCA ใน SonarQube แจ้ง ให้ mark ว่า *Accepted* พร้อมอ้างหัวข้อนี้ และตรวจซ้ำเมื่อมีการต่อ/เปลี่ยน license
+   - GitHub Dependabot: `.github/dependabot.yml` ignore `Portable.BouncyCastle` และ `itext7*`/`itext.*` โดยตั้งใจ (ไม่เปิด PR อัปเกรด) — ถ้า Dependabot alert แจ้ง ให้ dismiss เป็น *Risk is tolerable* พร้อมอ้างหัวข้อนี้
 2. **RC4-128** — **ถอดออกแล้ว**: `encrypt --algorithm rc4` ตอบ error (exit code 2) และแนะนำ `aes256`/`aes128`; ไฟล์เก่าที่เข้ารหัสด้วย RC4 ยัง `decrypt` / `decrypt --info` ได้ (อ่านอย่างเดียว ไม่ได้สร้างไฟล์ RC4 ใหม่)
 3. **Template (html2pdf)**: Scriban ไม่ escape HTML ให้อัตโนมัติ — ตัวอย่างใน `Samples/` ใช้ `| html.escape` ถูกต้องแล้ว ทุก template ใหม่ต้องใช้แบบเดียวกันกับข้อมูลจากภายนอก (ไม่เปลี่ยนเป็น auto-escape เพราะจะทำให้ `| string.replace "
 " "<br>"` ใน cover.html เสีย)

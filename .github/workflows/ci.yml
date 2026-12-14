@@ -5,6 +5,8 @@ on:
     branches: [master]
   pull_request:
     branches: [master]
+  schedule:
+    - cron: '0 1 * * 1'   # Monday 08:00 Asia/Bangkok: catch new CVEs without a push
   workflow_dispatch:
 
 permissions:

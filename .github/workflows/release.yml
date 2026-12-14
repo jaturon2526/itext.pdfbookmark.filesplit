@@ -45,6 +45,16 @@ jobs:
       - name: Test
         run: dotnet test --solution ${{ env.SOLUTION }} -c Release --no-restore
 
+      - name: Check for vulnerable packages
+        shell: pwsh
+        run: |
+          $report = dotnet list ${{ env.SOLUTION }} package --vulnerable --include-transitive 2>&1 | Out-String
+          Write-Host $report
+          if ($LASTEXITCODE -ne 0) { throw "dotnet list package failed ($LASTEXITCODE)" }
+          if ($report -match 'has the following vulnerable packages') {
+            throw 'Vulnerable NuGet packages found (see the report above); release blocked.'
+          }
+
       # Not single-file / trimmed: pdfium.dll is native and pdf2data/pdfSweep are .NET Framework assemblies
       - name: Publish (self-contained win-x64)
         run: >
