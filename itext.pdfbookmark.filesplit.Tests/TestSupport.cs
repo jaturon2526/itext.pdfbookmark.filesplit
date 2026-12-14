@@ -160,7 +160,7 @@ namespace itext.pdfbookmark.filesplit.Tests
             var canvas = new iText.Kernel.Pdf.Canvas.PdfCanvas(page);
             for (int i = 0; i < lines.Length; i++)
             {
-                canvas.BeginText().SetFontAndSize(font, 14).MoveText(50, 842 - 100 - i * 30).ShowText(lines[i]).EndText();
+                canvas.BeginText().SetFontAndSize(font, 14).MoveText(50, 742d - i * 30d).ShowText(lines[i]).EndText();
             }
             return path;
         }

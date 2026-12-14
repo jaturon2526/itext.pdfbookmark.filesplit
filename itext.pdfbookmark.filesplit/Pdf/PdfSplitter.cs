@@ -139,7 +139,7 @@ namespace itext.pdfbookmark.filesplit.Pdf
         /// </summary>
         internal static int WorkUnitSize(int jobCount, int threads, int reopenAfter)
         {
-            int perUnit = (int)Math.Ceiling(jobCount / (double)(Math.Max(1, threads) * UnitsPerThread));
+            int perUnit = (int)Math.Ceiling(jobCount / ((double)Math.Max(1, threads) * UnitsPerThread));
             return Math.Clamp(perUnit, 1, Math.Max(1, reopenAfter));
         }
 

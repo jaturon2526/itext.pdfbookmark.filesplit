@@ -98,7 +98,10 @@ namespace itext.pdfbookmark.filesplit.Tests
             Assert.True(ValueConverter.IsEmptyList(new List<int>()));
             Assert.False(ValueConverter.IsEmptyList(new List<int> { 1 }));
             Assert.False(ValueConverter.IsEmptyList("text"));
-            Assert.True(ValueConverter.IsEmptyList(Enumerable.Empty<int>().Select(i => i)));
+            Assert.True(ValueConverter.IsEmptyList(LazyEmpty()));
+
+            // Lazy iterator (not an ICollection) so the enumeration path is exercised
+            static IEnumerable<int> LazyEmpty() { yield break; }
         }
     }
 
